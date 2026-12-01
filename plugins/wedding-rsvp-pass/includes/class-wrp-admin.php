@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WRP_Admin {
 
 	const PAGE_GUESTS   = 'wrp-guests';
+
+	/** @var array Last sends of the listed guests. */
+	private static $sends = array();
 	const PAGE_SCANNER  = 'wrp-dday';
 	const PAGE_SETTINGS = 'wrp-settings';
 
@@ -412,6 +415,7 @@ class WRP_Admin {
 						<a class="button button-primary wrp-btn" href="<?php echo esc_url( self::page_url( self::PAGE_GUESTS, array( 'action' => 'new' ) ) ); ?>"><?php esc_html_e( 'Ajouter le premier invité', 'wedding-rsvp-pass' ); ?></a>
 					</td></tr>
 				<?php endif; ?>
+				<?php self::$sends = WRP_Log::last_sends( wp_list_pluck( $res['items'], 'id' ) ); ?>
 				<?php foreach ( $res['items'] as $g ) : ?>
 					<?php self::guest_row( $g, null === $scope ); ?>
 				<?php endforeach; ?>
@@ -449,6 +453,16 @@ class WRP_Admin {
 				<span class="wrp-guest__contact">
 					<?php echo esc_html( implode( ' · ', array_filter( array( $g->email, $g->phone ) ) ) ); ?>
 				</span>
+				<?php $ls = isset( self::$sends[ (int) $g->id ] ) ? self::$sends[ (int) $g->id ] : null; ?>
+				<span class="wrp-guest__sent<?php echo $ls ? '' : ' is-never'; ?>">
+					<?php
+					echo esc_html(
+						$ls
+							? sprintf( __( 'Dernier envoi : %1$s · %2$s', 'wedding-rsvp-pass' ), WRP_Log::channel_name( $ls['channel'] ), mysql2date( 'j M H:i', $ls['at'] ) ) . ( $ls['count'] > 1 ? ' (' . sprintf( __( '%d envois', 'wedding-rsvp-pass' ), $ls['count'] ) . ')' : '' )
+							: __( 'Jamais envoyé', 'wedding-rsvp-pass' )
+					);
+					?>
+				</span>
 				<?php if ( $g->guest_message ) : ?>
 					<span class="wrp-guest__msg" title="<?php echo esc_attr( $g->guest_message ); ?>">💬 <?php echo esc_html( wp_trim_words( $g->guest_message, 12 ) ); ?></span>
 				<?php endif; ?>
@@ -479,10 +493,10 @@ class WRP_Admin {
 					<a class="wrp-icon" title="<?php esc_attr_e( 'Envoyer l’invitation par e-mail', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'wrp_send_one', 'id' => $g->id ), admin_url( 'admin-post.php' ) ), 'wrp_send_one_' . $g->id ) ); ?>"><span class="dashicons dashicons-email-alt"></span></a>
 				<?php endif; ?>
 				<?php if ( $g->phone ) : ?>
-					<a class="wrp-icon wrp-icon--wa" data-wrp-mark="<?php echo (int) $g->id; ?>" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Envoyer par WhatsApp', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( WRP_Guests::whatsapp_url( $g ) ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
-					<a class="wrp-icon" data-wrp-mark="<?php echo (int) $g->id; ?>" title="<?php esc_attr_e( 'Envoyer par SMS', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( WRP_Guests::sms_url( $g ), array( 'sms' ) ); ?>"><span class="dashicons dashicons-smartphone"></span></a>
+					<a class="wrp-icon wrp-icon--wa" data-wrp-channel="whatsapp" data-wrp-mark="<?php echo (int) $g->id; ?>" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Envoyer par WhatsApp', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( WRP_Guests::whatsapp_url( $g ) ); ?>"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg></a>
+					<a class="wrp-icon" data-wrp-channel="sms" data-wrp-mark="<?php echo (int) $g->id; ?>" title="<?php esc_attr_e( 'Envoyer par SMS', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( WRP_Guests::sms_url( $g ), array( 'sms' ) ); ?>"><span class="dashicons dashicons-smartphone"></span></a>
 				<?php endif; ?>
-				<button type="button" class="wrp-icon" data-wrp-copy="<?php echo esc_attr( $rsvp ); ?>" data-wrp-mark="<?php echo (int) $g->id; ?>" title="<?php esc_attr_e( 'Copier le lien personnel de réponse', 'wedding-rsvp-pass' ); ?>"><span class="dashicons dashicons-admin-links"></span></button>
+				<button type="button" class="wrp-icon" data-wrp-channel="copy" data-wrp-copy="<?php echo esc_attr( $rsvp ); ?>" data-wrp-mark="<?php echo (int) $g->id; ?>" title="<?php esc_attr_e( 'Copier le lien personnel de réponse', 'wedding-rsvp-pass' ); ?>"><span class="dashicons dashicons-admin-links"></span></button>
 				<?php if ( 'confirmed' === $g->status && $g->pass_code ) : ?>
 					<a class="wrp-icon wrp-icon--gold" target="_blank" rel="noopener" title="<?php esc_attr_e( 'Voir le carton d’invitation', 'wedding-rsvp-pass' ); ?>" href="<?php echo esc_url( WRP_Guests::card_url( $g ) ); ?>"><span class="dashicons dashicons-tickets-alt"></span></a>
 				<?php endif; ?>
@@ -574,8 +588,8 @@ class WRP_Admin {
 						<a class="button wrp-btn-ghost" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'wrp_send_one', 'id' => $g->id, 'back' => 'edit' ), admin_url( 'admin-post.php' ) ), 'wrp_send_one_' . $g->id ) ); ?>">✉ <?php esc_html_e( 'E-mail', 'wedding-rsvp-pass' ); ?></a>
 					<?php endif; ?>
 					<?php if ( $g->phone ) : ?>
-						<a class="button wrp-btn-ghost" target="_blank" rel="noopener" data-wrp-mark="<?php echo (int) $g->id; ?>" href="<?php echo esc_url( WRP_Guests::whatsapp_url( $g ) ); ?>">WhatsApp</a>
-						<a class="button wrp-btn-ghost" data-wrp-mark="<?php echo (int) $g->id; ?>" href="<?php echo esc_url( WRP_Guests::sms_url( $g ), array( 'sms' ) ); ?>">SMS</a>
+						<a class="button wrp-btn-ghost" target="_blank" rel="noopener" data-wrp-channel="whatsapp" data-wrp-mark="<?php echo (int) $g->id; ?>" href="<?php echo esc_url( WRP_Guests::whatsapp_url( $g ) ); ?>">WhatsApp</a>
+						<a class="button wrp-btn-ghost" data-wrp-channel="sms" data-wrp-mark="<?php echo (int) $g->id; ?>" href="<?php echo esc_url( WRP_Guests::sms_url( $g ), array( 'sms' ) ); ?>">SMS</a>
 					<?php endif; ?>
 				</div>
 				<?php if ( $g->invited_at ) : ?>
@@ -595,6 +609,18 @@ class WRP_Admin {
 						<p class="wrp-ok">✓ <?php echo esc_html( sprintf( __( 'Arrivé·e le %s', 'wedding-rsvp-pass' ), mysql2date( 'j F à H:i', $g->checked_in_at ) ) ); ?></p>
 						<a class="button" data-wrp-confirm="reset" href="<?php echo esc_url( wp_nonce_url( add_query_arg( array( 'action' => 'wrp_reset_checkin', 'id' => $g->id ), admin_url( 'admin-post.php' ) ), 'wrp_reset_' . $g->id ) ); ?>"><?php esc_html_e( 'Annuler le passage', 'wedding-rsvp-pass' ); ?></a>
 					<?php endif; ?>
+				<?php endif; ?>
+				<hr>
+				<h3><?php esc_html_e( 'Historique', 'wedding-rsvp-pass' ); ?></h3>
+				<?php $hist = WRP_Log::for_guest( $g->id ); ?>
+				<?php if ( ! $hist ) : ?>
+					<p class="wrp-muted"><?php esc_html_e( 'Aucun envoi pour le moment.', 'wedding-rsvp-pass' ); ?></p>
+				<?php else : ?>
+					<ul class="wrp-history">
+						<?php foreach ( $hist as $h ) : ?>
+							<li class="<?php echo $h['ok'] ? '' : 'is-fail'; ?>"><span><?php echo esc_html( $h['icon'] ); ?></span><div><b><?php echo esc_html( $h['label'] ); ?></b><small><?php echo esc_html( $h['date'] . ' · ' . $h['who'] ); ?></small></div></li>
+						<?php endforeach; ?>
+					</ul>
 				<?php endif; ?>
 				<?php if ( $g->guest_message ) : ?>
 					<hr>
@@ -929,6 +955,10 @@ class WRP_Admin {
 			wp_send_json_error( null, 403 );
 		}
 		WRP_Guests::mark_invited( $g );
+		$ch = isset( $_POST['channel'] ) ? sanitize_key( $_POST['channel'] ) : '';
+		if ( in_array( $ch, WRP_Log::CHANNELS, true ) ) {
+			WRP_Log::add( $g->id, 'sent', $ch );
+		}
 		wp_send_json_success( array( 'status' => WRP_Guests::get( $g->id )->status ) );
 	}
 

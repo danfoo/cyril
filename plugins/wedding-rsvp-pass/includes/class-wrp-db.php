@@ -80,6 +80,7 @@ class WRP_DB {
 		dbDelta( $sql_guests );
 		dbDelta( $sql_checkins );
 		WRP_Wishes::install();
+		WRP_Log::install();
 
 		update_option( 'wrp_db_version', WRP_DB_VERSION );
 	}

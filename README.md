@@ -114,6 +114,20 @@ L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une
   - en secours : Compte → « Actualiser l'application ».
   - les pages de l'application sont exclues des extensions de cache (WP Rocket, LiteSpeed, W3TC, WP Super Cache…).
 
+## Historique des envois
+
+Chaque invité a son historique, visible dans sa fiche (application et administration). On y trouve :
+- les invitations envoyées par e-mail (avec échec éventuel) ;
+- les messages WhatsApp ou SMS préparés, les liens copiés ou partagés : l'application sait que le message a été ouvert dans WhatsApp ou les SMS, mais ne peut pas confirmer qu'il est réellement parti ;
+- le carton envoyé par e-mail ;
+- l'ouverture du lien par l'invité (une fois toutes les 6 heures au maximum, sans compter les ouvertures par les mariés) ;
+- la réponse présent ou absent ;
+- l'arrivée le jour J, avec le nom du scanner.
+
+Chaque événement indique la date et l'auteur : nom du marié, « l'invité » ou « automatique ».
+
+Dans les listes, chaque invité affiche son dernier envoi (« ✉ WhatsApp 2 déc. (×3) ») ou « jamais envoyé ». Pour les envois faits avant la version 1.5, seule la date du premier envoi est connue.
+
 ## Capacité du mariage (ex. 300 invités répartis entre les mariés)
 
 Réglages : **Invités → Messages & réglages → Capacité du mariage**.

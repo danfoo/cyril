@@ -51,7 +51,7 @@
 		var id = el.getAttribute('data-wrp-mark');
 		if (id) {
 			// Sending through WhatsApp / SMS / copied link → the guest is now "invited".
-			post('wrp_mark_invited', { id: id }).then(function (res) {
+			post('wrp_mark_invited', { id: id, channel: el.getAttribute('data-wrp-channel') || '' }).then(function (res) {
 				if (res && res.success) {
 					el.classList.add('is-done');
 					var row = el.closest('tr');

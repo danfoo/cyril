@@ -242,6 +242,7 @@ class WRP_Guests {
 	public static function delete( $id ) {
 		global $wpdb;
 		$wpdb->delete( WRP_DB::checkins_table(), array( 'guest_id' => (int) $id ) );
+		WRP_Log::delete_guest( $id );
 		return (bool) $wpdb->delete( WRP_DB::guests_table(), array( 'id' => (int) $id ) );
 	}
 
@@ -461,6 +462,7 @@ class WRP_Guests {
 		);
 
 		if ( 'ok' === $result && ! $guest->checked_in_at ) {
+			WRP_Log::add( $guest->id, 'checked_in', substr( sanitize_title( $device_name ), 0, 20 ) );
 			self::update(
 				$guest->id,
 				array(

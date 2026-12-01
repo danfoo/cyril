@@ -95,9 +95,9 @@ class WRP_Public {
 			$guest = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $t WHERE email = %s LIMIT 1", $email ) ); // phpcs:ignore
 			if ( $guest ) {
 				if ( 'confirmed' === $guest->status && $guest->pass_code ) {
-					WRP_Mailer::send_card( $guest );
+					WRP_Mailer::send_card( $guest, 'self' );
 				} else {
-					WRP_Mailer::send_invitation( $guest );
+					WRP_Mailer::send_invitation( $guest, 'self' );
 				}
 			}
 		}
@@ -338,6 +338,9 @@ class WRP_Public {
 			}
 		}
 
+		if ( 'GET' === $_SERVER['REQUEST_METHOD'] ) { // phpcs:ignore
+			WRP_Log::opened( $guest->id );
+		}
 		// Track that the invitation was opened (counts as "invited").
 		if ( 'pending' === $guest->status ) {
 			WRP_Guests::mark_invited( $guest );

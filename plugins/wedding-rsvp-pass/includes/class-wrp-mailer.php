@@ -17,7 +17,7 @@ class WRP_Mailer {
 	 * @param object $guest Guest.
 	 * @return bool
 	 */
-	public static function send_invitation( $guest ) {
+	public static function send_invitation( $guest, $channel = 'email' ) {
 		if ( ! is_email( $guest->email ) ) {
 			return false;
 		}
@@ -25,6 +25,7 @@ class WRP_Mailer {
 		$body    = WRP_Guests::fill( WRP_Settings::get( 'invite_body' ), $guest );
 		$html    = self::render( $body, WRP_Guests::rsvp_url( $guest ), __( 'Répondre à l’invitation', 'wedding-rsvp-pass' ) );
 		$sent    = self::send( $guest->email, $subject, $html );
+		WRP_Log::add( $guest->id, 'sent', $channel, $sent );
 		if ( $sent ) {
 			WRP_Guests::mark_invited( $guest );
 		}
@@ -37,14 +38,16 @@ class WRP_Mailer {
 	 * @param object $guest Guest.
 	 * @return bool
 	 */
-	public static function send_card( $guest ) {
+	public static function send_card( $guest, $channel = 'email_card' ) {
 		if ( ! is_email( $guest->email ) ) {
 			return false;
 		}
 		$subject = WRP_Guests::fill( WRP_Settings::get( 'confirm_subject' ), $guest );
 		$body    = WRP_Guests::fill( WRP_Settings::get( 'confirm_body' ), $guest );
 		$html    = self::render( $body, WRP_Guests::card_url( $guest ), __( 'Voir mon carton d’invitation', 'wedding-rsvp-pass' ), $guest );
-		return self::send( $guest->email, $subject, $html );
+		$sent    = self::send( $guest->email, $subject, $html );
+		WRP_Log::add( $guest->id, 'sent', $channel, $sent );
+		return $sent;
 	}
 
 	private static function send( $to, $subject, $html ) {

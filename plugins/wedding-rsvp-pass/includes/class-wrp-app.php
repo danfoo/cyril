@@ -257,9 +257,9 @@ class WRP_App {
 		);
 		register_rest_route(
 			self::NS,
-			'/app/guests/(?P<id>\d+)/(?P<action>email|invited|reset)',
+			'/app/guests/(?P<id>\d+)/(?P<action>email|invited|reset|history)',
 			array(
-				'methods'             => 'POST',
+				'methods'             => 'GET, POST',
 				'callback'            => array( __CLASS__, 'guest_action' ),
 				'permission_callback' => $manage,
 			)
@@ -326,7 +326,12 @@ class WRP_App {
 		return null;
 	}
 
+	/** @var array|null Last sends for the guests being listed. */
+	private static $sends = null;
+
 	public static function format_guest( $g ) {
+		$sends = null !== self::$sends ? self::$sends : WRP_Log::last_sends( array( $g->id ) );
+		$last  = isset( $sends[ (int) $g->id ] ) ? $sends[ (int) $g->id ] : null;
 		$has_card = 'confirmed' === $g->status && $g->pass_code;
 		return array(
 			'id'             => (int) $g->id,
@@ -351,6 +356,11 @@ class WRP_App {
 			'respondedAt'    => $g->responded_at,
 			'checkedInAt'    => $g->checked_in_at,
 			'code'           => $has_card ? WRP_Guests::format_code( $g->pass_code ) : '',
+			'lastSent'       => $last ? array(
+				'channel' => WRP_Log::channel_name( $last['channel'] ),
+				'date'    => mysql2date( 'j M', $last['at'] ),
+				'count'   => $last['count'],
+			) : null,
 			'links'          => array(
 				'rsvp'     => WRP_Guests::rsvp_url( $g ),
 				'card'     => $has_card ? WRP_Guests::card_url( $g ) : '',
@@ -359,6 +369,13 @@ class WRP_App {
 				'text'     => WRP_Guests::fill( WRP_Settings::get( 'whatsapp_text' ), $g ),
 			),
 		);
+	}
+
+	private static function format_many( array $items ) {
+		self::$sends = WRP_Log::last_sends( wp_list_pluck( $items, 'id' ) );
+		$out         = array_map( array( __CLASS__, 'format_guest' ), $items );
+		self::$sends = null;
+		return $out;
 	}
 
 	public static function list_guests( WP_REST_Request $r ) {
@@ -372,7 +389,7 @@ class WRP_App {
 		);
 		return rest_ensure_response(
 			array(
-				'guests' => array_map( array( __CLASS__, 'format_guest' ), $res['items'] ),
+				'guests' => self::format_many( $res['items'] ),
 				'stats'  => WRP_Guests::stats( $scope ),
 				'quota'  => WRP_Quota::summary(),
 				'groups' => WRP_Guests::groups( $scope ),
@@ -467,6 +484,10 @@ class WRP_App {
 		if ( is_wp_error( $g ) ) {
 			return $g;
 		}
+		// Only the history can be read with GET; every other action changes data.
+		if ( 'history' !== $r['action'] && 'POST' !== $r->get_method() ) {
+			return new WP_Error( 'wrp_method', 'POST required', array( 'status' => 405 ) );
+		}
 		switch ( $r['action'] ) {
 			case 'email':
 				if ( ! is_email( $g->email ) ) {
@@ -479,7 +500,13 @@ class WRP_App {
 				break;
 			case 'invited':
 				WRP_Guests::mark_invited( $g );
+				$ch = sanitize_key( (string) $r->get_param( 'channel' ) );
+				if ( in_array( $ch, WRP_Log::CHANNELS, true ) ) {
+					WRP_Log::add( $g->id, 'sent', $ch );
+				}
 				break;
+			case 'history':
+				return rest_ensure_response( array( 'history' => WRP_Log::for_guest( $g->id ) ) );
 			case 'reset':
 				WRP_Guests::reset_checkin( $g->id );
 				break;

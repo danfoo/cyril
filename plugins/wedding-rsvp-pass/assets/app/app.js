@@ -434,7 +434,7 @@
 	$('[data-search]').addEventListener('input', function (e) { S.search = e.target.value; renderGuests(); });
 
 	function guestRow(g) {
-		var sub = [plural(g.status === 'confirmed' ? g.seatsConfirmed : g.seatsAllowed, 'place', 'places'), g.group, g.table, S.list === 'all' && S.session.can.all ? g.owner : ''].filter(Boolean).join(' · ');
+		var sub = [plural(g.status === 'confirmed' ? g.seatsConfirmed : g.seatsAllowed, 'place', 'places'), g.group, g.table, S.list === 'all' && S.session.can.all ? g.owner : '', g.lastSent ? '✉ ' + g.lastSent.channel + ' ' + g.lastSent.date + (g.lastSent.count > 1 ? ' (×' + g.lastSent.count + ')' : '') : 'jamais envoyé'].filter(Boolean).join(' · ');
 		var pill = g.checkedInAt ? '<span class="pill pill--in">✓ Arrivé·e</span>' : '<span class="pill pill--' + g.status + '">' + esc(g.statusLabel) + '</span>';
 		return '<li><button type="button" class="row" data-guest="' + g.id + '"><span class="row__av is-' + g.status + '">' + esc(initials(g.name)) + '</span><span class="row__main"><b>' + esc(g.name) + '</b><small>' + esc(sub) + '</small></span>' + pill + '</button></li>';
 	}
@@ -546,8 +546,8 @@
 			'<ul class="info">' + rows.map(function (r) { return '<li><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></li>'; }).join('') + '</ul>' +
 			(g.message ? '<p class="quote">« ' + esc(g.message) + ' »</p>' : '') +
 			'<div class="actions">' +
-			(g.links.whatsapp ? '<a class="btn btn--wa" data-send href="' + esc(g.links.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
-			(g.links.sms ? '<a class="btn btn--ghost" data-send href="' + esc(g.links.sms) + '">SMS</a>' : '') +
+			(g.links.whatsapp ? '<a class="btn btn--wa" data-send="whatsapp" href="' + esc(g.links.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+			(g.links.sms ? '<a class="btn btn--ghost" data-send="sms" href="' + esc(g.links.sms) + '">SMS</a>' : '') +
 			(g.email ? '<button type="button" class="btn btn--ghost" data-email>' + (g.code ? 'Renvoyer le carton' : 'Envoyer par e-mail') + '</button>' : '') +
 			(navigator.share ? '<button type="button" class="btn btn--ghost" data-share>Partager…</button>' : '') +
 			'<button type="button" class="btn btn--ghost" data-copy>Copier le lien</button>' +
@@ -555,23 +555,34 @@
 			'<button type="button" class="btn btn--wide" data-edit>Modifier</button>' +
 			(g.checkedInAt ? '<button type="button" class="btn btn--ghost btn--wide" data-reset>Annuler son passage</button>' : '') +
 			'<button type="button" class="btn btn--danger btn--wide" data-delete>Supprimer</button>' +
-			'</div>';
+			'</div>' +
+			'<h3 class="section-title">Historique</h3><ul class="history" data-history><li class="muted small">Chargement…</li></ul>';
 		var body = openSheet(html);
 
-		var markInvited = function () {
-			if (g.status !== 'pending' || !S.online) { return; }
-			rest('guests/' + g.id + '/invited', 'POST').then(function (d) { upsert(d.guest); afterChange(); }).catch(function () {});
+		var markInvited = function (channel) {
+			if (!S.online) { return; }
+			rest('guests/' + g.id + '/invited', 'POST', { channel: channel }).then(function (d) { upsert(d.guest); afterChange(); loadHistory(); }).catch(function () {});
 		};
-		$$('[data-send]', body).forEach(function (a) { a.addEventListener('click', markInvited); });
+		$$('[data-send]', body).forEach(function (a) { a.addEventListener('click', function () { markInvited(a.getAttribute('data-send')); }); });
+		var loadHistory = function () {
+			var box = $('[data-history]', body);
+			if (!box || !S.online) { if (box) { box.innerHTML = '<li class="muted small">Historique disponible avec une connexion internet.</li>'; } return; }
+			rest('guests/' + g.id + '/history').then(function (d) {
+				box.innerHTML = d.history.length ? d.history.map(function (h) {
+					return '<li class="hist' + (h.ok ? '' : ' is-fail') + '"><span class="hist__icon">' + esc(h.icon) + '</span><span class="hist__main"><b>' + esc(h.label) + '</b><small>' + esc(h.date) + ' · ' + esc(h.who) + '</small></span></li>';
+				}).join('') : '<li class="muted small">Aucun envoi pour le moment.</li>';
+			}).catch(function () {});
+		};
+		loadHistory();
 		var on = function (sel, fn) { var el = $(sel, body); if (el) { el.addEventListener('click', fn); } };
-		on('[data-copy]', function () { copy(g.links.rsvp).then(function () { toast('Lien copié !'); markInvited(); }); });
+		on('[data-copy]', function () { copy(g.links.rsvp).then(function () { toast('Lien copié !'); markInvited('copy'); }); });
 		on('[data-share]', function () {
-			navigator.share({ title: S.session.wedding.names, text: g.links.text }).then(markInvited).catch(function () {});
+			navigator.share({ title: S.session.wedding.names, text: g.links.text }).then(function () { markInvited('share'); }).catch(function () {});
 		});
 		on('[data-email]', function (e) {
 			var b = e.currentTarget;
 			b.classList.add('is-loading');
-			rest('guests/' + g.id + '/email', 'POST').then(function (d) { upsert(d.guest); afterChange(); toast('E-mail envoyé à ' + g.firstName + ' ✉'); })
+			rest('guests/' + g.id + '/email', 'POST').then(function (d) { upsert(d.guest); afterChange(); loadHistory(); toast('E-mail envoyé à ' + g.firstName + ' ✉'); })
 				.catch(function (err) { toast(err.message); }).then(function () { b.classList.remove('is-loading'); });
 		});
 		on('[data-edit]', function () { guestForm(g); });

@@ -207,3 +207,14 @@ a{color:inherit}
 .quota__row.is-full small{color:#c0545f;font-weight:700}
 .form__hint{margin:0;padding:10px 14px;border-radius:12px;background:#fff4dc;color:#7b5a14;font-size:13.5px;font-weight:600}
 .form__hint.is-full{background:#fbe5e5;color:#a33c3c}
+
+/* History */
+.history{list-style:none;margin:0 0 10px;padding:0;background:#fff;border:1px solid #f0e4d8;border-radius:16px}
+.history li{padding:10px 14px;border-bottom:1px solid #f6eee7}
+.history li:last-child{border-bottom:0}
+.hist{display:flex;gap:12px;align-items:center}
+.hist__icon{flex:none;width:32px;height:32px;border-radius:50%;background:var(--wrp-blush);display:flex;align-items:center;justify-content:center;font-size:14px}
+.hist__main b{display:block;font-size:13.5px;font-weight:600}
+.hist__main small{color:#8b7b71;font-size:12px}
+.hist.is-fail .hist__icon{background:#fbe5e5}
+.hist.is-fail b{color:#a33c3c}
