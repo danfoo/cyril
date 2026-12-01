@@ -153,16 +153,36 @@ class WRP_Roles {
 		return $user instanceof WP_User && $user->exists() && user_can( $user, 'wrp_scan' ) && ! user_can( $user, 'wrp_manage_guests' ) && ! user_can( $user, 'edit_posts' );
 	}
 
+	/**
+	 * « Marié(e) » accounts use the app only: no wp-admin (the administrator
+	 * handles import, messages and settings).
+	 *
+	 * @param WP_User|null $user User.
+	 */
+	public static function is_spouse_app_only( $user = null ) {
+		$user = $user ? $user : wp_get_current_user();
+		return $user instanceof WP_User && $user->exists()
+			&& in_array( 'wrp_spouse', (array) $user->roles, true )
+			&& ! user_can( $user, 'wrp_manage_settings' ) && ! user_can( $user, 'edit_posts' );
+	}
+
 	public static function keep_scanners_out() {
-		if ( wp_doing_ajax() || ! self::is_scanner_only() ) {
+		// AJAX and admin-post are used by the app and the public pages.
+		if ( wp_doing_ajax() || ( isset( $GLOBALS['pagenow'] ) && 'admin-post.php' === $GLOBALS['pagenow'] ) ) {
 			return;
 		}
-		wp_safe_redirect( WRP_Public::url( 'scanner' ) );
-		exit;
+		if ( self::is_scanner_only() ) {
+			wp_safe_redirect( WRP_Public::url( 'scanner' ) );
+			exit;
+		}
+		if ( self::is_spouse_app_only() ) {
+			wp_safe_redirect( WRP_Public::url( 'app' ) );
+			exit;
+		}
 	}
 
 	public static function admin_bar( $show ) {
-		return self::is_scanner_only() ? false : $show;
+		return self::is_scanner_only() || self::is_spouse_app_only() ? false : $show;
 	}
 
 	public static function login_redirect( $redirect_to, $requested, $user ) {

@@ -86,6 +86,8 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 
 ## Application « Espace mariés » (installable sur téléphone)
 
+> Les comptes **Marié(e)** n'ont accès qu'à l'application : l'administration WordPress (`/wp-admin`) les renvoie vers `/espace-maries/`, et la barre d'administration est masquée. L'administrateur garde la main sur l'import CSV, les messages et les réglages.
+
 L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une PWA : elle s'installe sur l'écran d'accueil depuis le navigateur, sans passer par un store.
 
 - **Page de connexion** : avec l'e-mail ou l'identifiant WordPress. On reste connecté sur le téléphone.
