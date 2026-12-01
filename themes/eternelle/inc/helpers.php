@@ -284,7 +284,7 @@ function eternelle_sections() {
 		if ( 'gallery' === $key && ! eternelle_gallery_images() && ! is_customize_preview() ) {
 			continue;
 		}
-		if ( 'wishes' === $key && ! shortcode_exists( 'wrp_wishes_carousel' ) ) {
+		if ( 'wishes' === $key && ( ! shortcode_exists( 'wrp_wishes_carousel' ) || ( class_exists( 'WRP_Wishes' ) && ! WRP_Wishes::enabled() ) ) ) {
 			continue;
 		}
 		$out[ $key ] = $label;

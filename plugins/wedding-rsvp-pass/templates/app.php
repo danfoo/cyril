@@ -82,7 +82,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<main class="views">
 			<!-- Home -->
 			<div class="view" data-view="home">
-				<button type="button" class="alert-wishes" data-go="wishes" data-wishes-alert hidden>
+				<button type="button" class="alert-wishes" data-go="wishes" data-feature="guestbook" data-wishes-alert hidden>
 					<span class="alert-wishes__icon">✒</span>
 					<span><b data-wishes-alert-text></b><small><?php esc_html_e( 'Touchez ici pour les lire et les publier sur le site', 'wedding-rsvp-pass' ); ?></small></span>
 					<span class="alert-wishes__go">›</span>
@@ -98,7 +98,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<button type="button" class="quick__btn" data-action="add"><b>＋</b><?php esc_html_e( 'Ajouter un invité', 'wedding-rsvp-pass' ); ?></button>
 					<button type="button" class="quick__btn" data-action="pending"><b>✉</b><?php esc_html_e( 'Inviter les retardataires', 'wedding-rsvp-pass' ); ?></button>
 					<a class="quick__btn" data-scanner-link href="<?php echo esc_url( $config['scannerUrl'] ); ?>"><b>▣</b><?php esc_html_e( 'Scanner le jour J', 'wedding-rsvp-pass' ); ?></a>
-					<button type="button" class="quick__btn" data-go="wishes"><b>✒</b><?php esc_html_e( 'Livre d’or', 'wedding-rsvp-pass' ); ?> <em class="badge-count" data-wishes-badge hidden></em></button>
+					<button type="button" class="quick__btn" data-go="wishes" data-feature="guestbook"><b>✒</b><?php esc_html_e( 'Livre d’or', 'wedding-rsvp-pass' ); ?> <em class="badge-count" data-wishes-badge hidden></em></button>
 					<button type="button" class="quick__btn" data-install hidden><b>⤓</b><?php esc_html_e( 'Installer l’application', 'wedding-rsvp-pass' ); ?></button>
 				</div>
 				<h3 class="section-title"><?php esc_html_e( 'Dernières réponses', 'wedding-rsvp-pass' ); ?></h3>
@@ -149,10 +149,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="menu">
 					<button type="button" class="menu__item" data-install hidden>⤓ <?php esc_html_e( 'Installer l’application sur ce téléphone', 'wedding-rsvp-pass' ); ?></button>
 					<button type="button" class="menu__item" data-ios-help hidden>⤓ <?php esc_html_e( 'Ajouter à l’écran d’accueil (iPhone)', 'wedding-rsvp-pass' ); ?></button>
-					<button type="button" class="menu__item" data-go="wishes">✒ <?php esc_html_e( 'Livre d’or (valider les messages)', 'wedding-rsvp-pass' ); ?></button>
+					<button type="button" class="menu__item" data-go="wishes" data-feature="guestbook">✒ <?php esc_html_e( 'Livre d’or (valider les messages)', 'wedding-rsvp-pass' ); ?></button>
 					<a class="menu__item" data-scanner-link href="<?php echo esc_url( $config['scannerUrl'] ); ?>">▣ <?php esc_html_e( 'Scanner du jour J', 'wedding-rsvp-pass' ); ?></a>
 					<a class="menu__item" data-admin-link href="#" target="_blank" rel="noopener">⚙ <?php esc_html_e( 'Administration complète (import, messages…)', 'wedding-rsvp-pass' ); ?></a>
-					<a class="menu__item" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">♥ <?php esc_html_e( 'Voir le site du mariage', 'wedding-rsvp-pass' ); ?></a>
+					<a class="menu__item" data-feature="site" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">♥ <?php esc_html_e( 'Voir le site du mariage', 'wedding-rsvp-pass' ); ?></a>
 					<button type="button" class="menu__item" data-force-update>⟳ <?php esc_html_e( 'Actualiser l’application (dernière version)', 'wedding-rsvp-pass' ); ?></button>
 					<button type="button" class="menu__item menu__item--danger" data-logout>⎋ <?php esc_html_e( 'Se déconnecter', 'wedding-rsvp-pass' ); ?></button>
 				</div>
@@ -163,7 +163,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<nav class="tabbar" data-tabbar>
 			<button type="button" data-go="home" class="is-active"><i>⌂</i><span><?php esc_html_e( 'Accueil', 'wedding-rsvp-pass' ); ?></span></button>
 			<button type="button" data-go="guests"><i>♥</i><span><?php esc_html_e( 'Invités', 'wedding-rsvp-pass' ); ?></span></button>
-			<button type="button" data-go="wishes" class="tab-wishes"><i>✒</i><span><?php esc_html_e( 'Livre d’or', 'wedding-rsvp-pass' ); ?></span><em class="tab-badge" data-wishes-tab-badge hidden></em></button>
+			<button type="button" data-go="wishes" class="tab-wishes" data-feature="guestbook"><i>✒</i><span><?php esc_html_e( 'Livre d’or', 'wedding-rsvp-pass' ); ?></span><em class="tab-badge" data-wishes-tab-badge hidden></em></button>
 			<a data-scanner-link href="<?php echo esc_url( $config['scannerUrl'] ); ?>"><i>▣</i><span><?php esc_html_e( 'Scanner', 'wedding-rsvp-pass' ); ?></span></a>
 			<button type="button" data-go="team"><i>☺</i><span><?php esc_html_e( 'Équipe', 'wedding-rsvp-pass' ); ?></span></button>
 		</nav>

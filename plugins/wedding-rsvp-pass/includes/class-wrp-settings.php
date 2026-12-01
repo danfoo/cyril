@@ -47,6 +47,8 @@ class WRP_Settings {
 			'allow_change_after_confirm' => 1,
 			'wishes_moderation'  => 1,
 			'wishes_from_rsvp'   => 1,
+			'guestbook_enabled'  => 1,
+			'app_only'           => 0,
 		);
 
 		/**

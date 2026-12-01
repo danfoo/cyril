@@ -99,6 +99,10 @@ class WRP_App {
 				'admin'    => user_can( $u, 'wrp_manage_guests' ) || user_can( $u, 'edit_posts' ),
 			),
 			'lists'      => $lists,
+			'features'   => array(
+				'guestbook' => WRP_Wishes::enabled(),
+				'site'      => ! WRP_Settings::get( 'app_only' ),
+			),
 			'owners'     => self::owner_choices(),
 			'restNonce'  => wp_create_nonce( 'wp_rest' ),
 			'scannerKey' => $can_scan ? self::personal_scan_key( $u->ID ) : '',

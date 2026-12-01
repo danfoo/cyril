@@ -314,8 +314,22 @@
 		if (e.target.closest('[data-sheet-close]')) { closeSheet(); }
 	});
 
+	function feature(name) {
+		var f = S.session && S.session.features;
+		return !f || f[name] !== false;
+	}
+	function applyFeatures() {
+		$$('[data-feature]').forEach(function (el) {
+			var on = feature(el.getAttribute('data-feature'));
+			if (!on) { el.hidden = true; el.setAttribute('data-feature-off', ''); }
+			else if (el.hasAttribute('data-feature-off')) { el.removeAttribute('data-feature-off'); if (!el.hasAttribute('data-wishes-alert')) { el.hidden = false; } }
+		});
+		if (!feature('guestbook') && S.view === 'wishes') { go('home'); }
+	}
+
 	function setupMain() {
 		var s = S.session;
+		applyFeatures();
 		$('[data-names]').textContent = s.wedding.names;
 		$('[data-subtitle]').textContent = s.wedding.date + (s.wedding.venue ? ' · ' + s.wedding.venue : '');
 		$$('[data-initials]').forEach(function (el) { el.textContent = s.user.initials; });
@@ -591,7 +605,7 @@
 	 * ---------------------------------------------------------------- */
 	S.wishes = []; S.wishFilter = 'pending'; S.wishCounts = null;
 	function loadWishes(silent) {
-		if (!S.online) { return Promise.resolve(); }
+		if (!S.online || !feature('guestbook')) { return Promise.resolve(); }
 		return rest('wishes').then(function (d) {
 			S.wishes = d.items; S.wishCounts = d.counts;
 			if (!silent && S.wishFilter === 'pending' && !d.counts.pending) { S.wishFilter = 'approved'; }
@@ -608,7 +622,7 @@
 		var tb = $('[data-wishes-tab-badge]');
 		tb.hidden = !c.pending; tb.textContent = c.pending;
 		var al = $('[data-wishes-alert]');
-		al.hidden = !c.pending;
+		al.hidden = !c.pending || !feature('guestbook');
 		$('[data-wishes-alert-text]').textContent = c.pending === 1 ? '1 message du livre d’or attend votre validation' : c.pending + ' messages du livre d’or attendent votre validation';
 		var F = [['pending', 'À valider'], ['approved', 'Publiés'], ['hidden', 'Masqués']];
 		$('[data-wish-filters]').innerHTML = F.map(function (f) {

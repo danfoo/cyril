@@ -32,6 +32,11 @@ class WRP_Public {
 		add_action( 'init', array( __CLASS__, 'add_rewrite_rules' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'route' ), 0 );
+		add_action( 'template_redirect', array( __CLASS__, 'app_only_redirect' ), 1 );
+		if ( WRP_Settings::get( 'app_only' ) ) {
+			add_filter( 'wp_sitemaps_enabled', '__return_false' );
+			add_filter( 'wp_robots', 'wp_robots_no_robots' );
+		}
 		add_filter( 'redirect_canonical', array( __CLASS__, 'no_canonical_for_sw' ), 10, 2 );
 		add_shortcode( 'wrp_countdown', array( __CLASS__, 'shortcode_countdown' ) );
 		add_shortcode( 'wrp_find_invitation', array( __CLASS__, 'shortcode_find' ) );
@@ -153,6 +158,19 @@ class WRP_Public {
 			$args['wrp_token'] = $token;
 		}
 		return add_query_arg( $args, home_url( '/' ) );
+	}
+
+	/**
+	 * « Application seule » mode: no public website, every front-end visit goes to
+	 * the app. RSVP pages, invitation cards, scanner, REST, AJAX, login & admin
+	 * are untouched (they never reach this point or exit earlier).
+	 */
+	public static function app_only_redirect() {
+		if ( ! WRP_Settings::get( 'app_only' ) || is_admin() || wp_doing_ajax() || wp_doing_cron() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_customize_preview() ) {
+			return;
+		}
+		wp_safe_redirect( self::url( 'app' ), 302 );
+		exit;
 	}
 
 	public static function no_canonical_for_sw( $redirect, $requested ) {

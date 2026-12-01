@@ -90,7 +90,8 @@ class WRP_Wishes {
 		add_action(
 			'init',
 			function () {
-				if ( get_option( 'wrp_need_guestbook_page' ) ) {
+				// Create the page only when the guest book is used (once).
+				if ( self::enabled() && ( get_option( 'wrp_need_guestbook_page' ) || ! get_option( 'wrp_guestbook_page' ) ) ) {
 					delete_option( 'wrp_need_guestbook_page' );
 					self::ensure_page();
 				}
@@ -102,6 +103,13 @@ class WRP_Wishes {
 	/* ------------------------------------------------------------------
 	 * Model
 	 * ---------------------------------------------------------------- */
+
+	/**
+	 * Guest book switched on (Messages & réglages → Livre d'or)?
+	 */
+	public static function enabled() {
+		return (bool) WRP_Settings::get( 'guestbook_enabled' );
+	}
 
 	public static function moderated() {
 		return (bool) WRP_Settings::get( 'wishes_moderation' );
@@ -203,7 +211,7 @@ class WRP_Wishes {
 	 * @param object $guest Guest row.
 	 */
 	public static function from_guest( $guest ) {
-		if ( ! WRP_Settings::get( 'wishes_from_rsvp' ) || ! $guest || '' === trim( (string) $guest->guest_message ) ) {
+		if ( ! self::enabled() || ! WRP_Settings::get( 'wishes_from_rsvp' ) || ! $guest || '' === trim( (string) $guest->guest_message ) ) {
 			return;
 		}
 		global $wpdb;
@@ -270,6 +278,9 @@ class WRP_Wishes {
 	}
 
 	public static function rest_list( WP_REST_Request $r ) {
+		if ( ! self::enabled() ) {
+			return rest_ensure_response( array( 'items' => array(), 'total' => 0 ) );
+		}
 		$res = self::query( 'approved', (int) $r->get_param( 'per_page' ) ? (int) $r->get_param( 'per_page' ) : 12, (int) $r->get_param( 'offset' ) );
 		return rest_ensure_response(
 			array(
@@ -280,6 +291,9 @@ class WRP_Wishes {
 	}
 
 	public static function rest_submit( WP_REST_Request $r ) {
+		if ( ! self::enabled() ) {
+			return new WP_Error( 'wrp_off', __( 'Le livre d’or est fermé.', 'wedding-rsvp-pass' ), array( 'status' => 403 ) );
+		}
 		// Honeypot + "too fast" trap (bots submit instantly).
 		if ( '' !== (string) $r->get_param( 'website' ) ) {
 			return rest_ensure_response( array( 'ok' => true, 'status' => 'pending' ) );
@@ -397,6 +411,9 @@ class WRP_Wishes {
 	}
 
 	public static function shortcode_guestbook( $atts = array() ) {
+		if ( ! self::enabled() ) {
+			return '';
+		}
 		$atts = shortcode_atts(
 			array(
 				'title' => __( 'Laissez-nous un petit mot', 'wedding-rsvp-pass' ),
@@ -457,6 +474,9 @@ class WRP_Wishes {
 	 * @param array $atts count, title, kicker, link (1/0), dark (1/0).
 	 */
 	public static function shortcode_carousel( $atts = array() ) {
+		if ( ! self::enabled() ) {
+			return '';
+		}
 		$atts = shortcode_atts(
 			array(
 				'count'  => 12,

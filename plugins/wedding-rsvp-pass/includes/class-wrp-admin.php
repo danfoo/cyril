@@ -28,7 +28,7 @@ class WRP_Admin {
 	}
 
 	public static function menu() {
-		$waiting = WRP_Wishes::moderated() ? WRP_Wishes::counts()['pending'] : 0;
+		$waiting = WRP_Wishes::enabled() && WRP_Wishes::moderated() ? WRP_Wishes::counts()['pending'] : 0;
 		add_menu_page(
 			__( 'Invités du mariage', 'wedding-rsvp-pass' ),
 			__( 'Invités', 'wedding-rsvp-pass' ) . ( $waiting ? ' <span class="awaiting-mod">' . (int) $waiting . '</span>' : '' ),
@@ -40,8 +40,8 @@ class WRP_Admin {
 		);
 		add_submenu_page( self::PAGE_GUESTS, __( 'Liste des invités', 'wedding-rsvp-pass' ), __( 'Liste des invités', 'wedding-rsvp-pass' ), 'wrp_manage_guests', self::PAGE_GUESTS, array( __CLASS__, 'page_guests' ) );
 		add_submenu_page( self::PAGE_GUESTS, __( 'Jour J – Scanner', 'wedding-rsvp-pass' ), __( 'Jour J – Scanner', 'wedding-rsvp-pass' ), 'wrp_manage_guests', self::PAGE_SCANNER, array( __CLASS__, 'page_scanner' ) );
-		$pending = WRP_Wishes::counts()['pending'];
-		add_submenu_page( self::PAGE_GUESTS, __( 'Livre d’or', 'wedding-rsvp-pass' ), __( 'Livre d’or', 'wedding-rsvp-pass' ) . ( $pending ? ' <span class="awaiting-mod">' . (int) $pending . '</span>' : '' ), 'wrp_manage_guests', 'wrp-wishes', array( __CLASS__, 'page_wishes' ) );
+		$pending = WRP_Wishes::enabled() ? WRP_Wishes::counts()['pending'] : 0;
+		if ( WRP_Wishes::enabled() ) add_submenu_page( self::PAGE_GUESTS, __( 'Livre d’or', 'wedding-rsvp-pass' ), __( 'Livre d’or', 'wedding-rsvp-pass' ) . ( $pending ? ' <span class="awaiting-mod">' . (int) $pending . '</span>' : '' ), 'wrp_manage_guests', 'wrp-wishes', array( __CLASS__, 'page_wishes' ) );
 		add_submenu_page( self::PAGE_GUESTS, __( 'Messages & réglages', 'wedding-rsvp-pass' ), __( 'Messages & réglages', 'wedding-rsvp-pass' ), 'wrp_manage_guests', self::PAGE_SETTINGS, array( __CLASS__, 'page_settings' ) );
 	}
 
@@ -966,7 +966,7 @@ class WRP_Admin {
 	 * Visible reminder on every admin screen while wishes wait for approval.
 	 */
 	public static function wishes_notice() {
-		if ( ! current_user_can( 'wrp_manage_guests' ) || ! WRP_Wishes::moderated() ) {
+		if ( ! current_user_can( 'wrp_manage_guests' ) || ! WRP_Wishes::enabled() || ! WRP_Wishes::moderated() ) {
 			return;
 		}
 		$screen = get_current_screen();
@@ -1105,9 +1105,18 @@ class WRP_Admin {
 					'email_from_address' => array( 'email', __( 'Adresse de l’expéditeur (optionnel)', 'wedding-rsvp-pass' ) ),
 				),
 			),
+			'site'      => array(
+				'title'  => __( 'Mode du site', 'wedding-rsvp-pass' ),
+				'admin'  => true,
+				'help'   => __( 'Application seule : pas de site vitrine. Toute visite est envoyée vers l’Espace mariés ; seuls restent accessibles les pages de réponse et les cartons des invités, le scanner et l’administration. Aucun thème particulier n’est nécessaire.', 'wedding-rsvp-pass' ),
+				'fields' => array(
+					'app_only' => array( 'checkbox', __( 'Application seule (pas de site du mariage)', 'wedding-rsvp-pass' ) ),
+				),
+			),
 			'guestbook' => array(
 				'title'  => __( 'Livre d’or', 'wedding-rsvp-pass' ),
 				'fields' => array(
+					'guestbook_enabled' => array( 'checkbox', __( 'Activer le livre d’or (page, carrousel, validation dans l’application)', 'wedding-rsvp-pass' ) ),
 					'wishes_moderation' => array( 'checkbox', __( 'Les messages sont publiés seulement après votre validation (recommandé)', 'wedding-rsvp-pass' ) ),
 					'wishes_from_rsvp'  => array( 'checkbox', __( 'Ajouter au livre d’or les petits mots laissés lors de la réponse (RSVP)', 'wedding-rsvp-pass' ) ),
 				),
@@ -1149,7 +1158,7 @@ class WRP_Admin {
 				<section class="wrp-card">
 					<h2><?php echo esc_html( $section['title'] ); ?></h2>
 					<?php if ( ! empty( $section['help'] ) ) : ?>
-						<p class="wrp-muted"><code><?php echo esc_html( $section['help'] ); ?></code></p>
+						<p class="wrp-muted"><?php echo 'messages' === $sid ? '<code>' . esc_html( $section['help'] ) . '</code>' : esc_html( $section['help'] ); ?></p>
 					<?php endif; ?>
 					<div class="wrp-grid">
 					<?php foreach ( $section['fields'] as $key => $field ) : ?>

@@ -114,6 +114,25 @@ L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une
   - en secours : Compte → « Actualiser l'application ».
   - les pages de l'application sont exclues des extensions de cache (WP Rocket, LiteSpeed, W3TC, WP Super Cache…).
 
+## Formule « application seule » (sans site de mariage)
+
+Cette formule sert aux clients qui ont seulement besoin de gérer leurs invités.
+
+1. Installez WordPress (un sous-domaine suffit, par ex. `client.votredomaine.com`) et le plugin **Wedding RSVP Pass**. Le thème Éternelle n'est pas nécessaire, n'importe quel thème convient.
+2. Réglez les permaliens : Réglages → Permaliens → « Titre de la publication ».
+3. Dans **Invités → Messages & réglages** :
+   - section **Mode du site** : cochez « Application seule » ;
+   - section **Livre d'or** : décochez « Activer le livre d'or » ;
+   - section **Les mariés** : renseignez les prénoms, la date et le lieu, qui apparaissent dans l'application, les messages et les cartons.
+4. Créez les comptes des mariés : Utilisateurs → Ajouter, rôle « Marié(e) ».
+5. Envoyez-leur le lien `…/espace-maries/`.
+
+Ce que ça donne :
+- toute visite du site renvoie vers l'Espace mariés ;
+- les liens de réponse des invités, les cartons QR, le scanner et l'administration continuent de fonctionner ;
+- le site n'est plus indexé par les moteurs de recherche et le plan du site est désactivé ;
+- le livre d'or disparaît partout : onglet, bandeau et menu de l'application, menu de l'administration, page, carrousel, petits mots RSVP.
+
 ## Elementor
 
 Le thème est compatible avec Elementor (gratuit) et Elementor Pro.
