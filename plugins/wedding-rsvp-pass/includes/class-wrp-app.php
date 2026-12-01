@@ -96,7 +96,8 @@ class WRP_App {
 				'all'      => WRP_Roles::can_manage_all(),
 				'scan'     => $can_scan,
 				'team'     => user_can( $u, 'wrp_manage_guests' ),
-				'admin'    => user_can( $u, 'wrp_manage_guests' ) || user_can( $u, 'edit_posts' ),
+				// Link to wp-admin: only for the site administrator, not for the couple.
+				'admin'    => user_can( $u, 'wrp_manage_settings' ),
 			),
 			'lists'      => $lists,
 			'features'   => array(

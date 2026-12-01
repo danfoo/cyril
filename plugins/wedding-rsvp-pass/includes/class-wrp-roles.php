@@ -170,7 +170,7 @@ class WRP_Roles {
 			return WRP_Public::url( 'scanner' );
 		}
 		if ( $user instanceof WP_User && in_array( 'wrp_spouse', (array) $user->roles, true ) && ( ! $requested || admin_url() === $redirect_to ) ) {
-			return admin_url( 'admin.php?page=wrp-guests' );
+			return WRP_Public::url( 'app' );
 		}
 		return $redirect_to;
 	}
