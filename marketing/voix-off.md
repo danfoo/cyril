@@ -1,6 +1,8 @@
 # Voix off – Wedding RSVP Pass
 
-Ce texte vaut pour les deux vidéos (16:9 et Reel 9:16), qui ont le même minutage. Durée totale : 1 min 16.
+Ce texte vaut pour les deux vidéos (16:9 et Reel 9:16), qui ont le même minutage. Durée totale : 1 min 17.
+
+**La voix enregistrée est déjà intégrée aux deux vidéos.** Le texte ci-dessous reste la référence si vous refaites une prise.
 
 **Ton** : chaleureux et souriant, élégant sans être solennel, comme une organisatrice de mariage qui partage un bon plan. Débit posé, environ 2,3 mots par seconde. Laissez respirer les silences : la musique et l'image font le reste.
 
