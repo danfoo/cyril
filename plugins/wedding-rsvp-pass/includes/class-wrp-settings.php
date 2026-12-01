@@ -53,6 +53,7 @@ class WRP_Settings {
 			'remind_body'        => "Cher(e) {prenom},\n\nNous n'avons pas encore reçu votre réponse pour notre mariage du {date}. Pourriez-vous nous dire si vous serez présent(e) avant le {date_limite} ? Il suffit de cliquer ici :\n\n{lien}\n\nMerci et à très vite,\n{maries}",
 			'remind_whatsapp'    => "Bonjour {prenom} 😊 Petit rappel : pourriez-vous nous confirmer votre présence à notre mariage du {date}, avant le {date_limite} ? Votre lien : {lien} Merci ! {maries}",
 			'remind_auto_days'   => 0,
+			'card_whatsapp'      => "Bonjour {prenom} 😊 Merci d'avoir confirmé ! Voici votre carton d'invitation pour notre mariage du {date}, à présenter à l'entrée : {carton} À très vite ! {maries}",
 			'quota_total'        => 0,
 			'quota_a'            => 0,
 			'quota_b'            => 0,

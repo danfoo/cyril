@@ -226,3 +226,6 @@ a{color:inherit}
 .row .btn--small{flex:none;padding:8px 12px;font-size:12px}
 .form label>span em{font-style:normal;text-transform:none;letter-spacing:0;color:#a3938a;font-weight:500}
 .form select{appearance:auto}
+
+.remind-title.is-invite{color:var(--wrp-dark)}
+.actions .remind-title:first-child{margin-top:0}

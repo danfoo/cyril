@@ -582,21 +582,32 @@
 			['Régime', g.dietary], ['Liste', S.session.can.all ? g.owner : ''],
 			['Code du carton', g.code], ['Arrivé·e', g.checkedInAt ? g.checkedInAt.slice(11, 16) : ''], ['Notes', g.notes]
 		].filter(function (r) { return r[1] !== '' && r[1] != null; });
+		var waiting = g.status === 'invited';
 		var pill = g.checkedInAt ? '<span class="pill pill--in">✓ Arrivé·e</span>' : '<span class="pill pill--' + g.status + '">' + esc(g.statusLabel) + '</span>';
 		var html = '<h2>' + esc(g.name) + '</h2>' + pill +
 			'<ul class="info">' + rows.map(function (r) { return '<li><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></li>'; }).join('') + '</ul>' +
 			(g.message ? '<p class="quote">« ' + esc(g.message) + ' »</p>' : '') +
 			'<div class="actions">' +
-			(g.links.whatsapp ? '<a class="btn btn--wa" data-send="whatsapp" href="' + esc(g.links.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
-			(g.links.sms ? '<a class="btn btn--ghost" data-send="sms" href="' + esc(g.links.sms) + '">SMS</a>' : '') +
-			(g.email ? '<button type="button" class="btn btn--ghost" data-email>' + (g.code ? 'Renvoyer le carton' : 'Envoyer par e-mail') + '</button>' : '') +
+			(waiting
+				// Already invited, no answer yet: only the reminder buttons.
+				? '<p class="remind-title btn--wide">🔔 Pas encore de réponse : relancer</p>' +
+					(g.links.remindWhatsapp ? '<a class="btn btn--wa" data-send="reminder_whatsapp" href="' + esc(g.links.remindWhatsapp) + '" target="_blank" rel="noopener">Relance WhatsApp</a>' : '') +
+					(g.links.remindSms ? '<a class="btn btn--ghost" data-send="reminder_sms" href="' + esc(g.links.remindSms) + '">Relance SMS</a>' : '') +
+					(g.email ? '<button type="button" class="btn btn--ghost' + (g.phone ? ' btn--wide' : ' btn--wide') + '" data-remind>Relance par e-mail</button>' : '')
+				// Confirmed with a card: send the card (not the RSVP link again).
+				: g.links.card
+				? '<p class="remind-title btn--wide is-invite">🎟 Envoyer son carton d’invitation</p>' +
+					(g.links.cardWhatsapp ? '<a class="btn btn--wa" data-send="card_whatsapp" href="' + esc(g.links.cardWhatsapp) + '" target="_blank" rel="noopener">Carton WhatsApp</a>' : '') +
+					(g.links.cardSms ? '<a class="btn btn--ghost" data-send="card_sms" href="' + esc(g.links.cardSms) + '">Carton SMS</a>' : '') +
+					(g.email ? '<button type="button" class="btn btn--ghost btn--wide" data-email>Carton par e-mail</button>' : '')
+				// Not invited yet / declined: normal sending buttons.
+				: (g.status === 'pending' ? '<p class="remind-title btn--wide is-invite">✉ Envoyer l’invitation</p>' : '') +
+					(g.links.whatsapp ? '<a class="btn btn--wa" data-send="whatsapp" href="' + esc(g.links.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+					(g.links.sms ? '<a class="btn btn--ghost" data-send="sms" href="' + esc(g.links.sms) + '">SMS</a>' : '') +
+					(g.email ? '<button type="button" class="btn btn--ghost" data-email>' + (g.code ? 'Renvoyer le carton' : 'Envoyer par e-mail') + '</button>' : '')) +
 			(navigator.share ? '<button type="button" class="btn btn--ghost" data-share>Partager…</button>' : '') +
-			'<button type="button" class="btn btn--ghost" data-copy>Copier le lien</button>' +
+			'<button type="button" class="btn btn--ghost" data-copy>' + (g.links.card ? 'Copier le lien du carton' : 'Copier le lien') + '</button>' +
 			(g.links.card ? '<a class="btn btn--gold" href="' + esc(g.links.card) + '" target="_blank" rel="noopener">Voir le carton</a>' : '') +
-			(g.status === 'invited' ? '<p class="remind-title btn--wide">🔔 Pas encore de réponse : relancer</p>' +
-				(g.links.remindWhatsapp ? '<a class="btn btn--wa" data-send="reminder_whatsapp" href="' + esc(g.links.remindWhatsapp) + '" target="_blank" rel="noopener">Relance WhatsApp</a>' : '') +
-				(g.links.remindSms ? '<a class="btn btn--ghost" data-send="reminder_sms" href="' + esc(g.links.remindSms) + '">Relance SMS</a>' : '') +
-				(g.email ? '<button type="button" class="btn btn--ghost' + (g.phone ? '' : ' btn--wide') + '" data-remind>Relance par e-mail</button>' : '') : '') +
 			'<button type="button" class="btn btn--wide" data-edit>Modifier</button>' +
 			(g.checkedInAt ? '<button type="button" class="btn btn--ghost btn--wide" data-reset>Annuler son passage</button>' : '') +
 			'<button type="button" class="btn btn--danger btn--wide" data-delete>Supprimer</button>' +
@@ -620,9 +631,10 @@
 		};
 		loadHistory();
 		var on = function (sel, fn) { var el = $(sel, body); if (el) { el.addEventListener('click', fn); } };
-		on('[data-copy]', function () { copy(g.links.rsvp).then(function () { toast('Lien copié !'); markInvited('copy'); }); });
+		on('[data-copy]', function () { copy(g.links.card || g.links.rsvp).then(function () { toast(g.links.card ? 'Lien du carton copié !' : 'Lien copié !'); markInvited('copy'); }); });
+		// (copy / share keep their own channel in the history)
 		on('[data-share]', function () {
-			navigator.share({ title: S.session.wedding.names, text: g.links.text }).then(function () { markInvited('share'); }).catch(function () {});
+			navigator.share({ title: S.session.wedding.names, text: waiting && g.links.remindText ? g.links.remindText : g.links.text }).then(function () { markInvited('share'); }).catch(function () {});
 		});
 		on('[data-email]', function (e) {
 			var b = e.currentTarget;

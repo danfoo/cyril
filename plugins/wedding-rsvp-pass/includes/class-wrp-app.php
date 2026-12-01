@@ -378,6 +378,9 @@ class WRP_App {
 				'sms'      => $g->phone ? WRP_Guests::sms_url( $g ) : '',
 				'remindWhatsapp' => $g->phone ? WRP_Guests::whatsapp_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
 				'remindSms'      => $g->phone ? WRP_Guests::sms_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
+				'remindText'     => WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ),
+				'cardWhatsapp'   => $has_card && $g->phone ? WRP_Guests::whatsapp_url( $g, WRP_Guests::fill( WRP_Settings::get( 'card_whatsapp' ), $g ) ) : '',
+				'cardSms'        => $has_card && $g->phone ? WRP_Guests::sms_url( $g, WRP_Guests::fill( WRP_Settings::get( 'card_whatsapp' ), $g ) ) : '',
 				'text'     => WRP_Guests::fill( WRP_Settings::get( 'whatsapp_text' ), $g ),
 			),
 		);

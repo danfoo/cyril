@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WRP_Log {
 
-	const CHANNELS = array( 'email', 'email_card', 'whatsapp', 'sms', 'copy', 'share', 'self', 'reminder_email', 'reminder_whatsapp', 'reminder_sms', 'reminder_auto' );
+	const CHANNELS = array( 'email', 'email_card', 'whatsapp', 'sms', 'copy', 'share', 'self', 'reminder_email', 'reminder_whatsapp', 'reminder_sms', 'reminder_auto', 'card_whatsapp', 'card_sms' );
 
 	public static function table() {
 		global $wpdb;
@@ -110,6 +110,8 @@ class WRP_Log {
 			'reminder_whatsapp' => __( 'Relance WhatsApp préparée', 'wedding-rsvp-pass' ),
 			'reminder_sms'      => __( 'Relance SMS préparée', 'wedding-rsvp-pass' ),
 			'reminder_auto'     => __( 'Relance automatique par e-mail', 'wedding-rsvp-pass' ),
+			'card_whatsapp'     => __( 'Carton envoyé par WhatsApp (préparé)', 'wedding-rsvp-pass' ),
+			'card_sms'          => __( 'Carton envoyé par SMS (préparé)', 'wedding-rsvp-pass' ),
 		);
 		switch ( $row->event ) {
 			case 'sent':
@@ -138,6 +140,8 @@ class WRP_Log {
 			'reminder_whatsapp' => '🔔',
 			'reminder_sms'      => '🔔',
 			'reminder_auto'     => '🔔',
+			'card_whatsapp'     => '🎟',
+			'card_sms'          => '🎟',
 		);
 		switch ( $row->event ) {
 			case 'sent':
@@ -258,6 +262,8 @@ class WRP_Log {
 			'reminder_whatsapp' => __( 'relance WhatsApp', 'wedding-rsvp-pass' ),
 			'reminder_sms'      => __( 'relance SMS', 'wedding-rsvp-pass' ),
 			'reminder_auto'     => __( 'relance auto', 'wedding-rsvp-pass' ),
+			'card_whatsapp'     => __( 'carton WhatsApp', 'wedding-rsvp-pass' ),
+			'card_sms'          => __( 'carton SMS', 'wedding-rsvp-pass' ),
 		);
 		if ( '' === $channel ) {
 			return __( 'envoyé', 'wedding-rsvp-pass' );
