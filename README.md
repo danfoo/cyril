@@ -114,6 +114,17 @@ L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une
   - en secours : Compte → « Actualiser l'application ».
   - les pages de l'application sont exclues des extensions de cache (WP Rocket, LiteSpeed, W3TC, WP Super Cache…).
 
+## Relances des invités sans réponse
+
+- **Message de relance** : à régler dans Messages & réglages, avec un objet d'e-mail, un e-mail et un texte WhatsApp/SMS. Les mêmes variables que l'invitation sont disponibles : `{prenom}`, `{date_limite}`, `{lien}`…
+- **Pour un invité** : dans sa fiche, s'il n'a pas répondu, des boutons « Relance WhatsApp », « Relance SMS » et « Relance par e-mail ».
+- **Pour tous** : dans l'application, filtre « Sans réponse » → bouton « Relancer les N invités sans réponse ». Il permet d'envoyer :
+  - un e-mail groupé à ceux qui ont une adresse ;
+  - un WhatsApp ou un SMS, un par un, pour les autres.
+- **Dans l'administration** : action groupée « Relancer par e-mail (sans réponse) ».
+- **Relance automatique** (facultative) : « nombre de jours avant la date limite ». Un seul e-mail par invité, envoyé automatiquement par WordPress deux fois par jour.
+- Chaque relance apparaît dans l'historique de l'invité (🔔).
+
 ## Historique des envois
 
 Chaque invité a son historique, visible dans sa fiche (application et administration). On y trouve :

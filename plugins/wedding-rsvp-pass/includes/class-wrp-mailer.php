@@ -33,6 +33,56 @@ class WRP_Mailer {
 	}
 
 	/**
+	 * Reminder for guests who have not answered yet.
+	 *
+	 * @param object $guest   Guest.
+	 * @param string $channel Log channel (reminder_email | reminder_auto).
+	 * @return bool
+	 */
+	public static function send_reminder( $guest, $channel = 'reminder_email' ) {
+		if ( ! is_email( $guest->email ) ) {
+			return false;
+		}
+		$subject = WRP_Guests::fill( WRP_Settings::get( 'remind_subject' ), $guest );
+		$body    = WRP_Guests::fill( WRP_Settings::get( 'remind_body' ), $guest );
+		$html    = self::render( $body, WRP_Guests::rsvp_url( $guest ), __( 'Répondre à l’invitation', 'wedding-rsvp-pass' ) );
+		$sent    = self::send( $guest->email, $subject, $html );
+		WRP_Log::add( $guest->id, 'sent', $channel, $sent );
+		return $sent;
+	}
+
+	public static function init() {
+		add_action( 'wrp_auto_reminders', array( __CLASS__, 'auto_reminders' ) );
+		if ( ! wp_next_scheduled( 'wrp_auto_reminders' ) ) {
+			wp_schedule_event( time() + HOUR_IN_SECONDS, 'twicedaily', 'wrp_auto_reminders' );
+		}
+	}
+
+	/**
+	 * Automatic e-mail reminder, once per guest, N days before the deadline
+	 * (Messages & réglages → « Relance automatique »).
+	 */
+	public static function auto_reminders() {
+		$days = (int) WRP_Settings::get( 'remind_auto_days' );
+		if ( $days <= 0 ) {
+			return;
+		}
+		$deadline = WRP_Settings::deadline_timestamp();
+		$now      = time();
+		if ( $now < $deadline - $days * DAY_IN_SECONDS || $now > $deadline ) {
+			return;
+		}
+		global $wpdb;
+		$t    = WRP_DB::guests_table();
+		$rows = $wpdb->get_results( "SELECT * FROM $t WHERE status = 'invited' AND email <> '' ORDER BY id LIMIT 300" ); // phpcs:ignore
+		foreach ( $rows as $g ) {
+			if ( ! WRP_Log::has( $g->id, 'reminder_auto' ) ) {
+				self::send_reminder( $g, 'reminder_auto' );
+			}
+		}
+	}
+
+	/**
 	 * Send the "here is your card" e-mail after confirmation.
 	 *
 	 * @param object $guest Guest.

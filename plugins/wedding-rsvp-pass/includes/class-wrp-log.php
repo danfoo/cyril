@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WRP_Log {
 
-	const CHANNELS = array( 'email', 'email_card', 'whatsapp', 'sms', 'copy', 'share', 'self' );
+	const CHANNELS = array( 'email', 'email_card', 'whatsapp', 'sms', 'copy', 'share', 'self', 'reminder_email', 'reminder_whatsapp', 'reminder_sms', 'reminder_auto' );
 
 	public static function table() {
 		global $wpdb;
@@ -106,6 +106,10 @@ class WRP_Log {
 			'copy'       => __( 'Lien copié', 'wedding-rsvp-pass' ),
 			'share'      => __( 'Lien partagé', 'wedding-rsvp-pass' ),
 			'self'       => __( 'Lien renvoyé à sa demande (livre d’or / site)', 'wedding-rsvp-pass' ),
+			'reminder_email'    => __( 'Relance envoyée par e-mail', 'wedding-rsvp-pass' ),
+			'reminder_whatsapp' => __( 'Relance WhatsApp préparée', 'wedding-rsvp-pass' ),
+			'reminder_sms'      => __( 'Relance SMS préparée', 'wedding-rsvp-pass' ),
+			'reminder_auto'     => __( 'Relance automatique par e-mail', 'wedding-rsvp-pass' ),
 		);
 		switch ( $row->event ) {
 			case 'sent':
@@ -130,6 +134,10 @@ class WRP_Log {
 			'copy'       => '🔗',
 			'share'      => '↗',
 			'self'       => '✉',
+			'reminder_email'    => '🔔',
+			'reminder_whatsapp' => '🔔',
+			'reminder_sms'      => '🔔',
+			'reminder_auto'     => '🔔',
 		);
 		switch ( $row->event ) {
 			case 'sent':
@@ -246,11 +254,21 @@ class WRP_Log {
 			'copy'       => __( 'lien copié', 'wedding-rsvp-pass' ),
 			'share'      => __( 'partage', 'wedding-rsvp-pass' ),
 			'self'       => 'e-mail',
+			'reminder_email'    => __( 'relance e-mail', 'wedding-rsvp-pass' ),
+			'reminder_whatsapp' => __( 'relance WhatsApp', 'wedding-rsvp-pass' ),
+			'reminder_sms'      => __( 'relance SMS', 'wedding-rsvp-pass' ),
+			'reminder_auto'     => __( 'relance auto', 'wedding-rsvp-pass' ),
 		);
 		if ( '' === $channel ) {
 			return __( 'envoyé', 'wedding-rsvp-pass' );
 		}
 		return isset( $names[ $channel ] ) ? $names[ $channel ] : $channel;
+	}
+
+	public static function has( $guest_id, $channel ) {
+		global $wpdb;
+		$t = self::table();
+		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM $t WHERE guest_id = %d AND event = 'sent' AND channel = %s LIMIT 1", $guest_id, $channel ) ); // phpcs:ignore
 	}
 
 	public static function delete_guest( $guest_id ) {

@@ -370,6 +370,7 @@ class WRP_Admin {
 				<select name="bulk_action">
 					<option value=""><?php esc_html_e( 'Actions groupées', 'wedding-rsvp-pass' ); ?></option>
 					<option value="send"><?php esc_html_e( 'Envoyer l’invitation par e-mail', 'wedding-rsvp-pass' ); ?></option>
+					<option value="remind"><?php esc_html_e( 'Relancer par e-mail (sans réponse)', 'wedding-rsvp-pass' ); ?></option>
 					<option value="resend_card"><?php esc_html_e( 'Renvoyer le carton (confirmés)', 'wedding-rsvp-pass' ); ?></option>
 					<option value="mark_invited"><?php esc_html_e( 'Marquer comme invité', 'wedding-rsvp-pass' ); ?></option>
 					<option value="delete"><?php esc_html_e( 'Supprimer', 'wedding-rsvp-pass' ); ?></option>
@@ -770,6 +771,12 @@ class WRP_Admin {
 			switch ( $action ) {
 				case 'send':
 					$n  += WRP_Mailer::send_invitation( $g ) ? 1 : 0;
+					$msg = $n ? 'sent' : 'sent_none';
+					break;
+				case 'remind':
+					if ( 'invited' === $g->status || 'pending' === $g->status ) {
+						$n += WRP_Mailer::send_reminder( $g ) ? 1 : 0;
+					}
 					$msg = $n ? 'sent' : 'sent_none';
 					break;
 				case 'resend_card':
@@ -1212,6 +1219,10 @@ class WRP_Admin {
 					'invite_subject'  => array( 'text', __( 'Objet de l’e-mail d’invitation', 'wedding-rsvp-pass' ) ),
 					'invite_body'     => array( 'textarea', __( 'E-mail d’invitation', 'wedding-rsvp-pass' ) ),
 					'whatsapp_text'   => array( 'textarea', __( 'Message WhatsApp / SMS', 'wedding-rsvp-pass' ) ),
+					'remind_subject'  => array( 'text', __( 'Relance – objet de l’e-mail', 'wedding-rsvp-pass' ) ),
+					'remind_body'     => array( 'textarea', __( 'Relance – e-mail aux invités qui n’ont pas encore répondu', 'wedding-rsvp-pass' ) ),
+					'remind_whatsapp' => array( 'textarea', __( 'Relance – message WhatsApp / SMS', 'wedding-rsvp-pass' ) ),
+					'remind_auto_days' => array( 'number', __( 'Relance automatique par e-mail : nombre de jours avant la date limite (0 = désactivée)', 'wedding-rsvp-pass' ) ),
 					'confirm_subject' => array( 'text', __( 'Objet de l’e-mail du carton', 'wedding-rsvp-pass' ) ),
 					'confirm_body'    => array( 'textarea', __( 'E-mail envoyé après confirmation (avec le carton)', 'wedding-rsvp-pass' ) ),
 					'country_code'    => array( 'text', __( 'Indicatif pays par défaut pour WhatsApp (ex : 33, 225, 237, 32, 41, 1)', 'wedding-rsvp-pass' ) ),

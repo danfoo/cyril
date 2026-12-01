@@ -411,8 +411,8 @@ class WRP_Guests {
 		return 'https://wa.me/' . $phone . '?text=' . rawurlencode( $text );
 	}
 
-	public static function sms_url( $guest ) {
-		$text = self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest );
+	public static function sms_url( $guest, $text = null ) {
+		$text = null === $text ? self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest ) : $text;
 		return 'sms:' . preg_replace( '/[^0-9+]/', '', (string) $guest->phone ) . '?&body=' . rawurlencode( $text );
 	}
 

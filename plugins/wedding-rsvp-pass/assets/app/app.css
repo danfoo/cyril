@@ -218,3 +218,11 @@ a{color:inherit}
 .hist__main small{color:#8b7b71;font-size:12px}
 .hist.is-fail .hist__icon{background:#fbe5e5}
 .hist.is-fail b{color:#a33c3c}
+
+/* Reminders & form */
+.remind-bar{display:block;width:100%;margin:10px 0 0;padding:13px 16px;border:0;border-radius:14px;background:linear-gradient(135deg,#fff4dc,#fde9d9);box-shadow:0 0 0 1.5px #f0d9a6;font:600 14px Montserrat,sans-serif;color:var(--wrp-dark);cursor:pointer;text-align:left}
+.remind-title{margin:10px 0 0;font-weight:700;font-size:13px;color:#99701a}
+.row.is-done{background:#f3f7ee}
+.row .btn--small{flex:none;padding:8px 12px;font-size:12px}
+.form label>span em{font-style:normal;text-transform:none;letter-spacing:0;color:#a3938a;font-weight:500}
+.form select{appearance:auto}

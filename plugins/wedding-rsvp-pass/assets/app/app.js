@@ -449,6 +449,10 @@
 			return norm([g.name, g.email, g.phone, g.group, g.table, (g.companions || []).join(' ')].join(' ')).indexOf(q) > -1;
 		});
 		$('[data-count]').textContent = plural(list.length, 'invitation', 'invitations');
+		var waiting = S.guests.filter(function (x) { return x.status === 'invited'; }).length;
+		var bar = $('[data-remind-all]');
+		bar.hidden = !(S.filter === 'invited' && waiting);
+		bar.textContent = '🔔 Relancer les ' + waiting + ' invité' + (waiting > 1 ? 's' : '') + ' sans réponse';
 		$('[data-guests]').innerHTML = list.length ? list.map(guestRow).join('') : '<li class="empty">' + (S.guests.length ? 'Aucun invité ne correspond.' : 'Aucun invité pour le moment.<br>Touchez ＋ pour ajouter le premier.') + '</li>';
 	}
 
@@ -519,6 +523,43 @@
 		if (r) { guestDetail(+r.getAttribute('data-guest')); }
 	});
 
+	$('[data-remind-all]').addEventListener('click', remindAll);
+	function remindAll() {
+		if (!S.online) { toast('Connexion internet nécessaire.'); return; }
+		var waiting = S.guests.filter(function (x) { return x.status === 'invited'; });
+		var withMail = waiting.filter(function (x) { return x.email; }).length;
+		var phones = waiting.filter(function (x) { return x.phone; });
+		var body = openSheet('<h2>Relancer les invités sans réponse</h2>' +
+			'<p class="muted">' + plural(waiting.length, 'invité n’a', 'invités n’ont') + ' pas encore répondu. Le message de relance se modifie dans l’administration (Messages & réglages).</p>' +
+			(withMail ? '<button type="button" class="btn btn--gold" data-remind-mail>✉ Relancer par e-mail (' + withMail + ')</button>' : '<p class="muted small">Aucun de ces invités n’a d’adresse e-mail.</p>') +
+			(phones.length ? '<h3 class="section-title">Par WhatsApp ou SMS, un par un</h3><ul class="list" data-remind-list>' + phones.map(function (x) {
+				return '<li><div class="row"><span class="row__av is-invited">' + esc(initials(x.name)) + '</span><span class="row__main"><b>' + esc(x.name) + '</b><small>' + esc(x.lastSent ? 'Dernier envoi : ' + x.lastSent.channel + ' ' + x.lastSent.date : 'jamais envoyé') + '</small></span>' +
+					'<a class="btn btn--wa btn--small" data-send="reminder_whatsapp" data-id="' + x.id + '" href="' + esc(x.links.remindWhatsapp) + '" target="_blank" rel="noopener">WhatsApp</a>' +
+					'<a class="btn btn--ghost btn--small" data-send="reminder_sms" data-id="' + x.id + '" href="' + esc(x.links.remindSms) + '">SMS</a></div></li>';
+			}).join('') + '</ul>' : ''));
+		var mailBtn = $('[data-remind-mail]', body);
+		if (mailBtn) {
+			mailBtn.addEventListener('click', function () {
+				if (!window.confirm('Envoyer la relance par e-mail à ' + withMail + ' invité(s) ?')) { return; }
+				mailBtn.classList.add('is-loading');
+				rest('remind-all', 'POST', { list: S.list }).then(function (d) {
+					mailBtn.textContent = '✓ ' + plural(d.sent, 'relance envoyée', 'relances envoyées') + (d.failed ? ' · ' + d.failed + ' échec(s)' : '');
+					mailBtn.disabled = true;
+					afterChange();
+				}).catch(function (err) { toast(err.message); }).then(function () { mailBtn.classList.remove('is-loading'); });
+			});
+		}
+		$$('[data-remind-list] [data-send]', body).forEach(function (a) {
+			a.addEventListener('click', function () {
+				rest('guests/' + a.getAttribute('data-id') + '/invited', 'POST', { channel: a.getAttribute('data-send') }).catch(function () {});
+				var row = a.closest('.row');
+				row.classList.add('is-done');
+				var sm = $('small', row);
+				sm.textContent = '✓ Relance préparée à l’instant';
+			});
+		});
+	}
+
 	function findGuest(id) { return S.guests.filter(function (g) { return g.id === id; })[0]; }
 	function upsert(g) {
 		var i = S.guests.findIndex(function (x) { return x.id === g.id; });
@@ -552,6 +593,10 @@
 			(navigator.share ? '<button type="button" class="btn btn--ghost" data-share>Partager…</button>' : '') +
 			'<button type="button" class="btn btn--ghost" data-copy>Copier le lien</button>' +
 			(g.links.card ? '<a class="btn btn--gold" href="' + esc(g.links.card) + '" target="_blank" rel="noopener">Voir le carton</a>' : '') +
+			(g.status === 'invited' ? '<p class="remind-title btn--wide">🔔 Pas encore de réponse : relancer</p>' +
+				(g.links.remindWhatsapp ? '<a class="btn btn--wa" data-send="reminder_whatsapp" href="' + esc(g.links.remindWhatsapp) + '" target="_blank" rel="noopener">Relance WhatsApp</a>' : '') +
+				(g.links.remindSms ? '<a class="btn btn--ghost" data-send="reminder_sms" href="' + esc(g.links.remindSms) + '">Relance SMS</a>' : '') +
+				(g.email ? '<button type="button" class="btn btn--ghost' + (g.phone ? '' : ' btn--wide') + '" data-remind>Relance par e-mail</button>' : '') : '') +
 			'<button type="button" class="btn btn--wide" data-edit>Modifier</button>' +
 			(g.checkedInAt ? '<button type="button" class="btn btn--ghost btn--wide" data-reset>Annuler son passage</button>' : '') +
 			'<button type="button" class="btn btn--danger btn--wide" data-delete>Supprimer</button>' +
@@ -585,6 +630,12 @@
 			rest('guests/' + g.id + '/email', 'POST').then(function (d) { upsert(d.guest); afterChange(); loadHistory(); toast('E-mail envoyé à ' + g.firstName + ' ✉'); })
 				.catch(function (err) { toast(err.message); }).then(function () { b.classList.remove('is-loading'); });
 		});
+		on('[data-remind]', function (e) {
+			var b = e.currentTarget;
+			b.classList.add('is-loading');
+			rest('guests/' + g.id + '/remind', 'POST').then(function () { loadHistory(); afterChange(); toast('Relance envoyée à ' + g.firstName + ' 🔔'); })
+				.catch(function (err) { toast(err.message); }).then(function () { b.classList.remove('is-loading'); });
+		});
 		on('[data-edit]', function () { guestForm(g); });
 		on('[data-reset]', function () {
 			if (!window.confirm('Annuler le passage de ' + g.name + ' ?')) { return; }
@@ -603,6 +654,19 @@
 	function field(label, name, value, type, extra) {
 		return '<label><span>' + label + '</span><input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(value == null ? '' : value) + '" ' + (extra || '') + '></label>';
 	}
+	var PRESET_GROUPS = ['Famille', 'Amis', 'Collègues', 'Voisins', 'Église / communauté', 'Enfance / école'];
+	function groupField(current, existing) {
+		var all = PRESET_GROUPS.slice();
+		existing.forEach(function (x) { if (all.indexOf(x) < 0) { all.push(x); } });
+		if (current && all.indexOf(current) < 0) { all.push(current); }
+		return '<label><span>Groupe</span><select name="group" data-group>' +
+			'<option value="">— Aucun —</option>' +
+			all.map(function (x) { return '<option value="' + esc(x) + '"' + (x === current ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('') +
+			'<option value="__other">＋ Autre… (saisir un nouveau groupe)</option>' +
+			'</select></label>' +
+			'<label data-group-other hidden><span>Nouveau groupe</span><input name="groupOther" type="text" placeholder="ex : Amis de fac, Chorale…" autocomplete="off"></label>';
+	}
+
 	function guestForm(g) {
 		if (!S.online) { toast('Connexion internet nécessaire pour modifier la liste.'); return; }
 		var isNew = !g;
@@ -612,11 +676,10 @@
 		var html = '<h2>' + (isNew ? 'Nouvel invité' : 'Modifier ' + esc(g.firstName)) + '</h2><form class="form" data-guest-form novalidate>' +
 			'<p class="form__hint" data-left hidden></p>' +
 			'<div class="two">' + field('Prénom *', 'firstName', g.firstName, 'text', 'required autocomplete="off"') + field('Nom', 'lastName', g.lastName, 'text', 'autocomplete="off"') + '</div>' +
-			field('Téléphone (WhatsApp / SMS)', 'phone', g.phone, 'tel', 'placeholder="+33 6 12 34 56 78"') +
-			field('E-mail', 'email', g.email, 'email', 'autocapitalize="none"') +
+			field('Téléphone (WhatsApp / SMS)', 'phone', g.phone, 'tel', 'placeholder="+' + esc(S.session.countryCode || '33') + ' …"') +
+			field('E-mail <em>(facultatif)</em>', 'email', g.email, 'email', 'autocapitalize="none" placeholder="Pour envoyer l’invitation et le carton par e-mail"') +
 			'<div class="two">' + field('Places (invité inclus)', 'seatsAllowed', g.seatsAllowed, 'number', 'min="1" max="20" inputmode="numeric"') + field('Table', 'table', g.table) + '</div>' +
-			field('Groupe (famille, amis…)', 'group', g.group, 'text', 'list="wrp-groups"') +
-			'<datalist id="wrp-groups">' + groups.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>' +
+			groupField(g.group, groups) +
 			(owners.length > 1 ? '<label><span>Liste</span><select name="ownerId">' + owners.map(function (o) { return '<option value="' + o.id + '"' + (o.id === g.ownerId ? ' selected' : '') + '>Liste de ' + esc(o.label) + '</option>'; }).join('') + '</select></label>' : '') +
 			(!isNew ? '<div class="two"><label><span>Réponse</span><select name="status">' +
 				[['pending', 'À inviter'], ['invited', 'Invité·e – en attente'], ['confirmed', 'Présent·e'], ['declined', 'Absent·e']].map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === g.status ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') +
@@ -630,6 +693,12 @@
 		var body = openSheet(html);
 		var form = $('[data-guest-form]', body);
 		var again = false;
+		var groupSel = $('[data-group]', form);
+		groupSel.addEventListener('change', function () {
+			var other = groupSel.value === '__other';
+			$('[data-group-other]', form).hidden = !other;
+			if (other) { form.groupOther.focus(); }
+		});
 		var hint = $('[data-left]', form);
 		var showLeft = function () {
 			var owner = form.ownerId ? +form.ownerId.value : (g.ownerId || S.session.user.id);
@@ -651,6 +720,9 @@
 			new FormData(form).forEach(function (v, k) { data[k] = v; });
 			if (!String(data.firstName || '').trim()) { err.textContent = 'Le prénom est obligatoire.'; err.hidden = false; again = false; return; }
 			if (data.ownerId) { data.ownerId = +data.ownerId; }
+			if (data.group === '__other') { data.group = String(data.groupOther || '').trim(); }
+			delete data.groupOther;
+			if (!String(data.seatsAllowed || '').trim()) { data.seatsAllowed = 1; }
 			var btns = $$('button[type=submit]', form);
 			btns.forEach(function (b) { b.classList.add('is-loading'); });
 			rest(isNew ? 'guests' : 'guests/' + g.id, 'POST', data).then(function (d) {

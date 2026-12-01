@@ -104,6 +104,7 @@ class WRP_App {
 				'site'      => ! WRP_Settings::get( 'app_only' ),
 			),
 			'owners'     => self::owner_choices(),
+			'countryCode' => preg_replace( '/\D/', '', (string) WRP_Settings::get( 'country_code' ) ),
 			'restNonce'  => wp_create_nonce( 'wp_rest' ),
 			'scannerKey' => $can_scan ? self::personal_scan_key( $u->ID ) : '',
 			'adminUrl'   => admin_url( 'admin.php?page=wrp-guests' ),
@@ -257,10 +258,19 @@ class WRP_App {
 		);
 		register_rest_route(
 			self::NS,
-			'/app/guests/(?P<id>\d+)/(?P<action>email|invited|reset|history)',
+			'/app/guests/(?P<id>\d+)/(?P<action>email|invited|reset|history|remind)',
 			array(
 				'methods'             => 'GET, POST',
 				'callback'            => array( __CLASS__, 'guest_action' ),
+				'permission_callback' => $manage,
+			)
+		);
+		register_rest_route(
+			self::NS,
+			'/app/remind-all',
+			array(
+				'methods'             => 'POST',
+				'callback'            => array( __CLASS__, 'remind_all' ),
 				'permission_callback' => $manage,
 			)
 		);
@@ -366,6 +376,8 @@ class WRP_App {
 				'card'     => $has_card ? WRP_Guests::card_url( $g ) : '',
 				'whatsapp' => $g->phone ? WRP_Guests::whatsapp_url( $g ) : '',
 				'sms'      => $g->phone ? WRP_Guests::sms_url( $g ) : '',
+				'remindWhatsapp' => $g->phone ? WRP_Guests::whatsapp_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
+				'remindSms'      => $g->phone ? WRP_Guests::sms_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
 				'text'     => WRP_Guests::fill( WRP_Settings::get( 'whatsapp_text' ), $g ),
 			),
 		);
@@ -505,6 +517,14 @@ class WRP_App {
 					WRP_Log::add( $g->id, 'sent', $ch );
 				}
 				break;
+			case 'remind':
+				if ( ! is_email( $g->email ) ) {
+					return new WP_Error( 'wrp_no_email', __( 'Cet invité n’a pas d’adresse e-mail.', 'wedding-rsvp-pass' ), array( 'status' => 400 ) );
+				}
+				if ( ! WRP_Mailer::send_reminder( $g ) ) {
+					return new WP_Error( 'wrp_mail', __( 'L’e-mail n’a pas pu être envoyé. Vérifiez la configuration des e-mails du site.', 'wedding-rsvp-pass' ), array( 'status' => 500 ) );
+				}
+				break;
 			case 'history':
 				return rest_ensure_response( array( 'history' => WRP_Log::for_guest( $g->id ) ) );
 			case 'reset':
@@ -512,6 +532,46 @@ class WRP_App {
 				break;
 		}
 		return rest_ensure_response( array( 'guest' => self::format_guest( WRP_Guests::get( $g->id ) ) ) );
+	}
+
+	/**
+	 * E-mail reminder to every guest of the current list who has not answered.
+	 *
+	 * @param WP_REST_Request $r Request (list).
+	 */
+	public static function remind_all( WP_REST_Request $r ) {
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore
+		}
+		$scope = self::scope_from_request( $r );
+		$res   = WRP_Guests::query(
+			array(
+				'owner_id' => $scope,
+				'status'   => 'invited',
+				'per_page' => 1000,
+			)
+		);
+		$sent = 0;
+		$fail = 0;
+		$none = 0;
+		foreach ( $res['items'] as $g ) {
+			if ( ! is_email( $g->email ) ) {
+				++$none;
+				continue;
+			}
+			if ( WRP_Mailer::send_reminder( $g ) ) {
+				++$sent;
+			} else {
+				++$fail;
+			}
+		}
+		return rest_ensure_response(
+			array(
+				'sent'    => $sent,
+				'failed'  => $fail,
+				'noEmail' => $none,
+			)
+		);
 	}
 
 	/* ---------- Welcome team (scan accounts) ---------- */

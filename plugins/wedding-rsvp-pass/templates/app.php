@@ -97,7 +97,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<div class="progress"><div class="progress__bar"><span data-progress></span></div><small data-progress-label></small></div>
 				<div class="quick">
 					<button type="button" class="quick__btn" data-action="add"><b>＋</b><?php esc_html_e( 'Ajouter un invité', 'wedding-rsvp-pass' ); ?></button>
-					<button type="button" class="quick__btn" data-action="pending"><b>✉</b><?php esc_html_e( 'Inviter les retardataires', 'wedding-rsvp-pass' ); ?></button>
+					<button type="button" class="quick__btn" data-action="pending"><b>✉</b><?php esc_html_e( 'Relancer les retardataires', 'wedding-rsvp-pass' ); ?></button>
 					<a class="quick__btn" data-scanner-link href="<?php echo esc_url( $config['scannerUrl'] ); ?>"><b>▣</b><?php esc_html_e( 'Scanner le jour J', 'wedding-rsvp-pass' ); ?></a>
 					<button type="button" class="quick__btn" data-go="wishes" data-feature="guestbook"><b>✒</b><?php esc_html_e( 'Livre d’or', 'wedding-rsvp-pass' ); ?> <em class="badge-count" data-wishes-badge hidden></em></button>
 					<button type="button" class="quick__btn" data-install hidden><b>⤓</b><?php esc_html_e( 'Installer l’application', 'wedding-rsvp-pass' ); ?></button>
@@ -113,6 +113,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 				<div class="chips" data-lists></div>
 				<div class="chips" data-filters></div>
+				<button type="button" class="remind-bar" data-remind-all hidden></button>
 				<p class="muted small count" data-count></p>
 				<ul class="list" data-guests></ul>
 				<button type="button" class="fab" data-action="add" aria-label="<?php esc_attr_e( 'Ajouter un invité', 'wedding-rsvp-pass' ); ?>">＋</button>

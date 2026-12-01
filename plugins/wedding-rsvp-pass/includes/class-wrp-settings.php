@@ -49,6 +49,10 @@ class WRP_Settings {
 			'wishes_from_rsvp'   => 1,
 			'guestbook_enabled'  => 1,
 			'app_only'           => 0,
+			'remind_subject'     => 'Petit rappel : votre réponse pour le mariage de {maries} 💌',
+			'remind_body'        => "Cher(e) {prenom},\n\nNous n'avons pas encore reçu votre réponse pour notre mariage du {date}. Pourriez-vous nous dire si vous serez présent(e) avant le {date_limite} ? Il suffit de cliquer ici :\n\n{lien}\n\nMerci et à très vite,\n{maries}",
+			'remind_whatsapp'    => "Bonjour {prenom} 😊 Petit rappel : pourriez-vous nous confirmer votre présence à notre mariage du {date}, avant le {date_limite} ? Votre lien : {lien} Merci ! {maries}",
+			'remind_auto_days'   => 0,
 			'quota_total'        => 0,
 			'quota_a'            => 0,
 			'quota_b'            => 0,
@@ -152,6 +156,22 @@ class WRP_Settings {
 		} catch ( Exception $e ) {
 			return $d;
 		}
+	}
+
+	/**
+	 * Deadline timestamp (end of day), or 3 weeks before the wedding if not set.
+	 */
+	public static function deadline_timestamp() {
+		$d = self::get( 'rsvp_deadline' );
+		if ( $d ) {
+			try {
+				$dt = new DateTime( $d . ' 23:59:59', wp_timezone() );
+				return $dt->getTimestamp();
+			} catch ( Exception $e ) {
+				return self::wedding_timestamp() - 21 * DAY_IN_SECONDS;
+			}
+		}
+		return self::wedding_timestamp() - 21 * DAY_IN_SECONDS;
 	}
 
 	public static function rsvp_is_closed() {
