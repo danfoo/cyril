@@ -119,7 +119,7 @@ L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une
 Réglages : **Invités → Messages & réglages → Capacité du mariage**.
 
 - **Nombre total d'invités** : par exemple 300. Mettre 0 retire la limite.
-- **On compte** :
+- **Ce nombre compte** (des personnes ou des invitations) :
   - les *personnes* (places), où un couple compte pour 2 : c'est le réglage recommandé ;
   - ou les *invitations*, où une fiche compte pour 1.
 - **Part de chaque marié** :

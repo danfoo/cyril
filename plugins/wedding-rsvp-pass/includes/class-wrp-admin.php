@@ -1155,15 +1155,15 @@ class WRP_Admin {
 			'capacity'  => array(
 				'title'  => __( 'Capacité du mariage', 'wedding-rsvp-pass' ),
 				'admin'  => true,
-				'help'   => __( 'Limitez le nombre total d’invités et répartissez-le entre les mariés. Laissez les deux parts à 0 pour partager à parts égales, ou remplissez-en une seule : l’autre reçoit le reste. 0 au total = pas de limite.', 'wedding-rsvp-pass' ),
+				'help'   => __( 'Exemple : 300 personnes. Une fiche « M. et Mme Martin » avec 2 places compte pour 2 personnes, une fiche « Famille Koné » avec 4 places pour 4. Parts des mariés : laissez 0 et 0 pour partager à parts égales (150 / 150), ou remplissez une seule part (ex : 180) et l’autre reçoit le reste (120). Mettez 0 au total pour ne pas limiter.', 'wedding-rsvp-pass' ),
 				'fields' => array(
-					'quota_total' => array( 'number', __( 'Nombre total d’invités (ex : 300)', 'wedding-rsvp-pass' ) ),
+					'quota_total' => array( 'number', __( 'Nombre maximum d’invités au mariage (ex : 300)', 'wedding-rsvp-pass' ) ),
 					'quota_unit'  => array(
 						'select',
-						__( 'On compte…', 'wedding-rsvp-pass' ),
+						__( 'Ce nombre compte…', 'wedding-rsvp-pass' ),
 						array(
-							'seats'       => __( 'les personnes (places : un couple = 2)', 'wedding-rsvp-pass' ),
-							'invitations' => __( 'les invitations (une fiche = 1)', 'wedding-rsvp-pass' ),
+							'seats'       => __( 'des personnes (recommandé) : une invitation pour un couple compte pour 2', 'wedding-rsvp-pass' ),
+							'invitations' => __( 'des invitations : chaque fiche compte pour 1, même pour un couple ou une famille', 'wedding-rsvp-pass' ),
 						),
 					),
 					'quota_a'     => array( 'number', __( 'Part du marié / de la mariée n°1', 'wedding-rsvp-pass' ) ),
