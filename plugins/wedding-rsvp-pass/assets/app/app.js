@@ -466,6 +466,9 @@
 				rows.push({ label: 'Liste de ' + sd.label, used: sd.used, limit: sd.limit });
 			}
 		});
+		if (!S.session.can.all && !S.session.user.side) {
+			rows.push({ warn: 'Votre compte n’est pas encore associé à votre liste : demandez à l’administrateur de le faire dans « Messages & réglages → Les mariés ».' });
+		}
 		return rows;
 	}
 	/** Remaining units for an owner (side quota and total). */
@@ -481,6 +484,7 @@
 		var rows = quotaRows();
 		box.hidden = !rows.length;
 		box.innerHTML = rows.map(function (r) {
+			if (r.warn) { return '<p class="form__hint is-full">' + esc(r.warn) + '</p>'; }
 			var pct = r.limit ? Math.min(100, Math.round(r.used / r.limit * 100)) : 0;
 			var full = r.used >= r.limit;
 			return '<div class="quota__row' + (full ? ' is-full' : '') + '"><div class="quota__top"><b>' + esc(r.label) + '</b><span>' + r.used + ' / ' + r.limit + '</span></div><div class="quota__bar"><i style="width:' + pct + '%"></i></div><small>' + (r.used > r.limit ? 'Dépassé de ' + (r.used - r.limit) + ' (un invité a changé d’avis)' : full ? 'Complet' : 'Reste ' + unitLabel(r.limit - r.used)) + '</small></div>';

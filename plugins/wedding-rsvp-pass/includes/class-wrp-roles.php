@@ -93,6 +93,61 @@ class WRP_Roles {
 		return (int) $guest->owner_id === get_current_user_id();
 	}
 
+	/**
+	 * A « Marié(e) » account that is not linked to a side yet is linked
+	 * automatically: to the side whose first name matches, otherwise to the only
+	 * free side. Avoids lists without quota / without « Liste de … ».
+	 *
+	 * @param WP_User|null $user User.
+	 * @return string Side (a|b) or ''.
+	 */
+	public static function maybe_assign_side( $user = null ) {
+		$user = $user ? $user : wp_get_current_user();
+		if ( ! $user instanceof WP_User || ! $user->exists() || ! in_array( 'wrp_spouse', (array) $user->roles, true ) ) {
+			return '';
+		}
+		$side = WRP_Settings::side_of_user( $user->ID );
+		if ( $side ) {
+			return $side;
+		}
+		$norm = function ( $s ) {
+			return strtolower( remove_accents( trim( (string) $s ) ) );
+		};
+		$free = array(); // empty or invalid account.
+		$weak = array(); // held by an admin / planner (not a « Marié(e) » account).
+		foreach ( array( 'a', 'b' ) as $sd ) {
+			$uid   = (int) WRP_Settings::get( 'partner_' . $sd . '_user' );
+			$owner = $uid ? get_userdata( $uid ) : false;
+			if ( ! $owner || ! user_can( $owner, 'wrp_manage_guests' ) ) {
+				$free[] = $sd;
+			} elseif ( ! in_array( 'wrp_spouse', (array) $owner->roles, true ) ) {
+				$weak[] = $sd;
+			}
+		}
+		if ( ! $free && ! $weak ) {
+			return '';
+		}
+		$pick  = '';
+		$names = array_filter( array( $norm( $user->first_name ), $norm( $user->display_name ), $norm( $user->user_login ) ) );
+		// A matching first name may also take over a side held by an admin account.
+		foreach ( array_merge( $free, $weak ) as $sd ) {
+			$partner = $norm( WRP_Settings::get( 'partner_' . $sd . '_name' ) );
+			foreach ( $names as $n ) {
+				if ( $partner && ( 0 === strpos( $n, $partner ) || 0 === strpos( $partner, $n ) ) ) {
+					$pick = $sd;
+					break 2;
+				}
+			}
+		}
+		if ( ! $pick && 1 === count( $free ) ) {
+			$pick = $free[0];
+		}
+		if ( $pick ) {
+			WRP_Settings::update( array( 'partner_' . $pick . '_user' => $user->ID ) );
+		}
+		return $pick;
+	}
+
 	public static function is_scanner_only( $user = null ) {
 		$user = $user ? $user : wp_get_current_user();
 		return $user instanceof WP_User && $user->exists() && user_can( $user, 'wrp_scan' ) && ! user_can( $user, 'wrp_manage_guests' ) && ! user_can( $user, 'edit_posts' );

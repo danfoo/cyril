@@ -24,6 +24,8 @@ class WRP_Admin {
 		}
 		add_action( 'wp_ajax_wrp_mark_invited', array( __CLASS__, 'ajax_mark_invited' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'wishes_notice' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'sides_notice' ) );
+		add_action( 'admin_init', array( 'WRP_Roles', 'maybe_assign_side' ) );
 		add_action( 'wp_ajax_wrp_live_stats', array( __CLASS__, 'ajax_live_stats' ) );
 	}
 
@@ -1012,6 +1014,41 @@ class WRP_Admin {
 	/**
 	 * Visible reminder on every admin screen while wishes wait for approval.
 	 */
+	/**
+	 * Warn when a spouse account is not linked to « Les mariés » (no list, no quota).
+	 */
+	public static function sides_notice() {
+		if ( ! current_user_can( 'wrp_manage_settings' ) ) {
+			return;
+		}
+		$linked = array_filter( array( (int) WRP_Settings::get( 'partner_a_user' ), (int) WRP_Settings::get( 'partner_b_user' ) ) );
+		$loose  = get_users(
+			array(
+				'role'    => 'wrp_spouse',
+				'exclude' => $linked ? $linked : array( 0 ),
+				'fields'  => array( 'display_name' ),
+			)
+		);
+		$missing = array();
+		foreach ( array( 'a', 'b' ) as $sd ) {
+			if ( ! WRP_Settings::get( 'partner_' . $sd . '_user' ) ) {
+				$missing[] = WRP_Settings::get( 'partner_' . $sd . '_name' );
+			}
+		}
+		if ( ! $loose && ( ! $missing || ! WRP_Quota::enabled() ) ) {
+			return;
+		}
+		$msg = $loose
+			? sprintf( __( 'Le compte « %s » (Marié·e) n’est associé à aucun des mariés : ses invités n’apparaissent pas dans « Liste de … » et sa part de la capacité ne s’applique pas.', 'wedding-rsvp-pass' ), implode( '», «', wp_list_pluck( $loose, 'display_name' ) ) )
+			: sprintf( __( 'Aucun compte n’est associé à %s : sa part de la capacité ne s’applique pas.', 'wedding-rsvp-pass' ), implode( ', ', $missing ) );
+		printf(
+			'<div class="notice notice-error"><p>⚠ %1$s <a class="button" style="margin-left:8px" href="%2$s">%3$s</a></p></div>',
+			esc_html( $msg ),
+			esc_url( self::page_url( self::PAGE_SETTINGS ) ),
+			esc_html__( 'Associer les comptes', 'wedding-rsvp-pass' )
+		);
+	}
+
 	public static function wishes_notice() {
 		if ( ! current_user_can( 'wrp_manage_guests' ) || ! WRP_Wishes::enabled() || ! WRP_Wishes::moderated() ) {
 			return;

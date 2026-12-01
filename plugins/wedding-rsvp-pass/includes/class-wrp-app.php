@@ -69,7 +69,7 @@ class WRP_App {
 		$can_scan = user_can( $u, 'wrp_scan' ) || user_can( $u, 'wrp_manage_guests' );
 		$parts    = preg_split( '/\s+/', trim( $u->display_name ) );
 		$initials = mb_strtoupper( mb_substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? mb_substr( $parts[1], 0, 1 ) : '' ) );
-		$side     = WRP_Settings::side_of_user( $u->ID );
+		$side     = WRP_Roles::maybe_assign_side( $u );
 
 		$lists = array();
 		if ( WRP_Roles::can_manage_all() ) {
