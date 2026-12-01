@@ -374,6 +374,7 @@ class WRP_App {
 			array(
 				'guests' => array_map( array( __CLASS__, 'format_guest' ), $res['items'] ),
 				'stats'  => WRP_Guests::stats( $scope ),
+				'quota'  => WRP_Quota::summary(),
 				'groups' => WRP_Guests::groups( $scope ),
 			)
 		);
@@ -443,6 +444,10 @@ class WRP_App {
 			if ( ! $g->responded_at ) {
 				$row['responded_at'] = current_time( 'mysql' );
 			}
+		}
+		$quota = WRP_Quota::check( $row, $g );
+		if ( is_wp_error( $quota ) ) {
+			return new WP_Error( $quota->get_error_code(), $quota->get_error_message(), array( 'status' => 400 ) );
 		}
 		WRP_Guests::update( $g->id, $row, true );
 		return rest_ensure_response( array( 'guest' => self::format_guest( WRP_Guests::get( $g->id ) ) ) );

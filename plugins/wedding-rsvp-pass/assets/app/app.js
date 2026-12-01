@@ -369,13 +369,14 @@
 		// The offline copy is only used to display something instantly (first load / list switch).
 		if (fromCache) {
 			var cached = load('guests_' + S.list);
-			if (cached) { S.guests = cached.guests; S.stats = cached.stats; renderAll(); }
+			if (cached) { S.guests = cached.guests; S.stats = cached.stats; S.quota = cached.quota || null; renderAll(); }
 		}
 		if (!navigator.onLine) { setOffline(true); return Promise.resolve(); }
 		return rest('guests?list=' + encodeURIComponent(S.list)).then(function (data) {
 			S.guests = data.guests;
 			S.stats = data.stats;
-			store('guests_' + S.list, { guests: data.guests, stats: data.stats });
+			S.quota = data.quota || null;
+			store('guests_' + S.list, { guests: data.guests, stats: data.stats, quota: S.quota });
 			setOffline(false);
 			renderAll();
 		}).catch(function (e) {
@@ -451,9 +452,45 @@
 		$('[data-guests]').innerHTML = list.length ? list.map(guestRow).join('') : '<li class="empty">' + (S.guests.length ? 'Aucun invité ne correspond.' : 'Aucun invité pour le moment.<br>Touchez ＋ pour ajouter le premier.') + '</li>';
 	}
 
+	function unitLabel(n) {
+		var seats = !S.quota || S.quota.unit === 'seats';
+		return n + ' ' + (seats ? (n > 1 ? 'places' : 'place') : (n > 1 ? 'invitations' : 'invitation'));
+	}
+	function quotaRows() {
+		var q = S.quota;
+		if (!q) { return []; }
+		var rows = [q.total];
+		var mine = S.session.user.id;
+		q.sides.forEach(function (sd) {
+			if (S.session.can.all ? (S.list === 'all' || S.list === sd.side) : sd.userId === mine) {
+				rows.push({ label: 'Liste de ' + sd.label, used: sd.used, limit: sd.limit });
+			}
+		});
+		return rows;
+	}
+	/** Remaining units for an owner (side quota and total). */
+	function remainingFor(ownerId) {
+		var q = S.quota;
+		if (!q) { return null; }
+		var left = q.total.limit - q.total.used;
+		q.sides.forEach(function (sd) { if (sd.userId === ownerId) { left = Math.min(left, sd.limit - sd.used); } });
+		return Math.max(0, left);
+	}
+	function renderQuota() {
+		var box = $('[data-quota]');
+		var rows = quotaRows();
+		box.hidden = !rows.length;
+		box.innerHTML = rows.map(function (r) {
+			var pct = r.limit ? Math.min(100, Math.round(r.used / r.limit * 100)) : 0;
+			var full = r.used >= r.limit;
+			return '<div class="quota__row' + (full ? ' is-full' : '') + '"><div class="quota__top"><b>' + esc(r.label) + '</b><span>' + r.used + ' / ' + r.limit + '</span></div><div class="quota__bar"><i style="width:' + pct + '%"></i></div><small>' + (r.used > r.limit ? 'Dépassé de ' + (r.used - r.limit) + ' (un invité a changé d’avis)' : full ? 'Complet' : 'Reste ' + unitLabel(r.limit - r.used)) + '</small></div>';
+		}).join('');
+	}
+
 	function renderHome() {
 		var s = S.stats;
 		if (!s) { return; }
+		renderQuota();
 		var waiting = s.invited + s.pending;
 		$('[data-stats]').innerHTML =
 			'<button type="button" class="card card--ok" data-card="confirmed"><strong>' + s.seats_confirmed + '</strong><span>Personnes présentes</span><small>' + plural(s.confirmed, 'réponse positive', 'réponses positives') + '</small></button>' +
@@ -558,6 +595,7 @@
 		var owners = S.session.owners || [];
 		var groups = Array.from(new Set(S.guests.map(function (x) { return x.group; }).filter(Boolean)));
 		var html = '<h2>' + (isNew ? 'Nouvel invité' : 'Modifier ' + esc(g.firstName)) + '</h2><form class="form" data-guest-form novalidate>' +
+			'<p class="form__hint" data-left hidden></p>' +
 			'<div class="two">' + field('Prénom *', 'firstName', g.firstName, 'text', 'required autocomplete="off"') + field('Nom', 'lastName', g.lastName, 'text', 'autocomplete="off"') + '</div>' +
 			field('Téléphone (WhatsApp / SMS)', 'phone', g.phone, 'tel', 'placeholder="+33 6 12 34 56 78"') +
 			field('E-mail', 'email', g.email, 'email', 'autocapitalize="none"') +
@@ -577,6 +615,18 @@
 		var body = openSheet(html);
 		var form = $('[data-guest-form]', body);
 		var again = false;
+		var hint = $('[data-left]', form);
+		var showLeft = function () {
+			var owner = form.ownerId ? +form.ownerId.value : (g.ownerId || S.session.user.id);
+			var left = remainingFor(owner);
+			if (left === null) { hint.hidden = true; return; }
+			if (!isNew && owner === g.ownerId) { left += (g.status === 'declined' ? 0 : (S.quota.unit === 'seats' ? g.seatsAllowed : 1)); }
+			hint.hidden = false;
+			hint.classList.toggle('is-full', left <= 0);
+			hint.textContent = left > 0 ? 'Il reste ' + unitLabel(left) + ' sur cette liste.' : 'Cette liste est complète : modifiez ou supprimez un invité pour libérer des places.';
+		};
+		if (form.ownerId) { form.ownerId.addEventListener('change', showLeft); }
+		showLeft();
 		var againBtn = $('[data-again]', form);
 		if (againBtn) { againBtn.addEventListener('click', function () { again = true; }); }
 		form.addEventListener('submit', function (e) {

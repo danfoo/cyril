@@ -216,6 +216,11 @@ class WRP_Guests {
 		$row['seats_allowed'] = isset( $row['seats_allowed'] ) ? $row['seats_allowed'] : 1;
 		$row['status']        = isset( $row['status'] ) ? $row['status'] : 'pending';
 
+		$quota = WRP_Quota::check( $row );
+		if ( is_wp_error( $quota ) ) {
+			return $quota;
+		}
+
 		$ok = $wpdb->insert( WRP_DB::guests_table(), $row );
 		if ( ! $ok ) {
 			return new WP_Error( 'wrp_db', $wpdb->last_error );

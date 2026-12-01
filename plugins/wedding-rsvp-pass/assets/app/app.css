@@ -195,3 +195,15 @@ a{color:inherit}
 .ptr.is-spinning{opacity:1!important;transition:transform .25s;animation:ptrSpin .8s linear infinite}
 @keyframes ptrSpin{to{rotate:360deg}}
 .update-bar{display:block;width:100%;border:0;background:var(--wrp-dark);color:#fff;padding:11px 14px;font:600 13px Montserrat,sans-serif;cursor:pointer}
+
+/* Capacity */
+.quota{display:grid;gap:10px;margin-top:16px;background:#fff;border:1px solid #f0e4d8;border-radius:18px;padding:14px 16px}
+.quota__top{display:flex;justify-content:space-between;font-size:13px}
+.quota__top span{font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600}
+.quota__bar{height:8px;border-radius:8px;background:#f1e6dc;overflow:hidden;margin:4px 0 3px}
+.quota__bar i{display:block;height:100%;background:linear-gradient(90deg,#e7c9bf,var(--wrp-accent));border-radius:8px;transition:width .8s}
+.quota small{color:#8b7b71;font-size:11.5px}
+.quota__row.is-full .quota__bar i{background:#c0545f}
+.quota__row.is-full small{color:#c0545f;font-weight:700}
+.form__hint{margin:0;padding:10px 14px;border-radius:12px;background:#fff4dc;color:#7b5a14;font-size:13.5px;font-weight:600}
+.form__hint.is-full{background:#fbe5e5;color:#a33c3c}

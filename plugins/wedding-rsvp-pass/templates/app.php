@@ -92,6 +92,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<h2 class="script" data-hello></h2>
 					<div class="countdown" data-countdown></div>
 				</div>
+				<div class="quota" data-quota hidden></div>
 				<div class="cards" data-stats></div>
 				<div class="progress"><div class="progress__bar"><span data-progress></span></div><small data-progress-label></small></div>
 				<div class="quick">

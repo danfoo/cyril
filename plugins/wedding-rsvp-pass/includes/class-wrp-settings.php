@@ -49,6 +49,11 @@ class WRP_Settings {
 			'wishes_from_rsvp'   => 1,
 			'guestbook_enabled'  => 1,
 			'app_only'           => 0,
+			'quota_total'        => 0,
+			'quota_a'            => 0,
+			'quota_b'            => 0,
+			'quota_unit'         => 'seats',
+			'quota_release_declined' => 1,
 		);
 
 		/**

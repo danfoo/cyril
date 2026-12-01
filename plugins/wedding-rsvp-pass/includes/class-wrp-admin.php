@@ -135,7 +135,7 @@ class WRP_Admin {
 			'sent'       => array( 'success', sprintf( _n( '%d invitation envoyée par e-mail.', '%d invitations envoyées par e-mail.', $n, 'wedding-rsvp-pass' ), $n ) ),
 			'sent_none'  => array( 'warning', __( 'Aucun e-mail envoyé (adresse manquante ou erreur d’envoi).', 'wedding-rsvp-pass' ) ),
 			'marked'     => array( 'success', sprintf( __( '%d invité(s) marqué(s) comme invité(s).', 'wedding-rsvp-pass' ), $n ) ),
-			'imported'   => array( 'success', sprintf( __( '%d invité(s) importé(s).', 'wedding-rsvp-pass' ), $n ) ),
+			'imported'   => array( isset( $_GET['full'] ) && (int) $_GET['full'] ? 'warning' : 'success', sprintf( __( '%d invité(s) importé(s).', 'wedding-rsvp-pass' ), $n ) . ( isset( $_GET['full'] ) && (int) $_GET['full'] ? ' ' . sprintf( __( '%d ligne(s) non importée(s) : capacité du mariage ou de la liste atteinte.', 'wedding-rsvp-pass' ), (int) $_GET['full'] ) : '' ) ), // phpcs:ignore
 			'settings'   => array( 'success', __( 'Réglages enregistrés.', 'wedding-rsvp-pass' ) ),
 			'regen'      => array( 'success', __( 'Nouvelle clé de scanner générée.', 'wedding-rsvp-pass' ) ),
 			'reset'      => array( 'success', __( 'Le passage de cet invité a été annulé.', 'wedding-rsvp-pass' ) ),
@@ -196,6 +196,39 @@ class WRP_Admin {
 			(int) $rate,
 			esc_html( sprintf( __( '%d%% des invités ont répondu', 'wedding-rsvp-pass' ), $rate ) )
 		);
+	}
+
+	/**
+	 * Capacity bars (total + each spouse).
+	 *
+	 * @param int|null $scope Current list.
+	 */
+	private static function quota_bars( $scope ) {
+		$q = WRP_Quota::summary();
+		if ( ! $q ) {
+			return;
+		}
+		$rows = array( $q['total'] );
+		foreach ( $q['sides'] as $sd ) {
+			if ( null === $scope || (int) $scope === (int) $sd['userId'] ) {
+				$rows[] = array_merge( $sd, array( 'label' => sprintf( __( 'Liste de %s', 'wedding-rsvp-pass' ), $sd['label'] ) ) );
+			}
+		}
+		echo '<div class="wrp-quota">';
+		foreach ( $rows as $r ) {
+			$pct  = $r['limit'] ? min( 100, round( $r['used'] / $r['limit'] * 100 ) ) : 0;
+			$full = $r['used'] >= $r['limit'];
+			printf(
+				'<div class="wrp-quota__row%5$s"><span class="wrp-quota__label">%1$s</span><span class="wrp-quota__bar"><i style="width:%2$d%%"></i></span><strong>%3$d / %4$d</strong><small>%6$s</small></div>',
+				esc_html( $r['label'] ),
+				(int) $pct,
+				(int) $r['used'],
+				(int) $r['limit'],
+				$full ? ' is-full' : '',
+				esc_html( $r['used'] > $r['limit'] ? sprintf( __( 'dépassé de %d', 'wedding-rsvp-pass' ), $r['used'] - $r['limit'] ) : ( $full ? __( 'complet', 'wedding-rsvp-pass' ) : sprintf( __( 'reste %s', 'wedding-rsvp-pass' ), WRP_Quota::unit_label( $r['limit'] - $r['used'] ) ) ) )
+			);
+		}
+		echo '</div>';
 	}
 
 	/* ------------------------------------------------------------------
@@ -261,6 +294,7 @@ class WRP_Admin {
 			echo '<div class="notice notice-info"><p>' . esc_html__( 'Astuce : dans « Messages & réglages », un administrateur peut associer votre compte au prénom du/de la marié·e.', 'wedding-rsvp-pass' ) . '</p></div>';
 		}
 
+		self::quota_bars( $scope );
 		self::stats_cards( $stats );
 
 		// Tabs (admin / planner only).
@@ -470,6 +504,12 @@ class WRP_Admin {
 		self::notice();
 		?>
 		<p><a class="wrp-back" href="<?php echo esc_url( self::page_url() ); ?>">← <?php esc_html_e( 'Retour à la liste', 'wedding-rsvp-pass' ); ?></a></p>
+		<?php
+		$left = WRP_Quota::remaining_for( $g ? (int) $g->owner_id : get_current_user_id() );
+		if ( null !== $left ) {
+			printf( '<p class="wrp-quota-hint%2$s">%1$s</p>', esc_html( $left ? sprintf( __( 'Il reste %s sur cette liste.', 'wedding-rsvp-pass' ), WRP_Quota::unit_label( $left ) ) : __( 'Cette liste est complète : modifiez ou supprimez un invité pour libérer des places.', 'wedding-rsvp-pass' ) ), $left ? '' : ' is-full' );
+		}
+		?>
 		<div class="wrp-columns">
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="wrp-card wrp-form">
 			<input type="hidden" name="action" value="wrp_save_guest">
@@ -634,6 +674,10 @@ class WRP_Admin {
 					$row['responded_at'] = current_time( 'mysql' );
 				}
 			}
+			$quota = WRP_Quota::check( $row, $g );
+			if ( is_wp_error( $quota ) ) {
+				self::redirect( self::PAGE_GUESTS, array( 'action' => 'edit', 'id' => $id, 'wrp_msg' => 'error', 'err' => $quota->get_error_message() ) );
+			}
 			WRP_Guests::update( $id, $row, true );
 		} else {
 			$id = WRP_Guests::create( $data );
@@ -771,7 +815,8 @@ class WRP_Admin {
 			'table'         => 'table_name',
 			'notes'         => 'notes',
 		);
-		$n = 0;
+		$n    = 0;
+		$full = 0;
 		foreach ( $lines as $line ) {
 			if ( '' === trim( str_replace( $delim, '', $line ) ) ) {
 				continue;
@@ -789,9 +834,11 @@ class WRP_Admin {
 			$res = WRP_Guests::create( wp_slash( $row ) );
 			if ( ! is_wp_error( $res ) ) {
 				++$n;
+			} elseif ( 0 === strpos( $res->get_error_code(), 'wrp_quota' ) ) {
+				++$full;
 			}
 		}
-		self::redirect( self::PAGE_GUESTS, array( 'wrp_msg' => 'imported', 'n' => $n ) );
+		self::redirect( self::PAGE_GUESTS, array( 'wrp_msg' => 'imported', 'n' => $n, 'full' => $full ) );
 	}
 
 	public static function handle_export() {
@@ -1105,6 +1152,25 @@ class WRP_Admin {
 					'email_from_address' => array( 'email', __( 'Adresse de l’expéditeur (optionnel)', 'wedding-rsvp-pass' ) ),
 				),
 			),
+			'capacity'  => array(
+				'title'  => __( 'Capacité du mariage', 'wedding-rsvp-pass' ),
+				'admin'  => true,
+				'help'   => __( 'Limitez le nombre total d’invités et répartissez-le entre les mariés. Laissez les deux parts à 0 pour partager à parts égales, ou remplissez-en une seule : l’autre reçoit le reste. 0 au total = pas de limite.', 'wedding-rsvp-pass' ),
+				'fields' => array(
+					'quota_total' => array( 'number', __( 'Nombre total d’invités (ex : 300)', 'wedding-rsvp-pass' ) ),
+					'quota_unit'  => array(
+						'select',
+						__( 'On compte…', 'wedding-rsvp-pass' ),
+						array(
+							'seats'       => __( 'les personnes (places : un couple = 2)', 'wedding-rsvp-pass' ),
+							'invitations' => __( 'les invitations (une fiche = 1)', 'wedding-rsvp-pass' ),
+						),
+					),
+					'quota_a'     => array( 'number', __( 'Part du marié / de la mariée n°1', 'wedding-rsvp-pass' ) ),
+					'quota_b'     => array( 'number', __( 'Part du marié / de la mariée n°2', 'wedding-rsvp-pass' ) ),
+					'quota_release_declined' => array( 'checkbox', __( 'Les invités qui déclinent libèrent leurs places (on peut inviter quelqu’un d’autre)', 'wedding-rsvp-pass' ) ),
+				),
+			),
 			'site'      => array(
 				'title'  => __( 'Mode du site', 'wedding-rsvp-pass' ),
 				'admin'  => true,
@@ -1175,6 +1241,14 @@ class WRP_Admin {
 								<span><?php echo esc_html( $label ); ?></span>
 								<?php if ( 'textarea' === $type ) : ?>
 									<textarea name="<?php echo esc_attr( $name ); ?>" rows="8"><?php echo esc_textarea( $val ); ?></textarea>
+								<?php elseif ( 'select' === $type ) : ?>
+									<select name="<?php echo esc_attr( $name ); ?>">
+										<?php foreach ( $field[2] as $opt => $opt_label ) : ?>
+											<option value="<?php echo esc_attr( $opt ); ?>" <?php selected( $val, $opt ); ?>><?php echo esc_html( $opt_label ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								<?php elseif ( 'number' === $type ) : ?>
+									<input type="number" min="0" step="1" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( (int) $val ); ?>">
 								<?php elseif ( 'user' === $type ) : ?>
 									<?php
 									wp_dropdown_users(
@@ -1235,6 +1309,12 @@ class WRP_Admin {
 					case 'user':
 					case 'checkbox':
 						$clean[ $key ] = (int) $raw;
+						break;
+					case 'number':
+						$clean[ $key ] = max( 0, (int) $raw );
+						break;
+					case 'select':
+						$clean[ $key ] = array_key_exists( (string) $raw, $field[2] ) ? (string) $raw : (string) key( $field[2] );
 						break;
 					case 'date':
 						$clean[ $key ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ? $raw : '';

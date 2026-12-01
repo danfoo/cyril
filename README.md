@@ -114,6 +114,28 @@ L'application s'ouvre à l'adresse **`votresite.com/espace-maries/`**. C'est une
   - en secours : Compte → « Actualiser l'application ».
   - les pages de l'application sont exclues des extensions de cache (WP Rocket, LiteSpeed, W3TC, WP Super Cache…).
 
+## Capacité du mariage (ex. 300 invités répartis entre les mariés)
+
+Réglages : **Invités → Messages & réglages → Capacité du mariage**.
+
+- **Nombre total d'invités** : par exemple 300. Mettre 0 retire la limite.
+- **On compte** :
+  - les *personnes* (places), où un couple compte pour 2 : c'est le réglage recommandé ;
+  - ou les *invitations*, où une fiche compte pour 1.
+- **Part de chaque marié** :
+  - les deux parts à 0 : partage égal, 150 / 150 ;
+  - une seule part remplie : l'autre reçoit le reste, par exemple 180 → 180 / 120.
+- **Les invités qui déclinent libèrent leurs places** (option) : le marié peut alors inviter quelqu'un d'autre.
+
+La limite est appliquée partout où les mariés ajoutent ou modifient des invités : dans l'application, dans l'administration et à l'import CSV, où les lignes en trop ne sont pas importées et sont comptées dans le message. On peut toujours réduire des places ou supprimer un invité.
+
+Un invité qui répond lui-même n'est jamais bloqué. Par exemple, s'il avait décliné puis change d'avis, il peut dépasser la limite, et les jauges affichent alors « Dépassé de N ».
+
+Les jauges de remplissage apparaissent :
+- dans l'administration, en haut de la liste : total et liste de chaque marié ;
+- dans l'application, sur l'accueil ;
+- dans le formulaire d'ajout, qui indique les places restantes.
+
 ## Formule « application seule » (sans site de mariage)
 
 Cette formule sert aux clients qui ont seulement besoin de gérer leurs invités.
