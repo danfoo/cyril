@@ -1,12 +1,12 @@
 // Deterministic frame-by-frame render of a time range, piped to ffmpeg.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
-const [, , DIR, FROM, TO, OUT] = process.argv;
+const [, , DIR, FROM, TO, OUT, HTML = 'video.html', W = '1920', H = '1080'] = process.argv;
 const FPS = 30;
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.goto('file://' + DIR + '/video.html', { waitUntil: 'networkidle' });
+  const p = await b.newPage({ viewport: { width: +W, height: +H } });
+  await p.goto('file://' + DIR + '/' + HTML, { waitUntil: 'networkidle' });
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(500);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', OUT]);
