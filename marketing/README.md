@@ -34,3 +34,10 @@ ffmpeg -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -vf "tpad=stop
 Version verticale : `python3 make_reel.py` régénère `video-reel.html` à partir de `video.html`. Lancez ensuite les mêmes commandes `render.js` en ajoutant `video-reel.html 1080 1920` à la fin.
 
 Animation réalisée avec GSAP (licence « Standard no-charge » de GreenSock).
+
+## Plaquette tarifaire
+
+Dossier `plaquette/` :
+- `wedding-rsvp-pass-plaquette-tarifaire.pdf` : la plaquette en A4, 5 pages, à imprimer ou à envoyer.
+- `plaquette-page-1.png` à `plaquette-page-5.png` : chaque page en image, à envoyer par WhatsApp ou à publier.
+- `plaquette.html` : la source. Les prix, les textes et vos coordonnées (page 5, bloc « Parlons de votre mariage ») se modifient directement dedans. Pour regénérer le PDF et les images : `node render.js`.

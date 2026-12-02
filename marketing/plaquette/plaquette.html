@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Wedding RSVP Pass – Plaquette tarifaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<style>
+/* =====================================================================
+   VOS COORDONNÉES : modifiez ici (elles apparaissent en page 1 et 5).
+   ===================================================================== */
+:root{
+	--gold:#c9a46a;--gold2:#e8cf9f;--gold3:#b08a4f;--ink:#2a211d;--ink2:#5d4f47;--night:#16110f;--night2:#231a16;
+	--blush:#f4e1dc;--ivory:#fcf8f3;--cream:#f6efe6;--line:#e8dccb;--green:#1fa855;--red:#c0545f;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#7a706a}
+body{font-family:Montserrat,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:794px;height:1123px;overflow:hidden;margin:0 auto 24px;background:var(--ivory);page-break-after:always;break-after:page}
+@media print{html,body{background:none}.page{margin:0}}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",serif}
+.kicker{font:600 10.5px Montserrat;letter-spacing:.38em;text-transform:uppercase;color:var(--gold3)}
+.dark{background:radial-gradient(ellipse 90% 60% at 50% 30%,#3a2b24 0%,var(--night2) 45%,var(--night) 100%);color:#fff}
+.dark .kicker{color:var(--gold)}
+.center{text-align:center}
+.h1{font:400 64px/1 "Great Vibes";color:var(--ink)}
+.dark .h1{color:#fff}
+.lead{font:italic 400 19px/1.45 "Cormorant Garamond";color:var(--ink2)}
+.dark .lead{color:#e9dccd}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:10px auto 0}
+.orn:before,.orn:after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn:after{transform:scaleX(-1)}
+.orn svg{width:16px;height:16px}
+
+/* Phone mockup */
+.phone{position:absolute;border-radius:34px;background:#0c0a09;padding:7px;box-shadow:0 30px 60px -18px rgba(0,0,0,.55),0 0 0 1px #3b3330,inset 0 0 0 1px #2a2421}
+.phone:before{content:"";position:absolute;top:12px;left:50%;width:56px;height:15px;margin-left:-28px;background:#0c0a09;border-radius:10px;z-index:3}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;background:#fff}
+.phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone .glare{position:absolute;inset:7px;border-radius:28px;background:linear-gradient(120deg,rgba(255,255,255,.16),transparent 35%);pointer-events:none}
+.laptop{position:absolute}
+.laptop .lid{border-radius:14px 14px 0 0;background:#0c0a09;padding:10px 10px 12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.laptop .lid img{display:block;width:100%;border-radius:3px}
+.laptop .base{height:12px;margin:0 -34px;border-radius:0 0 14px 14px;background:linear-gradient(#d9d3cd,#a8a19b);position:relative}
+.laptop .base:before{content:"";position:absolute;left:50%;top:0;width:90px;margin-left:-45px;height:5px;border-radius:0 0 6px 6px;background:#8d8680}
+
+/* Footer */
+.foot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;justify-content:space-between;font:500 9px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:#a8998c}
+.dark .foot{color:#8f7f72}
+
+/* ---------------- Page 1 : couverture ---------------- */
+#p1 .ring{position:absolute;left:50%;top:92px;width:84px;height:84px;margin-left:-42px}
+#p1 .kick{position:absolute;left:0;right:0;top:204px}
+#p1 .brand{position:absolute;left:0;right:0;top:240px;font:400 68px/1 "Great Vibes";color:#fff;text-shadow:0 8px 40px rgba(201,164,106,.25)}
+#p1 .tag{position:absolute;left:90px;right:90px;top:346px;font:italic 400 23px/1.4 "Cormorant Garamond";color:#eadfd2}
+#p1 .glow{position:absolute;left:50%;top:640px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,106,.28),transparent 62%)}
+#p1 .badge{position:absolute;left:50%;transform:translateX(-50%);bottom:118px;display:flex;gap:26px;font:500 10.5px Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+#p1 .badge span:before{content:"◆";color:var(--gold);margin-right:9px;font-size:8px;vertical-align:2px}
+#p1 .badge span:first-child:before{display:none}
+#p1 .price{position:absolute;left:0;right:0;bottom:66px;font:italic 400 18px "Cormorant Garamond";color:#cdbcaa}
+#p1 .price b{font:600 18px Montserrat;color:var(--gold2);font-style:normal;letter-spacing:.02em}
+.dust i{position:absolute;width:2px;height:2px;border-radius:50%;background:#f3e3c4;opacity:.55}
+.petal{position:absolute;width:12px;height:9px;border-radius:60% 40% 60% 40%;background:linear-gradient(135deg,#f6d9d4,#e8b9b2);opacity:.85}
+
+/* ---------------- Page 2 : comment ça marche ---------------- */
+.ptop{position:absolute;left:0;right:0;top:62px}
+.steps{position:absolute;left:46px;right:46px;top:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{text-align:center}
+.step .ph{position:relative;height:262px;margin-bottom:16px}
+.step .phone{left:50%;margin-left:-62px;width:124px;height:256px;top:0}
+.step .n{width:34px;height:34px;margin:0 auto 10px;border-radius:50%;background:var(--ink);color:var(--gold2);font:600 13px/34px Montserrat}
+.step b{display:block;font:600 12.5px/1.35 Montserrat;color:var(--ink);margin-bottom:6px}
+.step p{font:400 14px/1.35 "Cormorant Garamond";color:var(--ink2);padding:0 4px}
+.compare{position:absolute;left:56px;right:56px;top:700px;border-radius:22px;background:#fff;box-shadow:0 20px 50px -28px rgba(42,33,29,.35);overflow:hidden}
+.compare table{width:100%;border-collapse:collapse}
+.compare th{font:600 10px Montserrat;letter-spacing:.22em;text-transform:uppercase;padding:14px 18px;text-align:center;color:var(--ink2);background:var(--cream)}
+.compare th:first-child{text-align:left}
+.compare th.us{background:var(--ink);color:var(--gold2)}
+.compare td{font:500 12px Montserrat;padding:9px 18px;border-top:1px solid #f0e7dc;text-align:center}
+.compare td:first-child{text-align:left;color:var(--ink)}
+.compare td.us{background:#fbf6ef}
+.no{color:#c9b9ab;font-size:14px}.yes{color:var(--green);font-weight:700;font-size:14px}.meh{color:#c69a52;font-size:11px}
+.teranga{position:absolute;left:0;right:0;bottom:64px;font:italic 400 19px "Cormorant Garamond";color:var(--ink2)}
+.teranga b{font-family:"Great Vibes";font-weight:400;font-size:30px;color:var(--gold3);font-style:normal}
+
+/* ---------------- Page 3 : site web ---------------- */
+#p3 .ptop{top:60px}
+#p3 .laptop{left:62px;top:228px;width:560px}
+#p3 .phone{left:552px;top:300px;width:172px;height:356px}
+.feats{position:absolute;left:56px;right:56px;top:700px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat{border:1px solid #4a3a32;border-radius:18px;padding:16px 16px 15px;background:rgba(255,255,255,.03)}
+.feat .ic{font-size:20px;margin-bottom:6px}
+.feat b{display:block;font:600 11.5px Montserrat;color:#fff;margin-bottom:4px;letter-spacing:.02em}
+.feat p{font:400 14px/1.3 "Cormorant Garamond";color:#d9cbbb}
+#p3 .note{position:absolute;left:0;right:0;bottom:72px;font:italic 400 17px "Cormorant Garamond";color:#cdbcaa}
+#p3 .note b{color:var(--gold2);font:600 12px Montserrat;letter-spacing:.14em;text-transform:uppercase;font-style:normal}
+
+/* ---------------- Page 4 : formules ---------------- */
+.plans{position:absolute;left:40px;right:40px;top:214px;display:grid;grid-template-columns:1fr 1.08fr 1fr;gap:14px;align-items:start}
+.plan{position:relative;border-radius:24px;background:#fff;padding:26px 22px 22px;box-shadow:0 24px 50px -30px rgba(42,33,29,.4);border:1px solid var(--line)}
+.plan.star{background:radial-gradient(ellipse 120% 70% at 50% 0%,#3a2b24,var(--night));color:#fff;border:1px solid #5a4637;margin-top:-16px;padding-top:36px;box-shadow:0 34px 60px -26px rgba(22,17,15,.7)}
+.plan .rib{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3));color:var(--night);font:700 9px Montserrat;letter-spacing:.2em;text-transform:uppercase;padding:7px 14px;border-radius:30px;white-space:nowrap}
+.plan .nm{font:400 40px/1 "Great Vibes";text-align:center;color:var(--ink)}
+.plan.star .nm{color:#fff}
+.plan .sub{font:600 9.5px Montserrat;letter-spacing:.2em;text-transform:uppercase;text-align:center;color:var(--gold3);margin:8px 0 14px}
+.plan.star .sub{color:var(--gold)}
+.plan .pr{text-align:center;padding:12px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:14px}
+.plan.star .pr{border-color:#4a3a32}
+.plan .pr small{display:block;font:500 9.5px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#a8998c}
+.plan .pr strong{display:block;font:600 30px/1.15 "Cormorant Garamond";color:var(--ink);margin-top:3px}
+.plan .pr strong em{font:600 12px Montserrat;font-style:normal;color:var(--gold3);margin-left:4px}
+.plan.star .pr strong{color:var(--gold2)}
+.plan .pr span{display:block;font:italic 400 13.5px "Cormorant Garamond";color:#9a8a7c}
+.plan.star .pr span{color:#bba996}
+.plan ul{list-style:none}
+.plan li{position:relative;padding-left:20px;font:400 11px/1.4 Montserrat;color:var(--ink2);margin-bottom:7px}
+.plan.star li{color:#e7dace}
+.plan li:before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.2l2 2 4-4.4' fill='none' stroke='%23b08a4f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.plan.star li:before{background-color:#3d2f28}
+.plan li.all{font-weight:600;color:var(--ink)}
+.plan.star li.all{color:#fff}
+.plan .who{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font:italic 400 14px/1.3 "Cormorant Garamond";color:#8e7e70;text-align:center}
+.plan.star .who{border-color:#4a3a32;color:#cdbcaa}
+#p4 .bottom{position:absolute;left:56px;right:56px;top:880px;display:flex;gap:12px;justify-content:center}
+#p4 .bottom div{flex:1;text-align:center;border-radius:16px;background:var(--cream);padding:13px 10px}
+#p4 .bottom b{display:block;font:600 11px Montserrat;color:var(--ink);margin-bottom:3px}
+#p4 .bottom span{font:400 13px/1.25 "Cormorant Garamond";color:var(--ink2)}
+
+/* ---------------- Page 5 : grille ---------------- */
+.grid{position:absolute;left:56px;right:56px;top:196px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -30px rgba(42,33,29,.4);border:1px solid var(--line)}
+.grid table{width:100%;border-collapse:collapse}
+.grid th{padding:15px 16px;font:600 10px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);background:var(--cream);text-align:center}
+.grid th:first-child{text-align:left}
+.grid th.st{background:var(--ink);color:var(--gold2)}
+.grid td{padding:12px 16px;border-top:1px solid #f0e7dc;text-align:center;font:600 19px "Cormorant Garamond";color:var(--ink)}
+.grid td:first-child{text-align:left;font:500 12px Montserrat;color:var(--ink2)}
+.grid td:first-child b{font:600 13px Montserrat;color:var(--ink)}
+.grid td.st{background:#fbf6ef}
+.grid td small{font:500 10px Montserrat;color:#a8998c;margin-left:2px}
+.grid td.q{font:italic 500 16px "Cormorant Garamond";color:var(--gold3)}
+.grid .pop td{background:#fffaf2}
+.grid .pop td:first-child b:after{content:"Le plus courant";margin-left:8px;font:700 8px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--gold3);background:#f6ead7;padding:3px 7px;border-radius:10px;vertical-align:2px}
+.cols{position:absolute;left:56px;right:56px;top:556px;display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.box{border-radius:20px;background:#fff;border:1px solid var(--line);padding:18px 20px}
+.box h3{font:400 30px/1 "Great Vibes";color:var(--ink);margin-bottom:10px}
+.opt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px dotted #e2d5c4}
+.opt:last-child{border-bottom:0}
+.opt span{font:500 11px/1.35 Montserrat;color:var(--ink)}
+.opt span small{display:block;font:italic 400 13px "Cormorant Garamond";color:#9a8a7c}
+.opt b{white-space:nowrap;font:600 16px "Cormorant Garamond";color:var(--gold3)}
+.cond li{list-style:none;position:relative;padding-left:16px;margin-bottom:8px;font:400 11px/1.45 Montserrat;color:var(--ink2)}
+.cond li:before{content:"◆";position:absolute;left:0;top:1px;font-size:7px;color:var(--gold)}
+.cond li b{color:var(--ink);font-weight:600}
+.pay{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pay span{font:600 9.5px Montserrat;letter-spacing:.06em;padding:6px 10px;border-radius:20px;background:var(--cream);color:var(--ink)}
+.pay .wave{background:#1dc4ff;color:#fff}.pay .om{background:#ff7900;color:#fff}
+.cta{position:absolute;left:0;right:0;bottom:0;height:176px;padding-top:30px}
+.cta .t{font:400 40px/1 "Great Vibes";color:#fff}
+.cta .s{font:italic 400 16px "Cormorant Garamond";color:#d9cbbb;margin-top:6px}
+.contacts{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.contacts span{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:30px;border:1px solid #5a4637;font:500 11.5px Montserrat;color:#fff}
+.contacts span i{font-style:normal;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 : COUVERTURE ======================= -->
+<section class="page dark" id="p1">
+	<div class="dust" id="dust1"></div>
+	<svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="39" fill="none" stroke="#c9a46a" stroke-width="1.4"/><circle cx="42" cy="42" r="33" fill="none" stroke="#c9a46a" stroke-opacity=".35" stroke-width=".8"/><path d="M42 58s-15-8.6-15-19.4c0-5 3.8-8.6 8.4-8.6 3 0 5.3 1.6 6.6 3.9 1.3-2.3 3.6-3.9 6.6-3.9 4.6 0 8.4 3.6 8.4 8.6C57 49.4 42 58 42 58z" fill="#d8b77e"/></svg>
+	<div class="kicker center kick">Plaquette tarifaire 2027</div>
+	<div class="brand center">Wedding RSVP Pass</div>
+	<div class="tag center">L’invitation de mariage digitale, du premier message jusqu’au jour J.</div>
+	<div class="glow"></div>
+	<div class="phone" style="left:150px;top:520px;width:170px;height:352px;transform:rotate(-9deg)"><div class="screen"><img src="img/guests.jpg"></div><div class="glare"></div></div>
+	<div class="phone" style="left:474px;top:520px;width:170px;height:352px;transform:rotate(9deg)"><div class="screen"><img src="img/scan-ok.jpg"></div><div class="glare"></div></div>
+	<div class="phone" style="left:300px;top:450px;width:194px;height:402px;z-index:2"><div class="screen"><img src="img/rsvp.jpg"></div><div class="glare"></div></div>
+	<div class="badge"><span>Invitations WhatsApp</span><span>Carton QR code</span><span>Scan du jour J</span></div>
+	<div class="price center">Gestion des invités <b>dès 50 000 FCFA</b> · Site du mariage inclus <b>dès 225 000 FCFA</b></div>
+	<div class="foot"><span>Dakar · Sénégal</span><span>wedding rsvp pass</span></div>
+</section>
+
+<!-- ======================= PAGE 2 : COMMENT ÇA MARCHE ======================= -->
+<section class="page" id="p2">
+	<div class="ptop center">
+		<div class="kicker">Simple pour les mariés · magique pour les invités</div>
+		<div class="h1" style="margin-top:12px">Comment ça marche</div>
+		<div class="orn"><svg viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 5.8C2 3.8 3.5 2.5 5.3 2.5c1.2 0 2.1.6 2.7 1.6.6-1 1.5-1.6 2.7-1.6C12.5 2.5 14 3.8 14 5.8 14 10 8 13.5 8 13.5z" fill="currentColor"/></svg></div>
+		<div class="lead" style="margin:10px auto 0;max-width:680px">Chaque marié gère sa propre liste depuis son téléphone. Tout le reste se fait automatiquement.</div>
+	</div>
+	<div class="steps">
+		<div class="step"><div class="ph"><div class="phone"><div class="screen"><img src="img/detail.jpg"></div><div class="glare"></div></div></div><div class="n">1</div><b>Vous invitez</b><p>Un geste pour envoyer l’invitation par WhatsApp, SMS ou e-mail.</p></div>
+		<div class="step"><div class="ph"><div class="phone"><div class="screen"><img src="img/rsvp.jpg"></div><div class="glare"></div></div></div><div class="n">2</div><b>Ils confirment</b><p>Sur une page élégante : présence, accompagnants, petit mot.</p></div>
+		<div class="step"><div class="ph"><div class="phone"><div class="screen" style="background:#f6efe6"><img src="img/card-only.png" style="object-fit:contain;object-position:center"></div><div class="glare"></div></div></div><div class="n">3</div><b>Ils reçoivent leur carton</b><p>Nominatif, avec un QR code personnel.</p></div>
+		<div class="step"><div class="ph"><div class="phone"><div class="screen"><img src="img/scan-ok.jpg"></div><div class="glare"></div></div></div><div class="n">4</div><b>Le jour J, on scanne</b><p>En une seconde à l’entrée, même sans réseau.</p></div>
+	</div>
+	<div class="compare">
+		<table>
+			<tr><th>Pourquoi passer au digital ?</th><th>Cartons papier</th><th class="us">Wedding RSVP Pass</th></tr>
+			<tr><td>Savoir qui vient, en temps réel</td><td class="no">✕</td><td class="us yes">✓</td></tr>
+			<tr><td>Relancer ceux qui n’ont pas répondu</td><td class="meh">un par un</td><td class="us yes">✓ en 1 clic</td></tr>
+			<tr><td>Contrôler les entrées le jour J</td><td class="no">✕</td><td class="us yes">✓ QR code</td></tr>
+			<tr><td>Ajouter un invité à la dernière minute</td><td class="meh">réimpression</td><td class="us yes">✓ immédiat</td></tr>
+			<tr><td>Respecter la capacité de la salle</td><td class="no">✕</td><td class="us yes">✓ automatique</td></tr>
+			<tr><td>Délais d’impression et de distribution</td><td class="meh">plusieurs semaines</td><td class="us yes">✓ aucun</td></tr>
+		</table>
+	</div>
+	<div class="teranga center"><b>Teranga</b> &nbsp;·&nbsp; Accueillez chaque invité par son nom, sans file d’attente.</div>
+	<div class="foot"><span>Wedding RSVP Pass</span><span>02</span></div>
+</section>
+
+<!-- ======================= PAGE 3 : LE SITE ======================= -->
+<section class="page dark" id="p3">
+	<div class="dust" id="dust3"></div>
+	<div class="ptop center">
+		<div class="kicker">Formules Prestige &amp; Sérénité</div>
+		<div class="h1" style="margin-top:12px">Votre site de mariage</div>
+		<div class="lead" style="margin:12px auto 0;max-width:540px">Un site à vos noms et à vos couleurs, pour tout partager avec vos invités : un seul lien, dans l’invitation.</div>
+	</div>
+	<div class="laptop"><div class="lid"><img src="img/site-desk.jpg"></div><div class="base"></div></div>
+	<div class="phone"><div class="screen"><img src="img/site-mob.jpg"></div><div class="glare"></div></div>
+	<div class="feats">
+		<div class="feat"><div class="ic">✨</div><b>Accueil animé</b><p>Faire-part qui s’ouvre, compte à rebours, pétales.</p></div>
+		<div class="feat"><div class="ic">💞</div><b>Votre histoire</b><p>Les mariés, votre rencontre et vos photos.</p></div>
+		<div class="feat"><div class="ic">🕰️</div><b>Programme &amp; lieu</b><p>Horaires, dress code, plan d’accès.</p></div>
+		<div class="feat"><div class="ic">🎁</div><b>Liste de cadeaux</b><p>Vos souhaits et vos moyens de contribution.</p></div>
+		<div class="feat"><div class="ic">📖</div><b>Livre d’or</b><p>Les vœux de vos proches, que vous validez.</p></div>
+		<div class="feat"><div class="ic">📱</div><b>Parfait sur mobile</b><p>Pensé d’abord pour le téléphone.</p></div>
+	</div>
+	<div class="note center"><b>Connecté à l’application</b> &nbsp; Les réponses du site arrivent directement dans votre liste d’invités.</div>
+	<div class="foot"><span>Wedding RSVP Pass</span><span>03</span></div>
+</section>
+
+<!-- ======================= PAGE 4 : LES FORMULES ======================= -->
+<section class="page" id="p4">
+	<div class="ptop center">
+		<div class="kicker">Trois formules, un seul objectif : votre sérénité</div>
+		<div class="h1" style="margin-top:12px">Nos formules</div>
+		<div class="orn"><svg viewBox="0 0 16 16"><path d="M8 13.5S2 10 2 5.8C2 3.8 3.5 2.5 5.3 2.5c1.2 0 2.1.6 2.7 1.6.6-1 1.5-1.6 2.7-1.6C12.5 2.5 14 3.8 14 5.8 14 10 8 13.5 8 13.5z" fill="currentColor"/></svg></div>
+	</div>
+	<div class="plans">
+		<div class="plan">
+			<div class="nm">Essentiel</div>
+			<div class="sub">La gestion des invités</div>
+			<div class="pr"><small>À partir de</small><strong>50 000<em>FCFA</em></strong><span>selon le nombre d’invités</span></div>
+			<ul>
+				<li>Application installable sur le téléphone des mariés</li>
+				<li>Une liste par marié, capacité partagée</li>
+				<li>Invitations par WhatsApp, SMS ou e-mail</li>
+				<li>Page de réponse élégante</li>
+				<li>Carton d’invitation avec QR code</li>
+				<li>Relances en un clic et automatiques</li>
+				<li>Historique des envois</li>
+				<li>Scanner du jour J, même sans réseau</li>
+				<li>Comptes pour votre équipe d’accueil</li>
+				<li>Assistance WhatsApp jusqu’au jour J</li>
+			</ul>
+			<div class="who">Pour les mariés qui veulent l’essentiel, sans site.</div>
+		</div>
+		<div class="plan star">
+			<div class="rib">Le plus choisi</div>
+			<div class="nm">Prestige</div>
+			<div class="sub">Invités + site du mariage</div>
+			<div class="pr"><small>À partir de</small><strong>225 000<em>FCFA</em></strong><span>selon le nombre d’invités</span></div>
+			<ul>
+				<li class="all">Tout Essentiel, plus :</li>
+				<li>Site du mariage personnalisé à vos noms et couleurs</li>
+				<li>Accueil animé et compte à rebours</li>
+				<li>Votre histoire, programme, lieu et plan</li>
+				<li>Galerie photos et liste de cadeaux</li>
+				<li>Livre d’or et carrousel des vœux</li>
+				<li>Réponses du site reliées à l’application</li>
+				<li>Site en ligne 6 mois</li>
+			</ul>
+			<div class="who">Pour offrir à vos invités une vraie expérience.</div>
+		</div>
+		<div class="plan">
+			<div class="nm">Sérénité</div>
+			<div class="sub">On s’occupe de tout</div>
+			<div class="pr"><small>À partir de</small><strong>450 000<em>FCFA</em></strong><span>selon le nombre d’invités</span></div>
+			<ul>
+				<li class="all">Tout Prestige, plus :</li>
+				<li>Votre nom de domaine (ex. aminata-et-moussa.com), 1 an</li>
+				<li>Saisie de votre liste d’invités par nos soins</li>
+				<li>Rédaction et mise en forme de vos messages</li>
+				<li>2 agents d’accueil le jour J pour le scan</li>
+				<li>Un interlocuteur dédié</li>
+				<li>Site en ligne 12 mois</li>
+			</ul>
+			<div class="who">Pour profiter de votre journée, l’esprit libre.</div>
+		</div>
+	</div>
+	<div class="bottom">
+		<div><b>Mise en place rapide</b><span>Votre espace prêt sous 72 h</span></div>
+		<div><b>Prise en main incluse</b><span>On vous forme, vous et votre équipe</span></div>
+		<div><b>Données protégées</b><span>Accès réservé aux mariés</span></div>
+	</div>
+	<div class="center" style="position:absolute;left:0;right:0;top:982px;font:italic 400 18px 'Cormorant Garamond';color:var(--ink2)">Un besoin particulier ? Chaque formule s’adapte : <b style="font:600 12px Montserrat;color:var(--gold3);letter-spacing:.12em;text-transform:uppercase;font-style:normal">demandez votre devis sur mesure</b></div>
+	<div class="foot"><span>Wedding RSVP Pass</span><span>04</span></div>
+</section>
+
+<!-- ======================= PAGE 5 : TARIFS ======================= -->
+<section class="page" id="p5">
+	<div class="ptop center" style="top:56px">
+		<div class="kicker">Tarifs selon le nombre d’invités</div>
+		<div class="h1" style="margin-top:12px">Nos tarifs</div>
+	</div>
+	<div class="grid">
+		<table>
+			<tr><th>Nombre d’invités</th><th>Essentiel</th><th class="st">Prestige</th><th>Sérénité</th></tr>
+			<tr><td><b>Jusqu’à 150</b></td><td>50 000 <small>FCFA</small></td><td class="st">225 000 <small>FCFA</small></td><td>450 000 <small>FCFA</small></td></tr>
+			<tr class="pop"><td><b>151 à 300</b></td><td>75 000 <small>FCFA</small></td><td class="st">250 000 <small>FCFA</small></td><td>475 000 <small>FCFA</small></td></tr>
+			<tr><td><b>301 à 500</b></td><td>100 000 <small>FCFA</small></td><td class="st">275 000 <small>FCFA</small></td><td>500 000 <small>FCFA</small></td></tr>
+			<tr><td><b>501 à 800</b></td><td>130 000 <small>FCFA</small></td><td class="st">305 000 <small>FCFA</small></td><td>530 000 <small>FCFA</small></td></tr>
+			<tr><td><b>Plus de 800</b></td><td class="q">Sur devis</td><td class="st q">Sur devis</td><td class="q">Sur devis</td></tr>
+		</table>
+	</div>
+	<div class="cols">
+		<div class="box">
+			<h3>Options à la carte</h3>
+			<div class="opt"><span>Agent d’accueil supplémentaire<small>scan des cartons à l’entrée, le jour J</small></span><b>25 000 FCFA</b></div>
+			<div class="opt"><span>Nom de domaine personnalisé<small>par an</small></span><b>15 000 FCFA</b></div>
+			<div class="opt"><span>Saisie de votre liste d’invités<small>jusqu’à 300 invités</small></span><b>20 000 FCFA</b></div>
+			<div class="opt"><span>Site en ligne plus longtemps<small>par année supplémentaire</small></span><b>25 000 FCFA</b></div>
+			<div class="opt"><span>Passage au palier supérieur<small>si votre liste s’allonge</small></span><b>la différence</b></div>
+		</div>
+		<div class="box">
+			<h3>Conditions</h3>
+			<ul class="cond">
+				<li><b>Acompte de 50 %</b> à la commande, solde avant l’envoi des invitations.</li>
+				<li><b>Mise en place sous 72 h</b> après l’acompte.</li>
+				<li>Prix en <b>francs CFA</b>, pour un événement.</li>
+				<li>Tarifs valables jusqu’au <b>31 décembre 2027</b>.</li>
+			</ul>
+			<div class="pay"><span class="wave">Wave</span><span class="om">Orange Money</span><span>Virement</span><span>Espèces</span></div>
+		</div>
+	</div>
+	<div class="cta dark center">
+		<div class="t">Parlons de votre mariage</div>
+		<div class="s">Démonstration gratuite, sur votre téléphone, en 10 minutes.</div>
+		<div class="contacts">
+			<span><i>☏</i> +221 7X XXX XX XX</span>
+			<span><i>✉</i> contact@votre-site.sn</span>
+			<span><i>◎</i> @wedding.rsvp.pass</span>
+		</div>
+	</div>
+</section>
+
+<script>
+// Deterministic star dust and petals on the dark pages.
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+document.querySelectorAll('.dust').forEach(d => {
+	for (let i = 0; i < 70; i++) { const s = document.createElement('i'); s.style.left = rnd() * 794 + 'px'; s.style.top = rnd() * 1123 + 'px'; s.style.opacity = .2 + rnd() * .6; const z = 1 + rnd() * 2; s.style.width = s.style.height = z + 'px'; d.appendChild(s); }
+	for (let i = 0; i < 9; i++) { const p = document.createElement('div'); p.className = 'petal'; p.style.left = rnd() * 760 + 'px'; p.style.top = 60 + rnd() * 1000 + 'px'; p.style.transform = `rotate(${rnd() * 360}deg) scale(${.7 + rnd() * .7})`; p.style.opacity = .35 + rnd() * .5; d.appendChild(p); }
+});
+</script>
+</body>
+</html>
