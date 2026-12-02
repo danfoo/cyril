@@ -27,35 +27,20 @@ import re as _re
 s2_html = """<section class="scene" id="s2">
 		<div class="center kicker" id="s2k" style="top:420px">Sans outil adapté</div>
 		<div class="center script" id="s2t" style="top:470px;font-size:120px;line-height:1.1">Le casse-tête…</div>
-		<div class="pain" id="c1" style="top:720px"><i>📋</i><span>Des listes Excel<br>interminables</span><em>✕</em></div>
-		<div class="pain" id="c2" style="top:920px"><i>💬</i><span>Des réponses perdues<br>dans les messages</span><em>✕</em></div>
-		<div class="pain" id="c3" style="top:1120px"><i>⏳</i><span>Des relances<br>sans fin</span><em>✕</em></div>
-		<div class="pain" id="c4" style="top:1320px"><i>🚪</i><span>Des files d’attente<br>à l’entrée</span><em>✕</em></div>
+		<div class="pain" id="c1" style="left:110px;width:860px;height:170px;top:720px"><i>📋</i><span>Des listes Excel<br>interminables</span><em>✕</em></div>
+		<div class="pain" id="c2" style="left:110px;width:860px;height:170px;top:920px"><i>💬</i><span>Des réponses perdues<br>dans les messages</span><em>✕</em></div>
+		<div class="pain" id="c3" style="left:110px;width:860px;height:170px;top:1120px"><i>⏳</i><span>Des relances<br>sans fin</span><em>✕</em></div>
+		<div class="pain" id="c4" style="left:110px;width:860px;height:170px;top:1320px"><i>🚪</i><span>Des files d’attente<br>à l’entrée</span><em>✕</em></div>
 	</section>"""
 s, n = _re.subn(r'<section class="scene" id="s2">.*?</section>', s2_html, s, count=1, flags=_re.S)
 assert n == 1
-s2_css = """
-.pain{position:absolute;left:110px;width:860px;height:170px;box-sizing:border-box;padding:0 36px;border-radius:30px;background:#fffdf9;color:var(--ink);display:flex;align-items:center;gap:30px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
-.pain i{flex:none;width:100px;height:100px;border-radius:50%;background:#f5ebdd;display:flex;align-items:center;justify-content:center;font-size:50px;font-style:normal}
-.pain span{flex:1;font:500 35px/1.3 Montserrat;text-align:left}
-.pain em{flex:none;width:70px;height:70px;border-radius:50%;background:#c0545f;color:#fff;display:flex;align-items:center;justify-content:center;font:700 34px Montserrat;font-style:normal;box-shadow:0 10px 24px -8px rgba(192,84,95,.8)}
-"""
-s = s.replace('</style>', s2_css + '</style>', 1)
-old_tl = s[s.index("['c1', 'c2', 'c3', 'c4'].forEach((c, i) => tl.from('#' + c, { autoAlpha: 0, scale: .6"):s.index("tl.to('#s2k', { autoAlpha: 0, duration: .4 }, 12.2);")]
-new_tl = """tl.from('#s2t', { autoAlpha: 0, y: 30, filter: 'blur(10px)', duration: .9 }, 6.3);
-['c1', 'c2', 'c3', 'c4'].forEach((c, i) => tl.from('#' + c, { autoAlpha: 0, x: i % 2 ? 260 : -260, duration: .8, ease: 'power3.out' }, 6.8 + i * .9));
-['c1', 'c2', 'c3', 'c4'].forEach((c, i) => tl.from('#' + c + ' em', { scale: 0, rotation: -90, duration: .5, ease: 'back.out(2.6)' }, 10.2 + i * .25)
-  .to('#' + c + ' span', { opacity: .38, duration: .4 }, 10.2 + i * .25)
-  .to('#' + c + ' i', { filter: 'grayscale(1)', opacity: .6, duration: .4 }, 10.2 + i * .25));
-tl.to(['#c1', '#c2', '#c3', '#c4'], { autoAlpha: 0, x: (i) => i % 2 ? 900 : -900, stagger: .08, duration: .6, ease: 'power3.in' }, 11.8)
-  .to('#s2t', { autoAlpha: 0, y: -30, duration: .5 }, 12.0);
-"""
-s = s.replace(old_tl, new_tl)
-
 # Vertical layout overrides (inline positions are overridden by id).
 css = """
 /* ---------- Vertical 9:16 layout ---------- */
 .feature-title{font-size:84px}
+.pain span{font-size:35px}
+.pain i{width:100px;height:100px;font-size:50px}
+.pain em{width:70px;height:70px}
 .feature-text{font-size:33px;max-width:920px}
 .phone{zoom:1.08}
 .center{padding:0 70px}
