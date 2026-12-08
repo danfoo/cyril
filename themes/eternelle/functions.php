@@ -9,13 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ETERNELLE_VERSION', '1.3.0' );
+define( 'ETERNELLE_VERSION', '1.4.0' );
 define( 'ETERNELLE_DIR', get_template_directory() );
 define( 'ETERNELLE_URI', get_template_directory_uri() );
 
 require ETERNELLE_DIR . '/inc/helpers.php';
 require ETERNELLE_DIR . '/inc/customizer.php';
 require ETERNELLE_DIR . '/inc/icons.php';
+require ETERNELLE_DIR . '/inc/botanical.php';
 require ETERNELLE_DIR . '/inc/elementor.php';
 
 /**

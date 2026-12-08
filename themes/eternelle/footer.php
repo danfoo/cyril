@@ -37,6 +37,13 @@ if ( ! $music ) {
 	<audio data-audio src="<?php echo esc_url( $music ); ?>" loop preload="none"></audio>
 <?php endif; ?>
 
+<?php if ( is_front_page() && eternelle_mod( 'et_rsvp_pill' ) && eternelle_mod( 'et_show_rsvp' ) ) : ?>
+	<a class="et-pill" href="#rsvp" data-pill>
+		<span class="et-pill__mouse" aria-hidden="true"><i></i></span>
+		<span><?php esc_html_e( 'Répondre à l’invitation', 'eternelle' ); ?></span>
+	</a>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

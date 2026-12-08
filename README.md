@@ -24,12 +24,15 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 
 - **Intro d'entrée au choix** (Customizer → 💍 Notre mariage → Accueil, « Style de l'intro »). Au clic, l'invitation s'ouvre, la musique démarre, puis le site apparaît. L'intro n'est montrée qu'une fois par visite, mais toujours dans l'aperçu du Customizer pour pouvoir comparer les styles. Cinq styles :
   - **Enveloppe & sceau de cire** : le rabat s'ouvre et la carte « Save the date » sort de l'enveloppe ;
+  - **Enveloppe plein écran, or & lumière** : une enveloppe sombre occupe tout l'écran, des branches dorées se dessinent puis s'illuminent, un sceau de cire cuivré attend au bout du rabat. Au toucher, le sceau s'éclaircit, le rabat se soulève, une lumière dorée jaillit, puis le site apparaît (aperçu : `docs/intro-enveloppe-luxe.mp4`) ;
   - **Rideaux de satin** : les rideaux se retirent sur les côtés et se nouent d'un cordon doré ;
   - **Portes en arche** : deux portes moulurées s'ouvrent sur une lumière dorée, puis on « entre » dans le site ;
   - **Faire-part à volets** : deux volets en dentelle, noués d'un ruban et d'un sceau de cire, s'ouvrent comme une carte ;
   - **Couronne florale** : une couronne de feuillage et de fleurs se dessine autour du monogramme, puis on la traverse.
 - **Animation des prénoms au choix** : lettres qui apparaissent dans un flou, écriture à la plume, lettres qui tombent une à une, ou reflet doré qui passe sur les prénoms.
 - **Guirlande lumineuse** (option) : des ampoules qui scintillent en haut de l'accueil.
+- **Cadre de feuillage doré** (option) : des branches dorées se dessinent dans les coins de l'accueil et se balancent doucement.
+- **Bouton flottant « Répondre à l'invitation »** (activé par défaut) : il apparaît en bas de l'écran quand on fait défiler la page et disparaît une fois sur le formulaire de réponse.
 - **Hero animé** :
   - pétales de rose dessinés sur canvas, poussière d'or scintillante et halos de lumière qui suivent la souris ;
   - monogramme doré qui se dessine, prénoms qui apparaissent lettre par lettre, date au reflet doré ;

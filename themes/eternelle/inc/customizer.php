@@ -173,6 +173,8 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_cursor', __( 'Traînée d’étincelles au curseur', 'eternelle' ), 'checkbox' );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_hearts', __( 'Petits cœurs au clic', 'eternelle' ), 'checkbox' );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_lights', __( 'Guirlande lumineuse en haut de l’accueil', 'eternelle' ), 'checkbox' );
+	eternelle_add( $wp, 'et_s_hero', 'et_hero_frame', __( 'Cadre de feuillage doré autour des prénoms', 'eternelle' ), 'checkbox' );
+	eternelle_add( $wp, 'et_s_hero', 'et_rsvp_pill', __( 'Bouton flottant « Répondre » en bas de l’écran', 'eternelle' ), 'checkbox', __( 'Apparaît quand on fait défiler la page, disparaît sur le formulaire de réponse.', 'eternelle' ) );
 
 	// Story.
 	eternelle_add( $wp, 'et_s_story', 'et_story_title', __( 'Titre', 'eternelle' ) );

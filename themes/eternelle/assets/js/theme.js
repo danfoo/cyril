@@ -56,10 +56,34 @@
 			$('[data-envelope-open]', env).addEventListener('click', function () {
 				env.classList.add('is-open');
 				setMusic(true);
-				finish(parseInt(env.getAttribute('data-duration'), 10) || 2300);
+				var dur = parseInt(env.getAttribute('data-duration'), 10) || 2300;
+				// Let the hero start animating while the intro is still fading out.
+				setTimeout(function () { document.body.classList.remove('et-intro'); }, Math.max(0, dur - 1300));
+				finish(dur);
 			});
 			$('[data-envelope-skip]', env).addEventListener('click', function () { finish(0); });
 		}
+	}
+
+	/* ------------------------------------------------------------------
+	 * Floating « Répondre » pill: shown after the hero, hidden on the RSVP form
+	 * ---------------------------------------------------------------- */
+	var pill = $('[data-pill]');
+	if (pill) {
+		var rsvpSec = document.getElementById('rsvp');
+		var heroSec = $('[data-hero]');
+		var pillTick = function () {
+			var past = window.scrollY > (heroSec ? heroSec.offsetHeight * 0.6 : 400);
+			var onForm = false;
+			if (rsvpSec) {
+				var r = rsvpSec.getBoundingClientRect();
+				onForm = r.top < window.innerHeight * 0.85 && r.bottom > 0;
+			}
+			pill.classList.toggle('is-on', past && !onForm);
+		};
+		window.addEventListener('scroll', pillTick, { passive: true });
+		window.addEventListener('resize', pillTick);
+		pillTick();
 	}
 
 	/* ------------------------------------------------------------------

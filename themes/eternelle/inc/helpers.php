@@ -47,6 +47,8 @@ function eternelle_defaults() {
 		'et_intro_style'    => 'envelope',
 		'et_hero_anim'      => 'blur',
 		'et_fx_lights'      => 0,
+		'et_hero_frame'     => 0,
+		'et_rsvp_pill'      => 1,
 		'et_music'          => '',
 		'et_fx_petals'      => 1,
 		'et_fx_sparkles'    => 1,
@@ -334,6 +336,7 @@ function eternelle_section_title( $title, $kicker = '' ) {
 function eternelle_intro_styles() {
 	return array(
 		'envelope' => __( 'Enveloppe & sceau de cire', 'eternelle' ),
+		'luxe'     => __( 'Enveloppe plein écran, or & lumière', 'eternelle' ),
 		'curtains' => __( 'Rideaux de satin qui s’ouvrent', 'eternelle' ),
 		'doors'    => __( 'Portes en arche qui s’ouvrent', 'eternelle' ),
 		'gatefold' => __( 'Faire-part à volets & ruban', 'eternelle' ),

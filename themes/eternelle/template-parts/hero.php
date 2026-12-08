@@ -79,6 +79,20 @@ $first   = (string) key( eternelle_sections() );
 		</div>
 	<?php endif; ?>
 
+	<?php if ( eternelle_mod( 'et_hero_frame' ) ) : ?>
+		<?php
+		$frame = eternelle_bouquet(
+			array(
+				array( 100, 260, 11, 14, false, 1.1 ),
+				array( 128, 220, 10, -12, true, 1 ),
+				array( 152, 170, 8, 10, false, .95 ),
+				array( 172, 120, 6, -8, false, .9 ),
+			)
+		);
+		?>
+		<svg class="et-frame et-frame--l et-bo" viewBox="-10 -10 300 300" aria-hidden="true"><?php echo $frame; // phpcs:ignore WordPress.Security.EscapeOutput -- generated SVG, numbers only. ?></svg>
+		<svg class="et-frame et-frame--r et-bo" viewBox="-10 -10 300 300" aria-hidden="true"><?php echo $frame; // phpcs:ignore WordPress.Security.EscapeOutput ?></svg>
+	<?php endif; ?>
 	<div class="et-hero__content">
 		<?php if ( $args['monogram'] ) : ?>
 		<div class="et-monogram" aria-hidden="true">
