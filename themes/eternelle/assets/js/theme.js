@@ -39,6 +39,7 @@
 	if (env) {
 		var seen = false;
 		try { seen = sessionStorage.getItem('et_env_opened') === '1'; } catch (e) {}
+		if (env.hasAttribute('data-always')) { seen = false; }
 		if (seen || reduce) {
 			env.remove();
 		} else {
@@ -55,7 +56,7 @@
 			$('[data-envelope-open]', env).addEventListener('click', function () {
 				env.classList.add('is-open');
 				setMusic(true);
-				finish(2300);
+				finish(parseInt(env.getAttribute('data-duration'), 10) || 2300);
 			});
 			$('[data-envelope-skip]', env).addEventListener('click', function () { finish(0); });
 		}

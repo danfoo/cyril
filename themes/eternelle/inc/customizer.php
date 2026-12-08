@@ -86,6 +86,24 @@ function eternelle_add( $wp, $section, $id, $label, $type = 'text', $desc = '' )
 	}
 }
 
+/**
+ * Adds a select setting + control with a whitelist sanitizer.
+ */
+function eternelle_add_select( $wp, $section, $id, $label, $choices, $desc = '' ) {
+	$defaults = eternelle_defaults();
+	$default  = isset( $defaults[ $id ] ) ? $defaults[ $id ] : key( $choices );
+	$wp->add_setting(
+		$id,
+		array(
+			'default'           => $default,
+			'sanitize_callback' => function ( $v ) use ( $choices, $default ) {
+				return isset( $choices[ $v ] ) ? $v : $default;
+			},
+		)
+	);
+	$wp->add_control( $id, array( 'label' => $label, 'section' => $section, 'type' => 'select', 'choices' => $choices, 'description' => $desc ) );
+}
+
 function eternelle_customize_register( WP_Customize_Manager $wp ) {
 	$wp->add_panel(
 		'eternelle',
@@ -145,13 +163,16 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_kicker', __( 'Petit texte au-dessus des prénoms', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_quote', __( 'Phrase sous la date', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_cta', __( 'Texte du bouton', 'eternelle' ) );
-	eternelle_add( $wp, 'et_s_hero', 'et_envelope', __( 'Intro « enveloppe » avec sceau de cire', 'eternelle' ), 'checkbox' );
-	eternelle_add( $wp, 'et_s_hero', 'et_envelope_text', __( 'Texte de l’enveloppe', 'eternelle' ) );
+	eternelle_add( $wp, 'et_s_hero', 'et_envelope', __( 'Intro animée à l’arrivée sur le site', 'eternelle' ), 'checkbox', __( 'Vos invités ouvrent l’invitation avant de découvrir le site.', 'eternelle' ) );
+	eternelle_add_select( $wp, 'et_s_hero', 'et_intro_style', __( 'Style de l’intro', 'eternelle' ), eternelle_intro_styles() );
+	eternelle_add( $wp, 'et_s_hero', 'et_envelope_text', __( 'Texte de l’intro', 'eternelle' ) );
+	eternelle_add_select( $wp, 'et_s_hero', 'et_hero_anim', __( 'Animation des prénoms', 'eternelle' ), eternelle_hero_anims() );
 	eternelle_add( $wp, 'et_s_hero', 'et_music', __( 'Musique d’ambiance (mp3)', 'eternelle' ), 'audio', __( 'Démarre à l’ouverture de l’enveloppe (ou via le bouton ♪).', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_petals', __( 'Pétales de rose qui tombent', 'eternelle' ), 'checkbox' );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_sparkles', __( 'Poussière d’or & bokeh', 'eternelle' ), 'checkbox' );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_cursor', __( 'Traînée d’étincelles au curseur', 'eternelle' ), 'checkbox' );
 	eternelle_add( $wp, 'et_s_hero', 'et_fx_hearts', __( 'Petits cœurs au clic', 'eternelle' ), 'checkbox' );
+	eternelle_add( $wp, 'et_s_hero', 'et_fx_lights', __( 'Guirlande lumineuse en haut de l’accueil', 'eternelle' ), 'checkbox' );
 
 	// Story.
 	eternelle_add( $wp, 'et_s_story', 'et_story_title', __( 'Titre', 'eternelle' ) );

@@ -44,6 +44,9 @@ function eternelle_defaults() {
 		'et_hero_cta'       => 'Confirmer ma présence',
 		'et_envelope'       => 1,
 		'et_envelope_text'  => 'Vous avez reçu une invitation',
+		'et_intro_style'    => 'envelope',
+		'et_hero_anim'      => 'blur',
+		'et_fx_lights'      => 0,
 		'et_music'          => '',
 		'et_fx_petals'      => 1,
 		'et_fx_sparkles'    => 1,
@@ -323,4 +326,37 @@ function eternelle_section_title( $title, $kicker = '' ) {
 	echo '<h2 class="et-title__h">' . esc_html( $title ) . '</h2>';
 	echo eternelle_icon( 'flourish', 'et-title__flourish' ); // phpcs:ignore
 	echo '</header>';
+}
+
+/**
+ * Entrance (intro) styles.
+ */
+function eternelle_intro_styles() {
+	return array(
+		'envelope' => __( 'Enveloppe & sceau de cire', 'eternelle' ),
+		'curtains' => __( 'Rideaux de satin qui s’ouvrent', 'eternelle' ),
+		'doors'    => __( 'Portes en arche qui s’ouvrent', 'eternelle' ),
+		'gatefold' => __( 'Faire-part à volets & ruban', 'eternelle' ),
+		'floral'   => __( 'Couronne florale & monogramme', 'eternelle' ),
+	);
+}
+
+/**
+ * Names animations in the hero.
+ */
+function eternelle_hero_anims() {
+	return array(
+		'blur'  => __( 'Lettres qui apparaissent dans un flou', 'eternelle' ),
+		'write' => __( 'Écriture à la plume', 'eternelle' ),
+		'rise'  => __( 'Lettres qui tombent une à une', 'eternelle' ),
+		'shine' => __( 'Reflet doré qui passe sur les prénoms', 'eternelle' ),
+	);
+}
+
+/**
+ * Current intro style (whitelisted).
+ */
+function eternelle_intro_style() {
+	$s = (string) eternelle_mod( 'et_intro_style' );
+	return isset( eternelle_intro_styles()[ $s ] ) ? $s : 'envelope';
 }

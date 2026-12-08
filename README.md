@@ -22,7 +22,14 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 
 ## Le thème « Éternelle »
 
-- **Intro « enveloppe »** avec sceau de cire aux initiales : au clic, le rabat s'ouvre, la carte « Save the date » sort de l'enveloppe et la musique démarre. Elle n'est montrée qu'une fois par visite.
+- **Intro d'entrée au choix** (Customizer → 💍 Notre mariage → Accueil, « Style de l'intro »). Au clic, l'invitation s'ouvre, la musique démarre, puis le site apparaît. L'intro n'est montrée qu'une fois par visite, mais toujours dans l'aperçu du Customizer pour pouvoir comparer les styles. Cinq styles :
+  - **Enveloppe & sceau de cire** : le rabat s'ouvre et la carte « Save the date » sort de l'enveloppe ;
+  - **Rideaux de satin** : les rideaux se retirent sur les côtés et se nouent d'un cordon doré ;
+  - **Portes en arche** : deux portes moulurées s'ouvrent sur une lumière dorée, puis on « entre » dans le site ;
+  - **Faire-part à volets** : deux volets en dentelle, noués d'un ruban et d'un sceau de cire, s'ouvrent comme une carte ;
+  - **Couronne florale** : une couronne de feuillage et de fleurs se dessine autour du monogramme, puis on la traverse.
+- **Animation des prénoms au choix** : lettres qui apparaissent dans un flou, écriture à la plume, lettres qui tombent une à une, ou reflet doré qui passe sur les prénoms.
+- **Guirlande lumineuse** (option) : des ampoules qui scintillent en haut de l'accueil.
 - **Hero animé** :
   - pétales de rose dessinés sur canvas, poussière d'or scintillante et halos de lumière qui suivent la souris ;
   - monogramme doré qui se dessine, prénoms qui apparaissent lettre par lettre, date au reflet doré ;

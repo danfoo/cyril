@@ -444,3 +444,146 @@ a{color:inherit}
 .et-wishes .wrp-carousel__title,.wrp-gb__title{color:var(--et-ink)}
 .et-wishes .wrp-carousel__cta a,.wrp-gb__form button,.wrp-gb__more button{background:var(--et-ink)}
 .et-wishes .wrp-carousel__cta a:hover,.wrp-gb__form button:hover,.wrp-gb__more button:hover{background:var(--et-gold)}
+
+/* ==========================================================================
+   Intros d'entrée (rideaux, portes, faire-part à volets, couronne florale)
+   ========================================================================== */
+.et-intro__hint{animation:etFadeUp 1s .2s both}
+.et-intro__names{margin:8px 0 4px;font-family:var(--et-script);font-size:clamp(48px,11vw,96px);line-height:1.05;color:var(--et-ink,#2f2420);animation:etFadeUp 1.1s .45s both}
+.et-intro__names--sm{font-size:clamp(34px,8vw,54px);margin:0}
+.et-intro__names em{font-style:normal;color:var(--et-gold);font-size:.6em;margin:0 .08em}
+.et-intro__date{margin:0;font-family:var(--et-sans);font-size:12px;letter-spacing:.42em;color:var(--et-muted);animation:etFadeUp 1s .7s both}
+.et-intro__open{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:14px;margin-top:30px;padding:0;border:0;background:none;color:inherit;cursor:pointer;animation:etFadeUp 1s .9s both}
+.et-intro__medal{position:relative;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--et-script);font-size:31px;color:#fff;text-shadow:0 1px 2px rgba(90,60,20,.5);background:radial-gradient(circle at 34% 28%,#f8e7c4,#d3ae72 45%,#9c773d);box-shadow:inset 0 -4px 10px rgba(80,50,10,.35),inset 0 4px 8px rgba(255,255,255,.4),0 10px 24px -6px rgba(120,85,30,.55);transition:transform .5s var(--et-ease)}
+.et-intro__medal em{font-style:normal;font-size:.6em;margin:0 1px}
+.et-intro__medal:after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(201,164,106,.55);animation:etRipple 2s ease-out infinite}
+.et-intro__open:hover .et-intro__medal{transform:scale(1.07) rotate(-4deg)}
+.et-intro__label{font-family:var(--et-sans);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--et-muted)}
+.et-envelope.is-open .et-intro__hint,.et-envelope.is-open .et-intro__names,.et-envelope.is-open .et-intro__date,.et-envelope.is-open .et-intro__open,.et-envelope.is-open .et-envelope__tap,.et-envelope.is-open .et-envelope__skip{opacity:0;transition:opacity .45s}
+
+/* --- Rideaux --- */
+.et-intro--curtains{overflow:hidden}
+.et-intro--curtains .et-intro__center{position:relative;z-index:6;text-align:center;padding:0 24px}
+.et-cur{position:absolute;top:0;bottom:0;width:50.5%;z-index:3;background:
+	repeating-linear-gradient(90deg,rgba(120,60,50,0) 0,rgba(120,60,50,.13) 2.2%,rgba(255,255,255,.28) 4.4%,rgba(120,60,50,.05) 6.6%,rgba(120,60,50,0) 8.8%),
+	linear-gradient(180deg,#f6e2d9 0%,#ecccc0 60%,#e1b8aa 100%);
+	box-shadow:inset 0 -60px 80px -40px rgba(110,50,40,.25);transition:transform 1.9s cubic-bezier(.7,0,.2,1)}
+.et-cur:after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,#d3ae72 0 3px,#f3dfb5 3px 6px);opacity:.9}
+.et-cur--l{left:0;transform-origin:0 50%;box-shadow:inset -30px 0 50px -30px rgba(110,50,40,.35),inset 0 -60px 80px -40px rgba(110,50,40,.25)}
+.et-cur--r{right:0;transform-origin:100% 50%;box-shadow:inset 30px 0 50px -30px rgba(110,50,40,.35),inset 0 -60px 80px -40px rgba(110,50,40,.25)}
+.et-cur__tie{position:absolute;left:0;right:0;top:58%;height:22px;background:linear-gradient(180deg,#f3dfb5,#c9a46a 50%,#9c773d);box-shadow:0 4px 8px rgba(90,50,20,.3);opacity:0;transition:opacity .6s 1.3s}
+.et-cur__valance{position:absolute;left:0;right:0;top:0;height:74px;z-index:4;background:radial-gradient(ellipse 60px 74px at 60px 0,#ecccc0 98%,transparent 100%) 0 0/120px 74px repeat-x;filter:drop-shadow(0 6px 6px rgba(110,50,40,.18));transition:transform 1s cubic-bezier(.7,0,.2,1) .9s}
+.et-cur__valance:after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(180deg,#f3dfb5,#c9a46a)}
+.et-intro--curtains.is-open .et-cur--l{transform:scaleX(.16)}
+.et-intro--curtains.is-open .et-cur--r{transform:scaleX(.16)}
+.et-intro--curtains.is-open .et-cur__tie{opacity:1}
+.et-intro--curtains.is-open .et-cur__valance{transform:translateY(-110%)}
+
+/* --- Portes en arche --- */
+.et-doors__bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fffaf3 0,#f5ebe0 55%,#ead9c8 100%);transition:opacity 1s 1.7s}
+.et-doors__bg:after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(184,146,90,.13) 1px,transparent 1.6px);background-size:22px 22px}
+.et-doors__scene{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:20px;transition:transform 1.3s cubic-bezier(.7,0,.3,1) 1.25s,opacity .9s 1.6s}
+.et-doors{--w:min(290px,62vw);--r:calc(var(--w) / 2);position:relative;width:var(--w);height:calc(var(--w) * 1.42);perspective:1400px;margin-top:10px;animation:etEnvIn 1.2s var(--et-ease) both}
+.et-doors__light{position:absolute;inset:0;border-radius:var(--r) var(--r) 0 0;background:radial-gradient(ellipse at 50% 65%,#fff 0,#fff4dc 38%,#ecd3a3 100%);box-shadow:0 0 0 0 rgba(255,236,190,0);transition:box-shadow 1.2s .5s}
+.et-door{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#fdf8f1,#efe2d1);box-shadow:inset 0 0 0 1px rgba(176,138,79,.4);transition:transform 1.6s cubic-bezier(.6,0,.2,1) .15s}
+.et-door--l{left:0;border-top-left-radius:100% var(--r);transform-origin:0 50%;box-shadow:inset 0 0 0 1px rgba(176,138,79,.4),inset -10px 0 18px -12px rgba(110,80,40,.35)}
+.et-door--r{right:0;border-top-right-radius:100% var(--r);transform-origin:100% 50%;box-shadow:inset 0 0 0 1px rgba(176,138,79,.4),inset 10px 0 18px -12px rgba(110,80,40,.35)}
+.et-door__panel{position:absolute;left:18%;right:18%;border:1.5px solid rgba(176,138,79,.55);border-radius:4px}
+.et-door__panel:first-child{top:30%;height:26%}
+.et-door__panel:nth-child(2){top:62%;height:28%}
+.et-door--l .et-door__panel:first-child{border-top-left-radius:60px 40px}
+.et-door--r .et-door__panel:first-child{border-top-right-radius:60px 40px}
+.et-door__knob{position:absolute;top:58%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f8e7c4,#b08a4f)}
+.et-door--l .et-door__knob{right:9px}.et-door--r .et-door__knob{left:9px}
+.et-doors__frame{position:absolute;inset:-12px -12px 0;border:3px solid #c9a46a;border-bottom:0;border-radius:calc(var(--r) + 12px) calc(var(--r) + 12px) 0 0;pointer-events:none;box-shadow:inset 0 0 0 4px rgba(255,255,255,.6),inset 0 0 0 5px rgba(201,164,106,.45)}
+.et-doors__frame:after{content:"";position:absolute;left:-26px;right:-26px;bottom:-8px;height:8px;border-radius:3px;background:linear-gradient(180deg,#e7cf9e,#b08a4f)}
+.et-doors__medal{position:absolute;left:50%;top:46%;margin:0;transform:translate(-50%,-50%);z-index:5;animation:none}
+.et-doors__medal .et-intro__medal{width:78px;height:78px;font-size:26px}
+.et-intro--doors.is-open .et-door--l{transform:rotateY(-108deg)}
+.et-intro--doors.is-open .et-door--r{transform:rotateY(108deg)}
+.et-intro--doors.is-open .et-doors__light{box-shadow:0 0 120px 40px rgba(255,236,190,.8)}
+.et-intro--doors.is-open .et-doors__medal{opacity:0;transform:translate(-50%,-50%) scale(.3);transition:opacity .4s,transform .5s}
+.et-intro--doors.is-open .et-doors__scene{transform:scale(3.4);opacity:0}
+.et-intro--doors.is-open .et-doors__bg{opacity:0}
+
+/* --- Faire-part à volets --- */
+.et-intro--gatefold{perspective:1800px;overflow:hidden}
+.et-gate{position:absolute;top:0;bottom:0;width:50%;z-index:3;background:linear-gradient(180deg,#fffaf4,#f3e6d8);transition:transform 1.7s cubic-bezier(.65,0,.25,1) .35s,opacity .5s 1.6s;backface-visibility:hidden}
+.et-gate--l{left:0;transform-origin:0 50%;box-shadow:inset -14px 0 24px -16px rgba(110,80,40,.35)}
+.et-gate--r{right:0;transform-origin:100% 50%;box-shadow:inset 14px 0 24px -16px rgba(110,80,40,.35)}
+.et-gate:after{content:"";position:absolute;top:0;bottom:0;width:14px;background:radial-gradient(circle at 50% 50%,#fffaf4 4px,rgba(201,164,106,.7) 4.6px,rgba(201,164,106,.7) 5.4px,transparent 6px) 0 0/14px 16px repeat-y}
+.et-gate--l:after{right:0}.et-gate--r:after{left:0}
+.et-gate__lace{position:absolute;inset:22px;border:1px solid rgba(176,138,79,.5)}
+.et-gate--l .et-gate__lace{right:28px}.et-gate--r .et-gate__lace{left:28px}
+.et-gate__lace:before{content:"";position:absolute;inset:6px;border:1px dashed rgba(176,138,79,.35)}
+.et-gate__lace:after{content:"❦";position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:26px;color:rgba(176,138,79,.6)}
+.et-gate__name{position:absolute;top:30%;margin:0;font-family:var(--et-script);font-size:clamp(36px,7.5vw,72px);line-height:1;color:var(--et-ink,#2f2420)}
+.et-gate--l .et-gate__name{right:13%;text-align:right}.et-gate--r .et-gate__name{left:13%}
+.et-gate__ribbon{position:absolute;left:0;right:0;top:50%;height:34px;margin-top:-17px;z-index:4;background:linear-gradient(180deg,#e2b5ad,#c98c84 50%,#b97b73);box-shadow:0 4px 10px rgba(120,60,50,.25);transition:transform .6s cubic-bezier(.6,0,.3,1),opacity .5s}
+.et-gate__ribbon:before,.et-gate__ribbon:after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.55)}
+.et-gate__ribbon:before{top:4px}.et-gate__ribbon:after{bottom:4px}
+.et-gate__seal{top:50%}
+.et-gate__top,.et-gate__bottom{position:absolute;left:0;right:0;z-index:5;text-align:center}
+.et-gate__top{top:11%}.et-gate__bottom{bottom:13%}
+.et-gate__bottom .et-envelope__tap{margin-top:14px}
+.et-intro--gatefold.is-open .et-gate--l{transform:rotateY(-100deg);opacity:0}
+.et-intro--gatefold.is-open .et-gate--r{transform:rotateY(100deg);opacity:0}
+.et-intro--gatefold.is-open .et-gate__ribbon{transform:scaleX(0);opacity:0}
+.et-intro--gatefold.is-open .et-gate__top,.et-intro--gatefold.is-open .et-gate__bottom{opacity:0;transition:opacity .4s}
+@media (max-width:600px){.et-gate__name{top:24%}.et-gate__lace{inset:14px}}
+
+/* --- Couronne florale --- */
+.et-floral__bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fffaf4 0,#f6ebe1 55%,#ecdacb 100%);transition:opacity .9s .5s}
+.et-floral__scene{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px;text-align:center}
+.et-wreath{--s:min(380px,80vw);position:relative;width:var(--s);height:var(--s);padding:0;border:0;background:none;cursor:pointer;transition:transform 1.4s cubic-bezier(.7,0,.3,1),opacity .7s .55s}
+.et-wreath svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.et-wreath__ring{fill:none;stroke:#c9a46a;stroke-width:1.4;stroke-dasharray:830;stroke-dashoffset:830;animation:etDraw 2.2s .2s cubic-bezier(.6,0,.3,1) forwards}
+.et-wreath__ring--in{stroke-opacity:.45;stroke-width:1;animation-delay:.5s}
+@keyframes etDraw{to{stroke-dashoffset:0}}
+.et-wreath__leaf{fill:#9db194;transform-box:fill-box;transform-origin:center;animation:etBloom .7s cubic-bezier(.3,1.5,.5,1) backwards}
+.et-wreath__leaf.is-dark{fill:#7f9a78}
+.et-wreath__flower>g{transform-box:fill-box;transform-origin:center;animation:etBloom .9s cubic-bezier(.3,1.6,.5,1) backwards}
+.et-wreath__flower ellipse{fill:#fff;stroke:rgba(201,164,106,.55);stroke-width:.6}
+.et-wreath__flower.is-blush ellipse{fill:#f4d3cc}
+.et-wreath__heart{fill:#d3ae72}
+@keyframes etBloom{from{transform:scale(0) rotate(-60deg);opacity:0}}
+.et-wreath__mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--et-script);font-size:calc(var(--s) * .2);color:var(--et-ink,#2f2420);animation:etFadeUp 1.2s 1.2s both}
+.et-wreath__mono em{font-style:normal;color:var(--et-gold);font-size:.6em;margin:0 .06em}
+.et-wreath:hover{transform:scale(1.03)}
+.et-intro--floral .et-intro__names{animation-delay:1.6s}
+.et-intro--floral .et-intro__date{animation-delay:1.8s}
+.et-intro--floral.is-open .et-wreath{transform:scale(7);opacity:0}
+.et-intro--floral.is-open .et-floral__bg{opacity:0}
+
+/* ==========================================================================
+   Animations des prénoms
+   ========================================================================== */
+/* Écriture à la plume */
+.et-hero--anim-write .et-hero__name span,.et-hero--anim-write .et-hero__amp{opacity:1;filter:none;transform:none;animation:none}
+.et-hero--anim-write .et-hero__name{display:inline-block;clip-path:inset(-40% 100% -50% -12%);animation:etWrite 1.7s cubic-bezier(.45,.05,.35,1) 1s forwards}
+.et-hero--anim-write .et-hero__name:last-child{animation-delay:2.9s}
+.et-hero--anim-write .et-hero__amp{opacity:0;animation:etFadeIn .8s 2.55s forwards}
+@keyframes etWrite{to{clip-path:inset(-40% -12% -50% -12%)}}
+@keyframes etFadeIn{to{opacity:1}}
+/* Lettres qui tombent */
+.et-hero--anim-rise .et-hero__name span,.et-hero--anim-rise .et-hero__amp{filter:none;transform:translateY(-110px) rotate(-14deg);animation:etDrop .9s cubic-bezier(.3,1.55,.55,1) forwards;animation-delay:calc(1s + var(--i) * 85ms)}
+@keyframes etDrop{to{opacity:1;transform:none}}
+/* Reflet doré */
+.et-hero--anim-shine .et-hero__name span,.et-hero--anim-shine .et-hero__amp{opacity:1;filter:none;transform:none;animation:none}
+.et-hero--anim-shine .et-hero__amp{opacity:0;animation:etFadeIn 1.2s 1.5s forwards}
+.et-hero--anim-shine .et-hero__name{display:inline-block;background:linear-gradient(105deg,#fff 0,#fff 40%,#f6dfa8 47%,#fffaf0 50%,#e3c07c 53%,#fff 60%,#fff 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:0;animation:etFadeIn 1.6s ease 1s forwards,etShine 5s ease-in-out 2.8s infinite}
+@keyframes etShine{0%{background-position:100% 0}45%,100%{background-position:0 0}}
+
+/* ==========================================================================
+   Guirlande lumineuse
+   ========================================================================== */
+.et-lights{position:absolute;left:0;right:0;top:calc(var(--et-header-h) - 10px);height:120px;z-index:2;pointer-events:none}
+.et-lights svg{position:absolute;inset:0;width:100%;height:100%}
+.et-lights path{fill:none;stroke:rgba(255,236,205,.35);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.et-lights i{position:absolute;width:10px;height:14px;margin:-2px 0 0 -5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 40%,#fffbe8,#ffd98a 60%,#f0b85a);box-shadow:0 0 10px 3px rgba(255,214,130,.75),0 0 28px 8px rgba(255,200,110,.35);animation:etTwinkle 3.2s ease-in-out infinite;animation-delay:var(--d)}
+.et-lights i:before{content:"";position:absolute;left:3px;top:-5px;width:4px;height:6px;border-radius:1px;background:#2b211c}
+@keyframes etTwinkle{0%,100%{opacity:1}50%{opacity:.55;box-shadow:0 0 6px 2px rgba(255,214,130,.5),0 0 16px 4px rgba(255,200,110,.2)}}
+@media (max-width:700px){.et-lights{height:90px}.et-lights i:nth-child(even){display:none}}
+@media (prefers-reduced-motion:reduce){.et-hero__name{clip-path:none!important;animation:none!important}.et-lights i{animation:none}}
+.elementor-editor-active .et-hero__name{clip-path:none!important}
+.et-gate__top p,.et-gate__bottom p{display:table;margin-left:auto;margin-right:auto;padding:5px 14px;border-radius:30px;background:rgba(255,250,244,.94)}

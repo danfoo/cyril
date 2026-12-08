@@ -24,7 +24,8 @@ $ini = eternelle_initials();
 
 <?php
 if ( is_front_page() && eternelle_mod( 'et_envelope' ) ) {
-	get_template_part( 'template-parts/envelope' );
+	$et_intro = eternelle_intro_style();
+	get_template_part( 'envelope' === $et_intro ? 'template-parts/envelope' : 'template-parts/intro-' . $et_intro );
 }
 ?>
 

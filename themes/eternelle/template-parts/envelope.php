@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 $ini = eternelle_initials();
 ?>
-<div class="et-envelope" data-envelope role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( eternelle_mod( 'et_envelope_text' ) ); ?>">
+<div class="et-envelope et-intro--envelope" data-envelope data-duration="2300"<?php echo is_customize_preview() ? ' data-always' : ''; ?> role="dialog" aria-modal="true" aria-label="<?php echo esc_attr( eternelle_mod( 'et_envelope_text' ) ); ?>">
 	<div class="et-envelope__bg" aria-hidden="true"></div>
 	<div class="et-envelope__scene">
 		<p class="et-envelope__hint et-kicker"><?php echo esc_html( eternelle_mod( 'et_envelope_text' ) ); ?></p>

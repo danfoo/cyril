@@ -42,7 +42,9 @@ $letters = function ( $name, $start ) {
 	return $out;
 };
 $len_a   = count( preg_split( '//u', $a, -1, PREG_SPLIT_NO_EMPTY ) );
-$classes = 'et-hero' . ( $img ? ' has-image' : '' ) . ( $args['full'] ? '' : ' et-hero--auto' ) . ( $args['wave'] ? '' : ' et-hero--nowave' );
+$anim    = (string) eternelle_mod( 'et_hero_anim' );
+$anim    = isset( eternelle_hero_anims()[ $anim ] ) ? $anim : 'blur';
+$classes = 'et-hero et-hero--anim-' . $anim . ( $img ? ' has-image' : '' ) . ( $args['full'] ? '' : ' et-hero--auto' ) . ( $args['wave'] ? '' : ' et-hero--nowave' );
 $first   = (string) key( eternelle_sections() );
 ?>
 <section class="<?php echo esc_attr( $classes ); ?>"<?php echo $args['id'] ? ' id="' . esc_attr( $args['id'] ) . '"' : ''; ?> data-hero>
@@ -55,6 +57,27 @@ $first   = (string) key( eternelle_sections() );
 		<div class="et-hero__veil"></div>
 		<canvas class="et-hero__fx" data-fx></canvas>
 	</div>
+	<?php
+	if ( eternelle_mod( 'et_fx_lights' ) ) :
+		// String lights: two scallops across the top (quadratic curves in a 1440×170 box).
+		$swags = array( array( 0, 6, 360, 150, 720, 18 ), array( 720, 18, 1080, 150, 1440, 6 ) );
+		$bulbs = '';
+		$n     = 0;
+		foreach ( $swags as $sw ) {
+			for ( $k = 1; $k <= 9; $k++ ) {
+				$t      = $k / 10;
+				$x      = ( 1 - $t ) * ( 1 - $t ) * $sw[0] + 2 * ( 1 - $t ) * $t * $sw[2] + $t * $t * $sw[4];
+				$y      = ( 1 - $t ) * ( 1 - $t ) * $sw[1] + 2 * ( 1 - $t ) * $t * $sw[3] + $t * $t * $sw[5];
+				$bulbs .= sprintf( '<i style="left:%.2f%%;top:%.2f%%;--d:%.2fs"></i>', $x / 14.4, $y / 1.7, ( $n * 0.37 ) % 3 + ( $n % 4 ) * 0.21 );
+				$n++;
+			}
+		}
+		?>
+		<div class="et-lights" aria-hidden="true">
+			<svg viewBox="0 0 1440 170" preserveAspectRatio="none"><path d="M0 6Q360 150 720 18Q1080 150 1440 6"/></svg>
+			<?php echo $bulbs; // phpcs:ignore WordPress.Security.EscapeOutput -- numbers only. ?>
+		</div>
+	<?php endif; ?>
 
 	<div class="et-hero__content">
 		<?php if ( $args['monogram'] ) : ?>
