@@ -88,6 +88,10 @@ function eternelle_hero_layouts() {
 		'split'  => __( 'Deux colonnes : texte + photo', 'eternelle' ),
 		'arch'   => __( 'Photo dans une arche', 'eternelle' ),
 		'frame'  => __( 'Carte encadrée sur la photo', 'eternelle' ),
+		'slideshow' => __( 'Diaporama plein écran (jusqu’à 5 photos)', 'eternelle' ),
+		'polaroid'  => __( 'Polaroïds : 3 photos autour des prénoms', 'eternelle' ),
+		'collage'   => __( 'Collage : prénoms + mosaïque de 3 photos', 'eternelle' ),
+		'circle'    => __( 'Médaillon : photo ronde et feuillage doré', 'eternelle' ),
 	);
 }
 

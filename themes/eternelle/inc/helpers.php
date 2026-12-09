@@ -177,7 +177,9 @@ function eternelle_date( $format = 'l j F Y' ) {
 }
 
 function eternelle_time() {
-	return wp_date( 'H\hi', eternelle_timestamp() );
+	$ts = eternelle_timestamp();
+	$m  = wp_date( 'i', $ts );
+	return wp_date( 'G', $ts ) . 'h' . ( '00' === $m ? '' : $m );
 }
 
 function eternelle_initials() {

@@ -819,3 +819,72 @@ a{color:inherit}
 .et-paper .et-section + .et-section,.et-paper .elementor-element + .elementor-element .et-section{border-top:0}
 .et-paper .et-section{box-shadow:inset 0 1px 0 rgba(184,146,90,.12)}
 .et-paper .et-gifts .et-title:before{display:none}
+
+/* ==========================================================================
+   Accueils avec photos : diaporama, polaroïds, collage, médaillon
+   ========================================================================== */
+/* Diaporama */
+.et-hero__slides{position:absolute;inset:0;overflow:hidden}
+.et-hero__slide{position:absolute;inset:-3%;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s ease}
+.et-hero__slide.is-on{opacity:1;animation:etKen 9s ease-out forwards}
+@keyframes etKen{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+
+/* Photos posées (polaroïds, collage, médaillon) */
+.et-hero__photos{z-index:1;pointer-events:none}
+.et-photo{margin:0}
+.et-photo__img{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:center/cover no-repeat}
+.et-photo__img.is-empty{background:linear-gradient(150deg,color-mix(in srgb,var(--et-blush) 90%,#fff),color-mix(in srgb,var(--et-gold) 35%,var(--et-blush)))}
+.et-photo__img b{font:400 clamp(34px,4vw,56px)/1 var(--et-script);color:#fff;opacity:.75;display:flex;align-items:baseline}
+.et-photo__img b em{font-style:normal;font-size:.55em;margin:0 .05em}
+
+/* Polaroïds */
+.et-hero__photos--polaroid{position:absolute;inset:0}
+.et-hero__photos--polaroid .et-photo{position:absolute;width:clamp(170px,17vw,250px);aspect-ratio:.86;padding:12px 12px 46px;background:#fffdf9;box-shadow:0 30px 50px -24px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.15);animation:etPolIn 1.4s var(--et-ease) both}
+.et-hero__photos--polaroid .et-photo:after{content:"";position:absolute;top:-12px;left:50%;width:70px;height:24px;margin-left:-35px;background:rgba(255,248,235,.65);box-shadow:0 1px 3px rgba(0,0,0,.1);transform:rotate(-3deg)}
+.et-hero__photos--polaroid .et-photo--1{left:5%;top:24%;transform:rotate(-8deg);animation-delay:.4s}
+.et-hero__photos--polaroid .et-photo--2{right:5%;top:18%;transform:rotate(7deg);animation-delay:.7s}
+.et-hero__photos--polaroid .et-photo--3{right:11%;bottom:15%;width:clamp(140px,13vw,190px);transform:rotate(-4deg);animation-delay:1s}
+@keyframes etPolIn{from{opacity:0;translate:0 60px;scale:.9}}
+@media (max-width:1100px){.et-hero__photos--polaroid .et-photo--3{display:none}}
+@media (max-width:900px){
+	.et-hero--polaroid{padding-top:calc(var(--et-header-h) + 170px)}
+	.et-hero__photos--polaroid .et-photo{width:clamp(120px,34vw,160px);padding:8px 8px 30px}
+	.et-hero__photos--polaroid .et-photo--1{left:9%;top:calc(var(--et-header-h) + 10px)}
+	.et-hero__photos--polaroid .et-photo--2{right:9%;top:calc(var(--et-header-h) + 24px)}
+}
+
+/* Collage */
+.et-hero--collage{justify-content:flex-start}
+.et-hero--collage .et-hero__content{width:50%;max-width:none;padding:0 clamp(20px,4vw,64px)}
+.et-hero--collage .et-hero__names{font-size:clamp(50px,6.4vw,112px)}
+.et-hero__photos--collage{position:absolute;left:52%;right:24px;top:calc(var(--et-header-h) + 24px);bottom:100px;display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.et-hero__photos--collage .et-photo{border-radius:20px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(0,0,0,.55);animation:etFadeUp 1.2s var(--et-ease) both}
+.et-hero__photos--collage .et-photo--1{grid-row:1 / 3;animation-delay:.3s}
+.et-hero__photos--collage .et-photo--2{animation-delay:.55s}
+.et-hero__photos--collage .et-photo--3{animation-delay:.8s}
+.et-hero--collage .et-scroll{left:25%}
+@media (max-width:900px){
+	.et-hero--collage{flex-direction:column;padding-top:calc(var(--et-header-h) + 14px)}
+	.et-hero__photos--collage{position:relative;inset:auto;width:100%;height:42vh;height:42svh;margin-bottom:24px;gap:10px}
+	.et-hero--collage .et-hero__content{width:100%;padding:0}
+	.et-hero--collage .et-scroll{left:50%}
+}
+
+/* Médaillon */
+.et-hero--circle{flex-direction:column}
+.et-hero__photos--circle{position:relative;flex:none;width:min(300px,56vw);aspect-ratio:1;margin:0 auto 18px}
+.et-hero__photos--circle .et-photo{position:absolute;inset:0;border-radius:50%;overflow:hidden;outline:1.5px solid var(--et-gold);outline-offset:8px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);animation:etFadeUp 1.2s var(--et-ease) .3s both}
+.et-medal__leaves{position:absolute;bottom:-8%;width:62%;height:auto;overflow:visible}
+.et-medal__leaves--l{left:-26%}
+.et-medal__leaves--r{right:-26%;transform:scaleX(-1)}
+.et-hero--circle .et-hero__photos--circle .et-bo path{stroke-dasharray:1;stroke-dashoffset:1;animation:etDraw 2.6s cubic-bezier(.5,0,.3,1) .8s forwards}
+.et-hero--circle .et-monogram{display:none}
+.et-hero--circle .et-hero__names{font-size:clamp(46px,8vw,108px)}
+.et-hero--circle .et-countdown{margin:20px 0 24px}
+@media (max-height:820px){.et-hero__photos--circle{width:min(230px,50vw)}}
+.et-has-envelope.et-intro .et-hero__photos *{animation-play-state:paused}
+.et-hero--polaroid .et-hero__names{font-size:clamp(54px,8vw,128px)}
+.et-hero__photos--polaroid .et-photo{width:clamp(150px,15vw,240px)}
+.et-hero__photos--polaroid .et-photo--1{left:3%}
+.et-hero__photos--polaroid .et-photo--2{right:3%;top:15%}
+@media (max-width:900px){.et-hero__photos--polaroid .et-photo{width:clamp(120px,34vw,160px)}.et-hero__photos--polaroid .et-photo--1{left:9%}.et-hero__photos--polaroid .et-photo--2{right:9%;top:calc(var(--et-header-h) + 24px)}}

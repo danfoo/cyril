@@ -160,6 +160,10 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 
 	// Hero & effects.
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_image', __( 'Photo de couverture', 'eternelle' ), 'image', __( 'Idéalement 2000 px de large, plutôt sombre ou lumineuse au centre.', 'eternelle' ) );
+	for ( $i = 2; $i <= 5; $i++ ) {
+		/* translators: %d photo number */
+		eternelle_add( $wp, 'et_s_hero', 'et_hero_image_' . $i, sprintf( __( 'Photo d’accueil n° %d', 'eternelle' ), $i ), 'image', 2 === $i ? __( 'Pour les accueils « Diaporama », « Polaroïds » et « Collage » (Style → Mise en page de l’accueil).', 'eternelle' ) : '' );
+	}
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_kicker', __( 'Petit texte au-dessus des prénoms', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_quote', __( 'Phrase sous la date', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_hero', 'et_hero_cta', __( 'Texte du bouton', 'eternelle' ) );

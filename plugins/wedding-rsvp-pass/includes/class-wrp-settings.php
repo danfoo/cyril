@@ -144,8 +144,14 @@ class WRP_Settings {
 		return wp_date( $format, self::wedding_timestamp() );
 	}
 
+	/**
+	 * Wedding time, French style: « 15h » or « 15h30 » (never « 3:00 pm »).
+	 */
 	public static function wedding_time_display() {
-		return wp_date( get_option( 'time_format', 'H:i' ), self::wedding_timestamp() );
+		$ts = self::wedding_timestamp();
+		$m  = wp_date( 'i', $ts );
+		$t  = wp_date( 'G', $ts ) . 'h' . ( '00' === $m ? '' : $m );
+		return apply_filters( 'wrp_time_display', $t, $ts );
 	}
 
 	public static function deadline_display() {

@@ -45,12 +45,32 @@ $len_a   = count( preg_split( '//u', $a, -1, PREG_SPLIT_NO_EMPTY ) );
 $anim    = (string) eternelle_mod( 'et_hero_anim' );
 $anim    = isset( eternelle_hero_anims()[ $anim ] ) ? $anim : 'blur';
 $layout  = function_exists( 'eternelle_hero_layout' ) ? eternelle_hero_layout() : 'center';
+// All the photos chosen for the home page (cover + extra photos).
+$photos = array();
+foreach ( array( '', '_2', '_3', '_4', '_5' ) as $sfx ) {
+	$u = '' === $sfx ? $img : eternelle_image_url( 'et_hero_image' . $sfx, 'eternelle-hero' );
+	if ( $u ) {
+		$photos[] = $u;
+	}
+}
+$object_layout = in_array( $layout, array( 'polaroid', 'collage', 'circle' ), true );
+if ( $object_layout ) {
+	$img = ''; // Photos are shown as objects; the background keeps the style's colours.
+} elseif ( 'slideshow' === $layout && ! $img && $photos ) {
+	$img = $photos[0];
+}
 $classes = 'et-hero et-hero--' . $layout . ' et-hero--anim-' . $anim . ( $img ? ' has-image' : '' ) . ( $args['full'] ? '' : ' et-hero--auto' ) . ( $args['wave'] ? '' : ' et-hero--nowave' );
 $first   = (string) key( eternelle_sections() );
 ?>
 <section class="<?php echo esc_attr( $classes ); ?>"<?php echo $args['id'] ? ' id="' . esc_attr( $args['id'] ) . '"' : ''; ?> data-hero>
 	<div class="et-hero__media" aria-hidden="true">
-		<?php if ( $img ) : ?>
+		<?php if ( 'slideshow' === $layout && count( $photos ) > 1 ) : ?>
+			<div class="et-hero__slides" data-slides>
+				<?php foreach ( $photos as $k => $u ) : ?>
+					<div class="et-hero__slide<?php echo 0 === $k ? ' is-on' : ''; ?>" style="background-image:url('<?php echo esc_url( $u ); ?>')"></div>
+				<?php endforeach; ?>
+			</div>
+		<?php elseif ( $img ) : ?>
 			<div class="et-hero__img" style="background-image:url('<?php echo esc_url( $img ); ?>')" data-parallax="0.35"></div>
 		<?php else : ?>
 			<div class="et-hero__aurora"><i></i><i></i><i></i></div>
@@ -94,6 +114,35 @@ $first   = (string) key( eternelle_sections() );
 		?>
 		<svg class="et-frame et-frame--l et-bo" viewBox="-10 -10 300 300" aria-hidden="true"><?php echo $frame; // phpcs:ignore WordPress.Security.EscapeOutput -- generated SVG, numbers only. ?></svg>
 		<svg class="et-frame et-frame--r et-bo" viewBox="-10 -10 300 300" aria-hidden="true"><?php echo $frame; // phpcs:ignore WordPress.Security.EscapeOutput ?></svg>
+	<?php endif; ?>
+	<?php if ( $object_layout ) : ?>
+		<?php
+		$need  = 'circle' === $layout ? 1 : 3;
+		$shown = array_slice( $photos, 0, $need );
+		while ( count( $shown ) < $need ) {
+			$shown[] = '';
+		}
+		?>
+		<div class="et-hero__photos et-hero__photos--<?php echo esc_attr( $layout ); ?>" aria-hidden="true">
+			<?php foreach ( $shown as $k => $u ) : ?>
+				<figure class="et-photo et-photo--<?php echo (int) $k + 1; ?>">
+					<span class="et-photo__img<?php echo $u ? '' : ' is-empty'; ?>"<?php echo $u ? ' style="background-image:url(\'' . esc_url( $u ) . '\')"' : ''; ?>><?php if ( ! $u ) : ?><b><?php echo esc_html( $ini['a'] ); ?><em>&amp;</em><?php echo esc_html( $ini['b'] ); ?></b><?php endif; ?></span>
+				</figure>
+			<?php endforeach; ?>
+			<?php if ( 'circle' === $layout ) : ?>
+				<?php
+				$ring = eternelle_bouquet(
+					array(
+						array( -30, 150, 9, 10, true, 1 ),
+						array( -62, 110, 7, -8, false, .95 ),
+						array( -95, 80, 6, 6, false, .9 ),
+					)
+				);
+				?>
+				<svg class="et-medal__leaves et-bo et-medal__leaves--l" viewBox="-170 -170 200 200"><?php echo $ring; // phpcs:ignore WordPress.Security.EscapeOutput -- generated SVG. ?></svg>
+				<svg class="et-medal__leaves et-bo et-medal__leaves--r" viewBox="-170 -170 200 200"><?php echo $ring; // phpcs:ignore WordPress.Security.EscapeOutput ?></svg>
+			<?php endif; ?>
+		</div>
 	<?php endif; ?>
 	<div class="et-hero__content">
 		<?php if ( $args['monogram'] ) : ?>

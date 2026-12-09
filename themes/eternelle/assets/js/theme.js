@@ -66,6 +66,20 @@
 	}
 
 	/* ------------------------------------------------------------------
+	 * Home slideshow (cross-fade every 6 s)
+	 * ---------------------------------------------------------------- */
+	Array.prototype.forEach.call(document.querySelectorAll('[data-slides]'), function (box) {
+		var slides = box.children;
+		if (slides.length < 2 || reduce) { return; }
+		var i = 0;
+		setInterval(function () {
+			slides[i].classList.remove('is-on');
+			i = (i + 1) % slides.length;
+			slides[i].classList.add('is-on');
+		}, 6000);
+	});
+
+	/* ------------------------------------------------------------------
 	 * Floating « Répondre » pill: shown after the hero, hidden on the RSVP form
 	 * ---------------------------------------------------------------- */
 	var pill = $('[data-pill]');
