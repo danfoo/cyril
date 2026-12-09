@@ -40,6 +40,7 @@ class WRP_Settings {
 			'card_invite_line'   => 'ont la joie de vous convier à la célébration de leur mariage',
 			'card_quote'         => 'Deux âmes, un seul cœur.',
 			'card_design'        => 'classic',
+			'rsvp_intro'         => 'luxe',
 			'color_accent'       => '#b8925a',
 			'color_dark'         => '#3b2f2a',
 			'color_blush'        => '#f4e1dc',

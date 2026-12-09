@@ -1,0 +1,69 @@
+/* Entrance animation of the RSVP page. */
+html.wrp-opening-on,html.wrp-opening-on body{overflow:hidden}
+.wrp-opening{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 1s}
+.wrp-opening.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+.wrp-opening__skip{position:fixed;right:20px;bottom:20px;z-index:8;border:0;background:none;cursor:pointer;font:500 11px Montserrat,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8a7a70}
+.wrp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes wrpDraw{to{stroke-dashoffset:0}}
+@keyframes wrpUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes wrpPulse{50%{opacity:.45}}
+@keyframes wrpRing{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+
+/* ---------- Enveloppe plein écran, or & lumière ---------- */
+.wrp-opening--luxe{overflow:hidden;background:#20160f}
+.wrp-lx__base{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 70%,rgba(90,62,44,.55),transparent 70%),repeating-linear-gradient(35deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),linear-gradient(180deg,#2e2119,#1d140f)}
+.wrp-lx__folds,.wrp-lx__glow{position:absolute;inset:0;width:100%;height:100%}
+.wrp-lx__folds polyline{fill:none;stroke:rgba(0,0,0,.55);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.wrp-lx__inside{position:absolute;left:0;right:0;top:0;height:64%;clip-path:polygon(0 0,100% 0,50% 100%);background:radial-gradient(ellipse 70% 90% at 50% 95%,#fff6e8 0,#f6dccd 45%,#e9c2b4 100%)}
+.wrp-lx__glow{opacity:0;transition:opacity .9s .5s}
+.wrp-lx__glow polyline{fill:none;stroke:#ffd76a;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 6px #ffcf4d) drop-shadow(0 0 22px #ffb52e)}
+.wrp-lx__glow .is-low{stroke-width:2;opacity:.65}
+.wrp-bo path,.wrp-bo circle,.wrp-bo ellipse{vector-effect:non-scaling-stroke}
+.wrp-opening--luxe .wrp-bo path{stroke-dasharray:1200;stroke-dashoffset:1200;animation:wrpDraw 2.8s cubic-bezier(.5,0,.3,1) .2s forwards}
+.wrp-lx__corner{position:absolute;left:-2vw;bottom:-1vh;width:min(46vw,260px);height:auto}
+.wrp-lx__flap{position:absolute;left:0;right:0;top:0;height:64%;z-index:3;clip-path:polygon(0 0,100% 0,50% 100%);background:radial-gradient(ellipse 60% 70% at 50% 85%,rgba(110,78,55,.45),transparent 70%),linear-gradient(180deg,#33251c,#2a1e16);transition:transform 1.5s cubic-bezier(.65,0,.3,1) .55s;will-change:transform}
+.wrp-lx__art{position:absolute;left:50%;bottom:6%;height:86%;width:auto;max-width:110vw;transform:translateX(-50%);overflow:visible}
+.wrp-lx__art,.wrp-lx__corner{opacity:.35;animation:wrpGlow 2.6s .5s ease forwards}
+@keyframes wrpGlow{to{opacity:1;filter:drop-shadow(0 0 5px rgba(255,205,100,.45))}}
+.wrp-lx__seal{position:absolute;left:50%;top:64%;z-index:5;width:96px;height:96px;margin:-48px 0 0 -48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform 1.5s cubic-bezier(.65,0,.3,1) .55s}
+.wrp-lx__wax{position:absolute;inset:0;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 30%,#d9906c,#a8563a 50%,#6f3220);box-shadow:inset 0 -5px 12px rgba(0,0,0,.4),inset 0 4px 8px rgba(255,220,190,.35),0 10px 22px rgba(0,0,0,.55);transition:background .6s,box-shadow .6s;animation:wrpUp 1s .3s both}
+.wrp-lx__wax:before{content:"";position:absolute;inset:13px;border-radius:50%;box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 0 rgba(255,220,190,.25)}
+.wrp-lx__wax span{position:relative;font:400 30px "Great Vibes",cursive;color:rgba(60,22,12,.78);text-shadow:0 1px 0 rgba(255,210,180,.35)}
+.wrp-lx__wax em{font-style:normal;font-size:.6em;margin:0 1px}
+.wrp-lx__seal:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(217,179,95,.5);animation:wrpRing 2.2s ease-out infinite}
+.wrp-lx__text{position:absolute;left:0;right:0;bottom:9%;z-index:4;text-align:center;padding:0 20px;transition:opacity .4s}
+.wrp-lx__hello{margin:0 0 6px;font:500 11px Montserrat,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#d9b35f;animation:wrpUp 1s .8s both}
+.wrp-lx__tap{margin:0;font:italic 17px "Cormorant Garamond",serif;color:rgba(240,220,190,.7);animation:wrpUp 1s 1.2s both,wrpPulse 2.4s 2.4s ease-in-out infinite}
+.wrp-opening--luxe .wrp-opening__skip{color:rgba(240,220,190,.6)}
+.wrp-lx__flash{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 60%,#fffaf0 0,#fbe7d6 45%,#f3d2c2 100%);transition:opacity .9s ease 1.75s}
+.wrp-opening--luxe.is-open .wrp-lx__wax{background:radial-gradient(circle at 36% 30%,#fbe4dc,#e9b8aa 50%,#c98f80);box-shadow:inset 0 -5px 12px rgba(120,50,40,.25),inset 0 4px 8px rgba(255,255,255,.5),0 0 30px rgba(255,200,160,.6)}
+.wrp-opening--luxe.is-open .wrp-lx__seal:after{display:none}
+.wrp-opening--luxe.is-open .wrp-lx__flap{transform:translateY(-102%)}
+.wrp-opening--luxe.is-open .wrp-lx__seal{transform:translateY(-75vh)}
+.wrp-opening--luxe.is-open .wrp-lx__glow,.wrp-opening--luxe.is-open .wrp-lx__flash{opacity:1}
+.wrp-opening--luxe.is-open .wrp-lx__text,.wrp-opening--luxe.is-open .wrp-opening__skip{opacity:0}
+@media (orientation:landscape) and (min-width:900px){.wrp-lx__corner{width:min(22vw,240px)}}
+
+/* ---------- Enveloppe & sceau de cire ---------- */
+.wrp-opening--envelope{background:radial-gradient(circle at 50% 40%,#fff 0,var(--wrp-blush,#f4e1dc) 55%,#e9cfc6 100%)}
+.wrp-ev__scene{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:20px;text-align:center}
+.wrp-ev__hint{animation:wrpUp 1s .2s both}
+.wrp-ev__tap{margin:0;font:italic 18px "Cormorant Garamond",serif;color:#8a7a70;animation:wrpUp 1s .9s both,wrpPulse 2.4s 2s ease-in-out infinite}
+.wrp-ev{--w:min(440px,86vw);position:relative;width:var(--w);height:calc(var(--w) * .64);perspective:1200px;animation:wrpUp 1.2s both;filter:drop-shadow(0 30px 40px rgba(110,70,60,.25))}
+.wrp-ev__back{position:absolute;inset:0;background:#ecd8cc;border-radius:6px}
+.wrp-ev__front{position:absolute;inset:0;border-radius:6px;z-index:3;background:linear-gradient(165deg,#fbefe7,#f1ddd1);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.wrp-ev__flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#f2ddd0,#e9cfc2);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease .1s,z-index 0s .6s;z-index:4;border-radius:6px 6px 0 0}
+.wrp-ev__letter{position:absolute;left:6%;right:6%;top:6%;bottom:6%;background:#fffdf9;border-radius:4px;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:9%;text-align:center;transition:transform 1.2s ease .7s,opacity .3s .5s;opacity:0}
+.wrp-ev__letter:before{content:"";position:absolute;inset:8px;border:1px solid rgba(184,146,90,.5)}
+.wrp-ev__names{font:400 clamp(28px,7.5vw,42px)/1.1 "Great Vibes",cursive;margin:4px 0}
+.wrp-ev__names em{font-style:normal;color:var(--wrp-accent,#b8925a);font-size:.7em}
+.wrp-ev__date{margin:0;font:500 12px Montserrat,sans-serif;letter-spacing:.2em}
+.wrp-ev__seal{position:absolute;left:50%;top:62%;width:86px;height:86px;margin:-43px 0 0 -43px;border:0;border-radius:50%;cursor:pointer;z-index:5;background:transparent;padding:0;transition:transform .6s,opacity .5s}
+.wrp-ev__wax{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 30px "Great Vibes",cursive;color:#f4d9b0;background:radial-gradient(circle at 35% 30%,#c9636b,#9c2f3b 55%,#6e1c27);box-shadow:inset 0 -4px 10px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.25),0 6px 14px rgba(110,28,39,.4)}
+.wrp-ev__wax em{font-style:normal;font-size:.6em;margin:0 1px}
+.wrp-ev__seal:after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid rgba(156,47,59,.35);animation:wrpRing 2s ease-out infinite}
+.wrp-opening--envelope.is-open .wrp-ev__seal{transform:scale(.4) translateY(-40px);opacity:0}
+.wrp-opening--envelope.is-open .wrp-ev__flap{transform:rotateX(180deg);z-index:1}
+.wrp-opening--envelope.is-open .wrp-ev__letter{opacity:1;transform:translateY(-62%)}
+.wrp-opening--envelope.is-open .wrp-ev__tap,.wrp-opening--envelope.is-open .wrp-ev__hint{opacity:0;transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.wrp-opening{display:none}}

@@ -800,3 +800,22 @@ a{color:inherit}
 .et-hero--frame .et-countdown{margin:24px 0 26px}
 @media (max-width:600px){.et-hero--frame .et-hero__content{outline-offset:-8px}}
 .et-style-aquarelle .et-hero__amp,.et-style-aquarelle .et-brand__mono em{font-family:var(--et-serif);font-style:italic;font-size:.42em;margin:0 .12em}
+
+/* ==========================================================================
+   Sections « papier aquarelle »
+   ========================================================================== */
+.et-paper .et-title:before{content:"";display:block;width:96px;height:88px;margin:0 auto 6px;background:no-repeat center/contain}
+.et-paper .et-program,.et-paper .et-footer{color:var(--et-ink)}
+.et-paper .et-program__bg{display:none}
+.et-paper .et-program .et-title__h{color:var(--et-ink)}
+.et-paper .et-moment{background:rgba(255,253,250,.62);border-color:color-mix(in srgb,var(--et-gold) 35%,transparent);box-shadow:0 20px 40px -30px rgba(90,60,50,.45)}
+.et-paper .et-moment:hover{background:rgba(255,253,250,.85)}
+.et-paper .et-moment__icon,.et-paper .et-moment__time{color:var(--et-gold)}
+.et-paper .et-moment__title{color:var(--et-ink)}
+.et-paper .et-moment__text{color:var(--et-muted)}
+.et-paper .et-footer__small,.et-paper .et-footer .et-kicker{color:var(--et-muted)}
+.et-paper .et-venue__card,.et-paper .et-rsvp__card{background:rgba(255,253,250,.88)}
+.et-paper .et-rsvp__petals{opacity:.5}
+.et-paper .et-section + .et-section,.et-paper .elementor-element + .elementor-element .et-section{border-top:0}
+.et-paper .et-section{box-shadow:inset 0 1px 0 rgba(184,146,90,.12)}
+.et-paper .et-gifts .et-title:before{display:none}

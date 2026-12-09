@@ -38,6 +38,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
   - **Moderne épuré** : blanc, noir et typographie éditoriale (Bodoni), deux colonnes ;
   - **Wax chic** : indigo, terracotta, bordures en motifs wax ;
   - **Bleu nuit & argent** : ciel étoilé et croissant de lune.
+- **Sections « papier aquarelle »** (Style → « Fond des sections ») : grain de papier, lavis de couleurs douces, bouquets peints à l'aquarelle dans les coins et une petite illustration au-dessus de chaque titre (alliances, cœur, coupes de champagne, château, appareil photo, enveloppe, plume). Le programme et le pied de page passent aussi sur papier clair. Activé automatiquement avec le style Aquarelle, ou pour n'importe quel style. Aperçu : `docs/sections-papier-aquarelle.jpg`.
 - **4 mises en page de l'accueil** (« Mise en page de l'accueil ») : centrée plein écran, deux colonnes (texte + photo), photo dans une arche, carte encadrée sur la photo. Par défaut, celle du style choisi. Les mises en page « deux colonnes » et « arche » sont plus belles avec une photo de couverture.
 - **Barre du haut transparente** (Customizer → Style → « Barre du haut ») : en haut de page, elle laisse voir l'accueil ; la couleur du texte s'adapte automatiquement au fond (blanc sur fond sombre, foncé sur fond clair) et elle devient ivoire dès qu'on fait défiler. Choix possibles : automatique (recommandé), texte blanc, texte foncé, ou toujours pleine.
 - **Guirlande lumineuse** (option) : des ampoules qui scintillent en haut de l'accueil.
@@ -72,6 +73,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 ### Le carton d'invitation (`/invitation/{lien-personnel}`)
 - Généré dès la confirmation, avec une animation de confettis et de cœurs. Il est aussi envoyé par e-mail.
 - Carton nominatif : prénoms des mariés, date, lieu, nom de l'invité et des accompagnants, nombre de places, table, **QR code** et code lisible (ex. `7SAS NCCE`).
+- **Animation d'entrée de la page de réponse** (Réglages du plugin → Carton d'invitation) : l'invité ouvre d'abord son invitation, personnalisée à son prénom (« Karim, vous avez reçu une invitation »), avant de voir le formulaire. Au choix : enveloppe plein écran or & lumière, enveloppe & sceau de cire, ou aucune. Fonctionne aussi en formule « application seule », sans site. Aperçu : `docs/intro-page-reponse.jpg`.
 - **8 modèles au choix** (Réglages du plugin → Carton d'invitation → « Modèle du carton ») : Classique ivoire & or (couleurs personnalisables), Nuit & or, Arche poudrée, Jardin d'eucalyptus, Émeraude Art déco, Moderne épuré, Wax (bordures en tissu wax aux couleurs vives) et Bleu nuit & argent (ciel étoilé, lune et feuillage argenté). L'image téléchargée par l'invité reprend exactement le modèle choisi (aperçu : `docs/cartons-modeles.jpg`).
 - Boutons : **Télécharger en image PNG** (dessinée en haute définition), **Imprimer / PDF** (format A5), **Ajouter au calendrier** (.ics), **Itinéraire**.
 

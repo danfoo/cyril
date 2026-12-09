@@ -1270,6 +1270,15 @@ class WRP_Admin {
 				'title'  => __( 'Carton d’invitation', 'wedding-rsvp-pass' ),
 				'admin'  => true,
 				'fields' => array(
+					'rsvp_intro'       => array(
+						'select',
+						__( 'Animation d’entrée de la page de réponse', 'wedding-rsvp-pass' ),
+						array(
+							'luxe'     => __( 'Enveloppe plein écran, or & lumière', 'wedding-rsvp-pass' ),
+							'envelope' => __( 'Enveloppe & sceau de cire', 'wedding-rsvp-pass' ),
+							'none'     => __( 'Aucune (le formulaire s’affiche directement)', 'wedding-rsvp-pass' ),
+						),
+					),
 					'card_design'      => array( 'select', __( 'Modèle du carton', 'wedding-rsvp-pass' ), WRP_Cards::designs() ),
 					'card_invite_line' => array( 'text', __( 'Phrase d’invitation', 'wedding-rsvp-pass' ) ),
 					'card_quote'       => array( 'text', __( 'Citation', 'wedding-rsvp-pass' ) ),

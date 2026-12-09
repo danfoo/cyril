@@ -302,6 +302,16 @@ class WRP_Cards {
 		return $out;
 	}
 
+	/**
+	 * Botanical art for other screens (RSVP intro): a bouquet placed at (x, y).
+	 *
+	 * @param array  $specs  [ angle, length, leaves, bend, flower, leaf size ].
+	 * @param string $color  Stroke/fill colour.
+	 */
+	public static function art( $specs, $x = 0, $y = 0, $flip = 1, $color = '#d9b35f', $fill_opacity = .16 ) {
+		return self::group( self::bouquet( $specs ), $x, $y, $flip, $color, $fill_opacity );
+	}
+
 	/* ------------------------------------------------------------------
 	 * SVG helpers
 	 * ---------------------------------------------------------------- */

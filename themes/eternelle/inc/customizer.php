@@ -278,6 +278,17 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 		$et_styles[ $k ] = $st['label'];
 	}
 	eternelle_add_select( $wp, 'et_s_style', 'et_style', __( '✨ Style du site', 'eternelle' ), $et_styles, __( 'Change d’un coup les couleurs, les polices, l’ambiance de l’accueil et des sections. Les couleurs choisies à la main ci-dessous restent prioritaires.', 'eternelle' ) );
+	eternelle_add_select(
+		$wp,
+		'et_s_style',
+		'et_paper',
+		__( 'Fond des sections', 'eternelle' ),
+		array(
+			'style' => __( 'Selon le style (papier aquarelle avec le style Aquarelle)', 'eternelle' ),
+			'on'    => __( 'Papier aquarelle : grain de papier, lavis, fleurs peintes et illustrations', 'eternelle' ),
+			'off'   => __( 'Classique (fonds unis du style)', 'eternelle' ),
+		)
+	);
 	eternelle_add_select( $wp, 'et_s_style', 'et_hero_layout', __( 'Mise en page de l’accueil', 'eternelle' ), eternelle_hero_layouts(), __( 'Les mises en page « deux colonnes » et « arche » sont plus belles avec une photo de couverture (section Accueil).', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_style', 'et_color_gold', __( 'Doré (accent)', 'eternelle' ), 'color', __( 'Laissez les couleurs par défaut pour utiliser celles du style.', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_style', 'et_color_blush', __( 'Rose poudré', 'eternelle' ), 'color' );

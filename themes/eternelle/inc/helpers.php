@@ -51,6 +51,7 @@ function eternelle_defaults() {
 		'et_header_style'   => 'auto',
 		'et_style'          => 'eternelle',
 		'et_hero_layout'    => 'auto',
+		'et_paper'          => 'style',
 		'et_rsvp_pill'      => 1,
 		'et_music'          => '',
 		'et_fx_petals'      => 1,

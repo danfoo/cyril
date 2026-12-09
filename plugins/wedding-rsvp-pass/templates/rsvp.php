@@ -25,6 +25,7 @@ $current    = 'confirmed' === $guest->status ? max( 1, (int) $guest->seats_confi
 $answered   = in_array( $guest->status, array( 'confirmed', 'declined' ), true );
 $show_form  = ! $closed && ( ! $answered || $error );
 ?>
+<?php require WRP_DIR . 'templates/partials/intro.php'; ?>
 <main class="wrp-stage">
 	<article class="wrp-paper wrp-reveal">
 		<span class="wrp-corner wrp-corner--tl" aria-hidden="true"></span>
