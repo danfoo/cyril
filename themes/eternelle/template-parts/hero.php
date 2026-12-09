@@ -44,7 +44,8 @@ $letters = function ( $name, $start ) {
 $len_a   = count( preg_split( '//u', $a, -1, PREG_SPLIT_NO_EMPTY ) );
 $anim    = (string) eternelle_mod( 'et_hero_anim' );
 $anim    = isset( eternelle_hero_anims()[ $anim ] ) ? $anim : 'blur';
-$classes = 'et-hero et-hero--anim-' . $anim . ( $img ? ' has-image' : '' ) . ( $args['full'] ? '' : ' et-hero--auto' ) . ( $args['wave'] ? '' : ' et-hero--nowave' );
+$layout  = function_exists( 'eternelle_hero_layout' ) ? eternelle_hero_layout() : 'center';
+$classes = 'et-hero et-hero--' . $layout . ' et-hero--anim-' . $anim . ( $img ? ' has-image' : '' ) . ( $args['full'] ? '' : ' et-hero--auto' ) . ( $args['wave'] ? '' : ' et-hero--nowave' );
 $first   = (string) key( eternelle_sections() );
 ?>
 <section class="<?php echo esc_attr( $classes ); ?>"<?php echo $args['id'] ? ' id="' . esc_attr( $args['id'] ) . '"' : ''; ?> data-hero>
@@ -53,6 +54,7 @@ $first   = (string) key( eternelle_sections() );
 			<div class="et-hero__img" style="background-image:url('<?php echo esc_url( $img ); ?>')" data-parallax="0.35"></div>
 		<?php else : ?>
 			<div class="et-hero__aurora"><i></i><i></i><i></i></div>
+			<div class="et-hero__ph"><span><?php echo esc_html( $ini['a'] ); ?><em>&amp;</em><?php echo esc_html( $ini['b'] ); ?></span></div>
 		<?php endif; ?>
 		<div class="et-hero__veil"></div>
 		<canvas class="et-hero__fx" data-fx></canvas>

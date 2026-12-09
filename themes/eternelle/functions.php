@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ETERNELLE_VERSION', '1.5.0' );
+define( 'ETERNELLE_VERSION', '1.6.0' );
 define( 'ETERNELLE_DIR', get_template_directory() );
 define( 'ETERNELLE_URI', get_template_directory_uri() );
 
@@ -17,6 +17,7 @@ require ETERNELLE_DIR . '/inc/helpers.php';
 require ETERNELLE_DIR . '/inc/customizer.php';
 require ETERNELLE_DIR . '/inc/icons.php';
 require ETERNELLE_DIR . '/inc/botanical.php';
+require ETERNELLE_DIR . '/inc/styles.php';
 require ETERNELLE_DIR . '/inc/elementor.php';
 
 /**
@@ -124,10 +125,10 @@ add_filter( 'wp_resource_hints', 'eternelle_resource_hints', 10, 2 );
  * CSS custom properties from the Customizer.
  */
 function eternelle_css_vars() {
-	$gold  = sanitize_hex_color( eternelle_mod( 'et_color_gold' ) ) ?: '#b8925a';
-	$blush = sanitize_hex_color( eternelle_mod( 'et_color_blush' ) ) ?: '#f4e1dc';
-	$ink   = sanitize_hex_color( eternelle_mod( 'et_color_ink' ) ) ?: '#2e2420';
-	$sage  = sanitize_hex_color( eternelle_mod( 'et_color_sage' ) ) ?: '#a3b18a';
+	$gold  = eternelle_style_color( 'et_color_gold', '#b8925a' );
+	$blush = eternelle_style_color( 'et_color_blush', '#f4e1dc' );
+	$ink   = eternelle_style_color( 'et_color_ink', '#2e2420' );
+	$sage  = eternelle_style_color( 'et_color_sage', '#a3b18a' );
 	return sprintf( ':root{--et-gold:%1$s;--et-blush:%2$s;--et-ink:%3$s;--et-sage:%4$s}', $gold, $blush, $ink, $sage );
 }
 

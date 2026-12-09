@@ -273,7 +273,13 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 			'description' => '<a class="button button-primary" href="javascript:wp.customize.panel(\'nav_menus\').focus()">' . esc_html__( 'Ouvrir les réglages du menu', 'eternelle' ) . '</a> <a class="button" href="' . esc_url( admin_url( 'nav-menus.php' ) ) . '">' . esc_html__( 'Apparence → Menus', 'eternelle' ) . '</a>',
 		)
 	);
-	eternelle_add( $wp, 'et_s_style', 'et_color_gold', __( 'Doré (accent)', 'eternelle' ), 'color' );
+	$et_styles = array();
+	foreach ( eternelle_styles() as $k => $st ) {
+		$et_styles[ $k ] = $st['label'];
+	}
+	eternelle_add_select( $wp, 'et_s_style', 'et_style', __( '✨ Style du site', 'eternelle' ), $et_styles, __( 'Change d’un coup les couleurs, les polices, l’ambiance de l’accueil et des sections. Les couleurs choisies à la main ci-dessous restent prioritaires.', 'eternelle' ) );
+	eternelle_add_select( $wp, 'et_s_style', 'et_hero_layout', __( 'Mise en page de l’accueil', 'eternelle' ), eternelle_hero_layouts(), __( 'Les mises en page « deux colonnes » et « arche » sont plus belles avec une photo de couverture (section Accueil).', 'eternelle' ) );
+	eternelle_add( $wp, 'et_s_style', 'et_color_gold', __( 'Doré (accent)', 'eternelle' ), 'color', __( 'Laissez les couleurs par défaut pour utiliser celles du style.', 'eternelle' ) );
 	eternelle_add( $wp, 'et_s_style', 'et_color_blush', __( 'Rose poudré', 'eternelle' ), 'color' );
 	eternelle_add( $wp, 'et_s_style', 'et_color_ink', __( 'Texte', 'eternelle' ), 'color' );
 	eternelle_add( $wp, 'et_s_style', 'et_color_sage', __( 'Vert sauge', 'eternelle' ), 'color' );

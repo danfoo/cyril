@@ -30,6 +30,15 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
   - **Faire-part à volets** : deux volets en dentelle, noués d'un ruban et d'un sceau de cire, s'ouvrent comme une carte ;
   - **Couronne florale** : une couronne de feuillage et de fleurs se dessine autour du monogramme, puis on la traverse.
 - **Animation des prénoms au choix** : lettres qui apparaissent dans un flou, écriture à la plume, lettres qui tombent une à une, ou reflet doré qui passe sur les prénoms.
+- **7 styles de site en un clic** (Customizer → 💍 Notre mariage → Style → « Style du site ») : chaque style change les couleurs, les polices, l'ambiance de l'accueil (sombre ou clair) et des sections, et choisit une mise en page d'accueil adaptée. Les couleurs choisies à la main restent prioritaires. Aperçu : `docs/styles-du-site.jpg`.
+  - **Éternelle** : nuit chaude & or (style d'origine) ;
+  - **Aquarelle** : rose poudré, tons pastel, accueil clair, photo dans une arche ;
+  - **Bohème terracotta** : sable, terre cuite & olivier, accueil en deux colonnes ;
+  - **Émeraude Art déco** : vert profond & or, carte encadrée ;
+  - **Moderne épuré** : blanc, noir et typographie éditoriale (Bodoni), deux colonnes ;
+  - **Wax chic** : indigo, terracotta, bordures en motifs wax ;
+  - **Bleu nuit & argent** : ciel étoilé et croissant de lune.
+- **4 mises en page de l'accueil** (« Mise en page de l'accueil ») : centrée plein écran, deux colonnes (texte + photo), photo dans une arche, carte encadrée sur la photo. Par défaut, celle du style choisi. Les mises en page « deux colonnes » et « arche » sont plus belles avec une photo de couverture.
 - **Barre du haut transparente** (Customizer → Style → « Barre du haut ») : en haut de page, elle laisse voir l'accueil ; la couleur du texte s'adapte automatiquement au fond (blanc sur fond sombre, foncé sur fond clair) et elle devient ivoire dès qu'on fait défiler. Choix possibles : automatique (recommandé), texte blanc, texte foncé, ou toujours pleine.
 - **Guirlande lumineuse** (option) : des ampoules qui scintillent en haut de l'accueil.
 - **Cadre de feuillage doré** (option) : des branches dorées se dessinent dans les coins de l'accueil et se balancent doucement.

@@ -110,7 +110,10 @@
 			var el = stack[i];
 			if (header.contains(el) || el.closest('.et-fx-layer')) { continue; }
 			while (el && el !== document.documentElement) {
-				if (el.matches('[data-hero], .et-hero, .et-intro--luxe')) { return 0.12; }
+				if (el.matches('[data-hero], .et-hero')) {
+					return document.body.classList.contains('et-hero-light') ? 0.92 : 0.12;
+				}
+				if (el.matches('.et-intro--luxe')) { return 0.12; }
 				if (el.hasAttribute('data-tone-dark')) { return 0.12; }
 				if (el.hasAttribute('data-tone-light')) { return 0.95; }
 				var cs = getComputedStyle(el);
