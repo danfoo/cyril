@@ -39,6 +39,7 @@ class WRP_Settings {
 			'confirm_body'       => "Cher(e) {prenom},\n\nMerci d'avoir confirmé votre présence ! Nous avons hâte de partager ce jour avec vous.\n\nVoici votre carton d'invitation personnel avec votre QR code. Présentez-le à l'entrée le jour J (sur votre téléphone ou imprimé) :\n\n{carton}\n\nÀ très bientôt,\n{maries}",
 			'card_invite_line'   => 'ont la joie de vous convier à la célébration de leur mariage',
 			'card_quote'         => 'Deux âmes, un seul cœur.',
+			'card_design'        => 'classic',
 			'color_accent'       => '#b8925a',
 			'color_dark'         => '#3b2f2a',
 			'color_blush'        => '#f4e1dc',

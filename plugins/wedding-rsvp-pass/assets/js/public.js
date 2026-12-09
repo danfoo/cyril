@@ -205,7 +205,7 @@
 		if (qrbox) {
 			qrbox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
 			var path = qrbox.querySelector('path');
-			if (path) { path.setAttribute('fill', DARK); }
+			if (path) { path.setAttribute('fill', (card.palette && card.palette.qrInk) || DARK); }
 		}
 	}
 	if (document.readyState === 'loading') {
@@ -270,8 +270,15 @@
 				document.fonts.load('600 30px "Cormorant Garamond"'),
 				document.fonts.load('500 20px Montserrat')
 			]).catch(function () {}) : Promise.resolve();
-			fontsReady.then(function () {
-				var c = drawCard();
+			var decoReady = new Promise(function (resolve) {
+				if (!card.deco) { resolve(null); return; }
+				var im = new Image();
+				im.onload = function () { resolve(im); };
+				im.onerror = function () { resolve(null); };
+				im.src = card.deco;
+			});
+			Promise.all([fontsReady, decoReady]).then(function (res) {
+				var c = drawCard(res[1]);
 				c.toBlob(function (blob) {
 					download(blob, (card.file || 'invitation') + '.png');
 					dlBtn.disabled = false;
@@ -280,8 +287,12 @@
 		});
 	}
 
-	function drawCard() {
+	function drawCard(decoImg) {
 		var W = 1000, H = 1480;
+		var t = card.palette || {};
+		var design = t.design || 'classic';
+		var INK = t.ink || card.dark, MUTED = t.muted || '#6f5f55', SOFT = t.soft || '#8a7a70', ACC = t.accent || card.accent;
+		var WIDTH = t.width || 840, HALF = Math.min(300, WIDTH / 2 - 20);
 		var c = document.createElement('canvas');
 		c.width = W; c.height = H;
 		var x = c.getContext('2d');
@@ -290,6 +301,20 @@
 		var script = '"Great Vibes", "Segoe Script", cursive';
 		var sans = 'Montserrat, Arial, sans-serif';
 
+		if (design !== 'classic') {
+			var lg = x.createLinearGradient(0, 0, 0, H);
+			lg.addColorStop(0, t.bg1); lg.addColorStop(1, t.bg2);
+			x.fillStyle = lg;
+			x.fillRect(0, 0, W, H);
+			x.save();
+			x.translate(cx, H * 0.14); x.scale(1, 0.56);
+			var rg = x.createRadialGradient(0, 0, 10, 0, 0, 820);
+			rg.addColorStop(0, t.glow); rg.addColorStop(1, hexA(t.glow, 0));
+			x.fillStyle = rg;
+			x.fillRect(-W, -H, 2 * W, 2 * H);
+			x.restore();
+			if (decoImg) { x.drawImage(decoImg, 0, 0, W, H); }
+		} else {
 		// Background.
 		x.fillStyle = '#fffdf9';
 		x.fillRect(0, 0, W, H);
@@ -308,31 +333,42 @@
 		x.strokeRect(38, 38, W - 76, H - 76);
 		x.globalAlpha = 1;
 		corner(x, 26, 26, 1, 1); corner(x, W - 26, 26, -1, 1); corner(x, 26, H - 26, 1, -1); corner(x, W - 26, H - 26, -1, -1);
+		}
 
 		x.textAlign = 'center';
 		x.textBaseline = 'alphabetic';
 
-		var y = 150;
-		x.fillStyle = card.accent;
+		var y = 150 + (t.top || 0);
+		x.fillStyle = ACC;
 		spaced(x, 'INVITATION', cx, y, '500 20px ' + sans, 10);
 
-		y += 120;
-		x.fillStyle = card.dark;
-		x.font = '400 112px ' + script;
-		var namesLine = card.a + '  &  ' + card.b;
-		fitFont(x, namesLine, W - 160, 112, script, '400');
-		x.fillText(namesLine, cx, y);
+		x.fillStyle = INK;
+		if (t.names === 'serif') {
+			y += 90;
+			var ns = 58;
+			var nl = (card.a + ' & ' + card.b).toUpperCase();
+			while (ns > 30) { x.font = '600 ' + ns + 'px ' + serif; if (x.measureText(nl).width + nl.length * ns * 0.16 <= WIDTH) { break; } ns -= 2; }
+			spaced(x, nl, cx, y, '600 ' + ns + 'px ' + serif, Math.round(ns * 0.16));
+			y += 10;
+		} else {
+			y += 120;
+			x.font = '400 112px ' + script;
+			var namesLine = card.a + '  &  ' + card.b;
+			fitFont(x, namesLine, WIDTH, 112, script, '400');
+			x.fillText(namesLine, cx, y);
+		}
 
 		y += 60;
-		x.fillStyle = '#6f5f55';
-		y = wrap(x, card.inviteLine, cx, y, W - 260, 36, 'italic 400 30px ' + serif);
+		x.fillStyle = MUTED;
+		y = wrap(x, card.inviteLine, cx, y, Math.min(W - 260, WIDTH - 40), 36, 'italic 400 30px ' + serif);
 
 		y += 20;
+		x.strokeStyle = ACC; x.fillStyle = ACC;
 		ornament(x, cx, y);
 		y += 70;
-		x.fillStyle = card.dark;
+		x.fillStyle = INK;
 		x.font = '600 44px ' + serif;
-		fitFont(x, card.date.toUpperCase(), W - 180, 44, serif, '600');
+		fitFont(x, card.date.toUpperCase(), Math.min(W - 180, WIDTH), 44, serif, '600');
 		x.fillText(card.date.toUpperCase(), cx, y);
 		y += 46;
 		x.font = '400 32px ' + serif;
@@ -342,54 +378,59 @@
 		x.fillText(card.venue, cx, y);
 		if (card.address) {
 			y += 34;
-			x.fillStyle = '#8a7a70';
+			x.fillStyle = SOFT;
 			x.font = '400 20px ' + sans;
 			x.fillText(card.address, cx, y);
 		}
 
 		// Guest block.
 		y += 60;
-		x.strokeStyle = hexA(card.accent, 0.5);
+		x.strokeStyle = hexA(ACC, 0.5);
 		x.lineWidth = 1.5;
-		line(x, cx - 300, y, cx + 300, y);
+		line(x, cx - HALF, y, cx + HALF, y);
 		y += 40;
-		x.fillStyle = card.accent;
+		x.fillStyle = ACC;
 		spaced(x, card.labels.nominative.toUpperCase(), cx, y, '500 17px ' + sans, 7);
 		y += 66;
-		x.fillStyle = card.dark;
-		x.font = '400 64px ' + script;
-		fitFont(x, card.guest, W - 220, 64, script, '400');
+		x.fillStyle = INK;
+		if (t.names === 'serif') {
+			x.font = '600 46px ' + serif;
+			fitFont(x, card.guest, Math.min(W - 220, WIDTH), 46, serif, '600');
+		} else {
+			x.font = '400 64px ' + script;
+			fitFont(x, card.guest, Math.min(W - 220, WIDTH), 64, script, '400');
+		}
 		x.fillText(card.guest, cx, y);
 		if (card.companions && card.companions.length) {
 			y += 40;
 			x.font = 'italic 400 28px ' + serif;
 			var comp = '& ' + card.companions.join(', ');
-			fitFont(x, comp, W - 220, 28, serif, 'italic 400');
+			fitFont(x, comp, Math.min(W - 220, WIDTH), 28, serif, 'italic 400');
 			x.fillText(comp, cx, y);
 		}
 		y += 38;
-		x.fillStyle = '#6f5f55';
+		x.fillStyle = MUTED;
 		x.font = '400 20px ' + sans;
 		var seats = card.labels.seats.replace('%d', card.seats) + (card.table ? '  ·  ' + card.labels.table + ' : ' + card.table : '');
 		x.fillText(seats, cx, y);
 		y += 30;
-		line(x, cx - 300, y, cx + 300, y);
+		line(x, cx - HALF, y, cx + HALF, y);
 
 		// QR.
 		// QR block centred in the space left above the quote.
 		var bottom = card.quote ? H - 110 : H - 70;
 		var size = Math.max(200, Math.min(330, bottom - y - 130));
 		var qy = y + Math.max(30, (bottom - y - size - 70) / 2);
-		x.fillStyle = '#ffffff';
+		x.fillStyle = t.qrBg || '#ffffff';
 		roundRect(x, cx - size / 2 - 16, qy - 16, size + 32, size + 32, 16);
 		x.fill();
-		x.strokeStyle = hexA(card.accent, 0.6);
+		x.strokeStyle = hexA(ACC, 0.6);
 		x.lineWidth = 1.5;
 		x.stroke();
 		var q = qr || makeQR(card.qr);
 		var n = q.getModuleCount();
 		var cell = size / n;
-		x.fillStyle = card.dark;
+		x.fillStyle = t.qrInk || INK;
 		for (var r = 0; r < n; r++) {
 			for (var col = 0; col < n; col++) {
 				if (q.isDark(r, col)) {
@@ -397,11 +438,11 @@
 				}
 			}
 		}
-		x.fillStyle = card.dark;
+		x.fillStyle = INK;
 		spaced(x, card.code, cx, qy + size + 56, '700 26px "Courier New", monospace', 6);
 
 		if (card.quote) {
-			x.fillStyle = '#8a7a70';
+			x.fillStyle = SOFT;
 			x.font = 'italic 400 24px ' + serif;
 			x.fillText('« ' + card.quote + ' »', cx, H - 70);
 		}
@@ -453,8 +494,8 @@
 	}
 	function ornament(x, cx, y) {
 		x.save();
-		x.strokeStyle = card.accent;
-		x.fillStyle = card.accent;
+		x.strokeStyle = (card.palette && card.palette.accent) || card.accent;
+		x.fillStyle = x.strokeStyle;
 		x.lineWidth = 1.5;
 		line(x, cx - 170, y, cx - 40, y);
 		line(x, cx + 40, y, cx + 170, y);

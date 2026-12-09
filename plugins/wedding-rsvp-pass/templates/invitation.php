@@ -35,6 +35,9 @@ $js_card = array(
 	'accent'      => $card['accent'],
 	'dark'        => $card['dark'],
 	'blush'       => $card['blush'],
+	'design'      => isset( $card['design'] ) ? $card['design'] : 'classic',
+	'palette'     => isset( $card['palette'] ) ? $card['palette'] : null,
+	'deco'        => ! empty( $card['deco'] ) ? 'data:image/svg+xml;charset=utf-8,' . rawurlencode( $card['deco'] ) : '',
 	'start'       => gmdate( 'Ymd\THis\Z', $card['timestamp'] ),
 	'end'         => gmdate( 'Ymd\THis\Z', $card['timestamp'] + 10 * HOUR_IN_SECONDS ),
 	'file'        => sanitize_file_name( 'invitation-' . remove_accents( $card['guest_name'] ) ),
@@ -57,7 +60,20 @@ $js_card = array(
 	<?php endif; ?>
 
 	<div class="wrp-invite-wrap">
-		<div class="wrp-invite wrp-reveal" id="wrp-invite">
+<?php
+		$wrp_design = isset( $card['design'] ) ? $card['design'] : 'classic';
+		$wrp_pal    = isset( $card['palette'] ) ? $card['palette'] : array();
+		$wrp_style  = '';
+		foreach ( array( 'bg1', 'bg2', 'glow', 'ink', 'muted', 'soft', 'accent', 'qrBg' ) as $k ) {
+			if ( ! empty( $wrp_pal[ $k ] ) ) {
+				$wrp_style .= '--c-' . strtolower( $k ) . ':' . sanitize_hex_color( $wrp_pal[ $k ] ) . ';';
+			}
+		}
+		?>
+		<div class="wrp-invite wrp-invite--<?php echo esc_attr( $wrp_design ); ?> wrp-reveal" id="wrp-invite" style="<?php echo esc_attr( $wrp_style ); ?>">
+			<?php if ( ! empty( $card['deco'] ) ) : ?>
+				<div class="wrp-invite__deco" aria-hidden="true"><?php echo $card['deco']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG built by WRP_Cards from numbers and hex colours only. ?></div>
+			<?php endif; ?>
 			<div class="wrp-invite__frame" aria-hidden="true"></div>
 			<span class="wrp-corner wrp-corner--tl" aria-hidden="true"></span>
 			<span class="wrp-corner wrp-corner--tr" aria-hidden="true"></span>

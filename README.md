@@ -62,6 +62,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 ### Le carton d'invitation (`/invitation/{lien-personnel}`)
 - Généré dès la confirmation, avec une animation de confettis et de cœurs. Il est aussi envoyé par e-mail.
 - Carton nominatif : prénoms des mariés, date, lieu, nom de l'invité et des accompagnants, nombre de places, table, **QR code** et code lisible (ex. `7SAS NCCE`).
+- **6 modèles au choix** (Réglages du plugin → Carton d'invitation → « Modèle du carton ») : Classique ivoire & or (couleurs personnalisables), Nuit & or, Arche poudrée, Jardin d'eucalyptus, Émeraude Art déco, Moderne épuré. L'image téléchargée par l'invité reprend exactement le modèle choisi (aperçu : `docs/cartons-modeles.jpg`).
 - Boutons : **Télécharger en image PNG** (dessinée en haute définition), **Imprimer / PDF** (format A5), **Ajouter au calendrier** (.ics), **Itinéraire**.
 
 ### Le jour J : scanner hors connexion (`/wrp-scanner/`)

@@ -1270,11 +1270,12 @@ class WRP_Admin {
 				'title'  => __( 'Carton d’invitation', 'wedding-rsvp-pass' ),
 				'admin'  => true,
 				'fields' => array(
+					'card_design'      => array( 'select', __( 'Modèle du carton', 'wedding-rsvp-pass' ), WRP_Cards::designs() ),
 					'card_invite_line' => array( 'text', __( 'Phrase d’invitation', 'wedding-rsvp-pass' ) ),
 					'card_quote'       => array( 'text', __( 'Citation', 'wedding-rsvp-pass' ) ),
-					'color_accent'     => array( 'color', __( 'Couleur dorée / accent', 'wedding-rsvp-pass' ) ),
-					'color_dark'       => array( 'color', __( 'Couleur du texte', 'wedding-rsvp-pass' ) ),
-					'color_blush'      => array( 'color', __( 'Couleur poudrée (fond)', 'wedding-rsvp-pass' ) ),
+					'color_accent'     => array( 'color', __( 'Couleur dorée / accent (modèle classique)', 'wedding-rsvp-pass' ) ),
+					'color_dark'       => array( 'color', __( 'Couleur du texte (modèle classique)', 'wedding-rsvp-pass' ) ),
+					'color_blush'      => array( 'color', __( 'Couleur poudrée du fond (modèle classique)', 'wedding-rsvp-pass' ) ),
 				),
 			),
 		);

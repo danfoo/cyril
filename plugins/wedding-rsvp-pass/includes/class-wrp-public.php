@@ -394,6 +394,9 @@ class WRP_Public {
 				'checked_in'  => (bool) $guest->checked_in_at,
 			)
 		);
+		$card['design']  = WRP_Cards::current();
+		$card['palette'] = WRP_Cards::palette( $card['design'], array( 'accent' => $card['accent'], 'dark' => $card['dark'], 'blush' => $card['blush'] ) );
+		$card['deco']    = WRP_Cards::deco_svg( $card['design'] );
 
 		self::render(
 			'invitation',
