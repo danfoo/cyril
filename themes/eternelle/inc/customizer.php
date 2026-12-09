@@ -241,6 +241,19 @@ function eternelle_customize_register( WP_Customize_Manager $wp ) {
 			),
 		)
 	);
+	eternelle_add_select(
+		$wp,
+		'et_s_style',
+		'et_header_style',
+		__( 'Barre du haut (menu)', 'eternelle' ),
+		array(
+			'auto'  => __( 'Transparente, couleurs adaptées au fond (recommandé)', 'eternelle' ),
+			'light' => __( 'Transparente, texte blanc (pour un fond sombre)', 'eternelle' ),
+			'dark'  => __( 'Transparente, texte foncé (pour un fond clair)', 'eternelle' ),
+			'solid' => __( 'Toujours pleine (fond ivoire)', 'eternelle' ),
+		),
+		__( 'En haut de page, la barre laisse voir le fond. Dès qu’on fait défiler, elle devient ivoire pour rester lisible.', 'eternelle' )
+	);
 	// Menu shortcut inside our panel.
 	$wp->add_section(
 		'et_s_menu',

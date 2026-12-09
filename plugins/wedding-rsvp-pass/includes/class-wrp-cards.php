@@ -28,6 +28,8 @@ class WRP_Cards {
 			'arch'    => __( 'Arche poudrée : arche ivoire sur fond rose', 'wedding-rsvp-pass' ),
 			'garden'  => __( 'Jardin d’eucalyptus : feuillage vert sauge', 'wedding-rsvp-pass' ),
 			'royal'   => __( 'Émeraude Art déco : vert profond & or', 'wedding-rsvp-pass' ),
+			'wax'      => __( 'Wax : bordures en tissu wax, couleurs vives', 'wedding-rsvp-pass' ),
+			'midnight' => __( 'Bleu nuit & argent : ciel étoilé, lune et feuillage argenté', 'wedding-rsvp-pass' ),
 			'minimal' => __( 'Moderne épuré : blanc, typographie élégante', 'wedding-rsvp-pass' ),
 		);
 	}
@@ -118,6 +120,34 @@ class WRP_Cards {
 				'top'    => 40,
 				'width'  => 760,
 			),
+			'wax'      => array(
+				'bg1'    => '#fcf5e8',
+				'bg2'    => '#f6ead5',
+				'glow'   => '#fffaf1',
+				'ink'    => '#2b1d16',
+				'muted'  => '#5c4334',
+				'soft'   => '#86695a',
+				'accent' => '#c8501f',
+				'qrBg'   => '#ffffff',
+				'qrInk'  => '#2b1d16',
+				'names'  => 'script',
+				'top'    => 70,
+				'width'  => 660,
+			),
+			'midnight' => array(
+				'bg1'    => '#132042',
+				'bg2'    => '#0a1226',
+				'glow'   => '#263a6e',
+				'ink'    => '#f1f4fa',
+				'muted'  => '#c8d0df',
+				'soft'   => '#9ba7bf',
+				'accent' => '#cfd7e6',
+				'qrBg'   => '#f4f6fb',
+				'qrInk'  => '#101a36',
+				'names'  => 'script',
+				'top'    => 60,
+				'width'  => 760,
+			),
 			'minimal' => array(
 				'bg1'    => '#ffffff',
 				'bg2'    => '#faf8f5',
@@ -192,6 +222,38 @@ class WRP_Cards {
 				$body .= '<path d="M500 1420l14 14-14 14-14-14z" fill="' . $gold . '" stroke="#0a2822" stroke-width="4" paint-order="stroke"/>';
 				return self::svg( $body );
 
+			case 'wax':
+				return self::svg( self::wax() );
+
+			case 'midnight':
+				$silver = '#cfd7e6';
+				$body   = self::frame( 30, $silver, 1.8, .9 ) . self::frame( 44, $silver, .8, .5 );
+				// Scattered stars, kept away from the text column.
+				$seed = 7;
+				$rnd  = function () use ( &$seed ) {
+					$seed = ( $seed * 16807 ) % 2147483647;
+					return $seed / 2147483647;
+				};
+				for ( $i = 0; $i < 70; $i++ ) {
+					$x = 60 + $rnd() * 880;
+					$y = 60 + $rnd() * 1360;
+					if ( $x > 170 && $x < 830 && $y > 250 ) {
+						continue;
+					}
+					$r     = 1.2 + $rnd() * 2.6;
+					$a     = $r * 3;
+					$bb    = $r * .55;
+					$body .= $rnd() > .7
+						? sprintf( '<path d="M%1$.1f %3$.1fL%5$.1f %4$.1fL%7$.1f %2$.1fL%5$.1f %6$.1fL%1$.1f %8$.1fL%9$.1f %6$.1fL%10$.1f %2$.1fL%9$.1f %4$.1fZ" fill="%11$s" opacity=".9"/>', $x, $y, $y - $a, $y - $bb, $x + $bb, $y + $bb, $x + $a, $y + $a, $x - $bb, $x - $a, $silver )
+						: sprintf( '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" opacity="%.2f"/>', $x, $y, $r * .55, $silver, .35 + $rnd() * .5 );
+				}
+				// Crescent moon at the top.
+				$body .= '<mask id="wrpMoon"><rect width="1000" height="300" fill="#fff"/><circle cx="516" cy="98" r="30" fill="#000"/></mask><circle cx="500" cy="110" r="34" fill="' . $silver . '" mask="url(#wrpMoon)"/>';
+				$body .= '<path d="M380 118H440M560 118H620" stroke="' . $silver . '" stroke-width="1.2" stroke-opacity=".7"/>';
+				$body .= self::group( self::bouquet( array( array( 20, 170, 9, 10, true, 1.05 ), array( 48, 120, 7, -8, false, .95 ), array( 74, 80, 5, 6, false, .9 ) ) ), 60, $h - 60, 1, $silver, .14 );
+				$body .= self::group( self::bouquet( array( array( 20, 170, 9, 10, true, 1.05 ), array( 48, 120, 7, -8, false, .95 ), array( 74, 80, 5, 6, false, .9 ) ) ), $w - 60, $h - 60, -1, $silver, .14 );
+				return self::svg( $body );
+
 			case 'minimal':
 				$ink   = '#1f1d1b';
 				$terra = '#b0714a';
@@ -201,6 +263,43 @@ class WRP_Cards {
 				return self::svg( $body );
 		}
 		return '';
+	}
+
+	/**
+	 * Wax-print side bands: bold concentric circles, diamonds and leaves.
+	 */
+	private static function wax() {
+		$c    = array( '#c8501f', '#e8a628', '#127474', '#23306b', '#b23a6b' );
+		$band = 104;
+		$cell = 104;
+		$out  = '';
+		foreach ( array( 0, self::W - $band ) as $side => $x0 ) {
+			$out .= sprintf( '<rect x="%d" y="0" width="%d" height="%d" fill="%s"/>', $x0, $band, self::H, $c[3] );
+			$rows = (int) ceil( self::H / $cell );
+			for ( $r = 0; $r < $rows; $r++ ) {
+				$cx = $x0 + $band / 2;
+				$cy = $r * $cell + $cell / 2;
+				$k  = ( $r + $side ) % 5;
+				if ( 0 === $r % 2 ) {
+					// "Target" motif: concentric rings.
+					$out .= sprintf( '<circle cx="%1$s" cy="%2$s" r="44" fill="%3$s"/><circle cx="%1$s" cy="%2$s" r="33" fill="%4$s"/><circle cx="%1$s" cy="%2$s" r="22" fill="%5$s"/><circle cx="%1$s" cy="%2$s" r="11" fill="%6$s"/><circle cx="%1$s" cy="%2$s" r="4" fill="#fcf5e8"/>', $cx, $cy, $c[ $k ], '#fcf5e8', $c[ ( $k + 2 ) % 5 ], $c[ ( $k + 1 ) % 5 ] );
+				} else {
+					// Diamond with four leaves.
+					$out .= sprintf( '<path d="M%1$s %2$sl40 40-40 40-40-40z" fill="%3$s"/><path d="M%1$s %4$sl18 18-18 18-18-18z" fill="#fcf5e8"/><circle cx="%1$s" cy="%5$s" r="7" fill="%6$s"/>', $cx, $cy - 40, $c[ $k ], $cy - 18, $cy, $c[ ( $k + 3 ) % 5 ] );
+					foreach ( array( -1, 1 ) as $sx ) {
+						$out .= sprintf( '<path d="M%1$.1f %2$.1fq%3$d -22 %4$d 0q%5$d 22 %6$d 0z" fill="%7$s"/>', $cx + $sx * 4, $cy - 46, $sx * 12, $sx * 24, -$sx * 12, -$sx * 24, $c[1] );
+						$out .= sprintf( '<path d="M%1$.1f %2$.1fq%3$d 22 %4$d 0q%5$d -22 %6$d 0z" fill="%7$s"/>', $cx + $sx * 4, $cy + 46, $sx * 12, $sx * 24, -$sx * 12, -$sx * 24, $c[1] );
+					}
+				}
+			}
+			// Edge stitching line.
+			$ex    = $side ? $x0 - 10 : $x0 + $band + 10;
+			$out  .= sprintf( '<path d="M%1$d 0V%2$d" stroke="%3$s" stroke-width="3"/><path d="M%4$d 0V%2$d" stroke="%3$s" stroke-width="1" stroke-dasharray="10 8" opacity=".7"/>', $side ? $x0 - 2 : $x0 + $band + 2, self::H, $c[0], $ex );
+		}
+		// Small medallion at the top centre.
+		$out .= '<g transform="translate(500 112)"><circle r="40" fill="' . $c[0] . '"/><circle r="30" fill="#fcf5e8"/><circle r="22" fill="' . $c[2] . '"/><circle r="13" fill="' . $c[1] . '"/><circle r="5" fill="#fcf5e8"/></g>';
+		$out .= '<path d="M300 112H440M560 112H700" stroke="' . $c[0] . '" stroke-width="1.6"/>';
+		return $out;
 	}
 
 	/* ------------------------------------------------------------------

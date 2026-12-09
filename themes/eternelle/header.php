@@ -30,7 +30,13 @@ if ( is_front_page() && eternelle_mod( 'et_envelope' ) ) {
 ?>
 
 <?php if ( ! eternelle_elementor_location( 'header' ) ) : ?>
-<header class="et-header<?php echo eternelle_hero_on_top() ? ' is-transparent' : ''; ?>" data-header>
+<?php
+$et_hs = (string) eternelle_mod( 'et_header_style' );
+$et_hs = in_array( $et_hs, array( 'auto', 'light', 'dark', 'solid' ), true ) ? $et_hs : 'auto';
+// Old behaviour kept for "solid": transparent only above the theme hero.
+$et_hc = 'solid' === $et_hs ? ( eternelle_hero_on_top() ? ' is-transparent on-dark' : '' ) : ' is-transparent ' . ( 'dark' === $et_hs ? 'on-light' : 'on-dark' );
+?>
+<header class="et-header<?php echo esc_attr( $et_hc ); ?>" data-header data-tone="<?php echo esc_attr( $et_hs ); ?>">
 	<div class="et-header__inner">
 		<a class="et-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 			<?php if ( has_custom_logo() ) : ?>
@@ -58,6 +64,6 @@ if ( is_front_page() && eternelle_mod( 'et_envelope' ) ) {
 		</nav>
 	</div>
 </header>
-<?php if ( ! eternelle_hero_on_top() ) : ?><div class="et-header-spacer" aria-hidden="true"></div><?php endif; ?>
+<?php if ( ! eternelle_hero_on_top() ) : ?><div class="et-header-spacer<?php echo 'solid' === $et_hs ? '' : ' is-collapsible'; ?>" aria-hidden="true"></div><?php endif; ?>
 <?php endif; ?>
 <div id="content" class="et-site">

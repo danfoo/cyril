@@ -48,7 +48,10 @@ a{color:inherit}
 .et-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--et-header-h);transition:background .5s,box-shadow .5s,height .4s,color .4s;color:var(--et-ink);background:rgba(252,248,243,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(46,36,32,.06)}
 .admin-bar .et-header{top:32px}
 @media (max-width:782px){.admin-bar .et-header{top:46px}}
-.et-header.is-transparent:not(.is-scrolled){background:transparent;box-shadow:none;backdrop-filter:none;color:#fff}
+.et-header.is-transparent:not(.is-scrolled){background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+.et-header.is-transparent.on-dark:not(.is-scrolled){background:linear-gradient(180deg,rgba(15,10,8,.38),rgba(15,10,8,0));text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.et-header.is-transparent.on-light:not(.is-scrolled){color:var(--et-ink);text-shadow:none}
+.et-header.is-transparent.on-dark:not(.is-scrolled) .et-brand__logo{filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
 .et-header.is-scrolled{height:64px}
 .et-header__inner{height:100%;width:min(1280px,100% - 32px);max-width:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .et-brand{text-decoration:none;display:flex;align-items:center}
@@ -387,6 +390,10 @@ a{color:inherit}
    Elementor
    ========================================================================== */
 .et-header-spacer{height:var(--et-header-h)}
+/* Transparent header: when the page starts with the animated hero (Elementor widget), let it slide under the bar. */
+.et-header-spacer.is-collapsible:has(+ .et-site .elementor > :first-child [data-hero]),.et-header-spacer.is-collapsible:has(+ .et-site .elementor-section-wrap > :first-child [data-hero]),.et-header-spacer.is-collapsed{height:0}
+.et-site .elementor > .e-con:first-child:has([data-hero]){--padding-top:0px;--padding-bottom:0px;padding-top:0;padding-bottom:0}
+.et-site .elementor > :first-child:has([data-hero]) .elementor-widget-container{margin:0}
 .et-person__photo img,.et-timeline__img,.et-masonry__item img,.et-lightbox img,.et-post-card__img img,.et-page__thumb img,.et-brand__logo{display:block}
 .et-elementor-content{display:block}
 .et-elementor-content:after{content:"";display:table;clear:both}
@@ -414,6 +421,8 @@ a{color:inherit}
 	/* backdrop-filter would trap the full-screen menu inside the header bar */
 	.et-header,.et-header.is-scrolled{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(252,248,243,.98)}
 	.et-header.is-transparent:not(.is-scrolled):not(.menu-open){background:transparent}
+	.et-header.is-transparent.on-dark:not(.is-scrolled):not(.menu-open){background:linear-gradient(180deg,rgba(15,10,8,.38),rgba(15,10,8,0))}
+	.et-header.menu-open{text-shadow:none}
 	.et-nav{height:100vh;height:100dvh}
 	.et-brand__mono{font-size:30px}
 	.et-header .et-nav:not(.is-open){pointer-events:none}

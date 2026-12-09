@@ -92,8 +92,58 @@
 	var header = $('[data-header]');
 	var burger = $('[data-burger]');
 	var nav = $('[data-nav]');
+	/* Transparent header: pick white or dark text from what lies under it. */
+	var spacer = $('.et-header-spacer.is-collapsible');
+	if (spacer && !(window.CSS && CSS.supports && CSS.supports('selector(:has(*))'))) {
+		var nextHero = $('.et-site [data-hero]');
+		if (nextHero && nextHero.getBoundingClientRect().top - spacer.getBoundingClientRect().bottom < 60) { spacer.classList.add('is-collapsed'); }
+	}
+	function lum(str) {
+		var m = String(str).match(/rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/);
+		if (!m) { return null; }
+		if (m[4] !== undefined && parseFloat(m[4]) < 0.45) { return null; }
+		return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255;
+	}
+	function toneAt(x, y) {
+		var stack = document.elementsFromPoint ? document.elementsFromPoint(x, y) : [];
+		for (var i = 0; i < stack.length; i++) {
+			var el = stack[i];
+			if (header.contains(el) || el.closest('.et-fx-layer')) { continue; }
+			while (el && el !== document.documentElement) {
+				if (el.matches('[data-hero], .et-hero, .et-intro--luxe')) { return 0.12; }
+				if (el.hasAttribute('data-tone-dark')) { return 0.12; }
+				if (el.hasAttribute('data-tone-light')) { return 0.95; }
+				var cs = getComputedStyle(el);
+				if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+					var g = lum(cs.backgroundImage);
+					if (g !== null) { return g; }
+					if (/url\(/.test(cs.backgroundImage)) { return 0.3; }
+				}
+				var c = lum(cs.backgroundColor);
+				if (c !== null) { return c; }
+				el = el.parentElement;
+			}
+			break;
+		}
+		return lum(getComputedStyle(document.body).backgroundColor) || 0.95;
+	}
+	var toneQueued = false;
+	function updateTone() {
+		toneQueued = false;
+		if (!header || header.getAttribute('data-tone') !== 'auto' || !header.classList.contains('is-transparent')) { return; }
+		var y = header.getBoundingClientRect().bottom + 2;
+		var w = window.innerWidth;
+		var l = (toneAt(w * 0.2, y) + toneAt(w * 0.5, y) + toneAt(w * 0.8, y)) / 3;
+		header.classList.toggle('on-dark', l < 0.55);
+		header.classList.toggle('on-light', l >= 0.55);
+	}
+	function queueTone() { if (!toneQueued) { toneQueued = true; requestAnimationFrame(updateTone); } }
+	window.addEventListener('resize', queueTone);
+	window.addEventListener('load', queueTone);
+	setTimeout(queueTone, 300);
+
 	function onScroll() {
-		if (header) { header.classList.toggle('is-scrolled', window.scrollY > 40); }
+		if (header) { header.classList.toggle('is-scrolled', window.scrollY > 40); queueTone(); }
 	}
 	window.addEventListener('scroll', onScroll, { passive: true });
 	onScroll();

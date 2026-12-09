@@ -30,6 +30,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
   - **Faire-part à volets** : deux volets en dentelle, noués d'un ruban et d'un sceau de cire, s'ouvrent comme une carte ;
   - **Couronne florale** : une couronne de feuillage et de fleurs se dessine autour du monogramme, puis on la traverse.
 - **Animation des prénoms au choix** : lettres qui apparaissent dans un flou, écriture à la plume, lettres qui tombent une à une, ou reflet doré qui passe sur les prénoms.
+- **Barre du haut transparente** (Customizer → Style → « Barre du haut ») : en haut de page, elle laisse voir l'accueil ; la couleur du texte s'adapte automatiquement au fond (blanc sur fond sombre, foncé sur fond clair) et elle devient ivoire dès qu'on fait défiler. Choix possibles : automatique (recommandé), texte blanc, texte foncé, ou toujours pleine.
 - **Guirlande lumineuse** (option) : des ampoules qui scintillent en haut de l'accueil.
 - **Cadre de feuillage doré** (option) : des branches dorées se dessinent dans les coins de l'accueil et se balancent doucement.
 - **Bouton flottant « Répondre à l'invitation »** (activé par défaut) : il apparaît en bas de l'écran quand on fait défiler la page et disparaît une fois sur le formulaire de réponse.
@@ -62,7 +63,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 ### Le carton d'invitation (`/invitation/{lien-personnel}`)
 - Généré dès la confirmation, avec une animation de confettis et de cœurs. Il est aussi envoyé par e-mail.
 - Carton nominatif : prénoms des mariés, date, lieu, nom de l'invité et des accompagnants, nombre de places, table, **QR code** et code lisible (ex. `7SAS NCCE`).
-- **6 modèles au choix** (Réglages du plugin → Carton d'invitation → « Modèle du carton ») : Classique ivoire & or (couleurs personnalisables), Nuit & or, Arche poudrée, Jardin d'eucalyptus, Émeraude Art déco, Moderne épuré. L'image téléchargée par l'invité reprend exactement le modèle choisi (aperçu : `docs/cartons-modeles.jpg`).
+- **8 modèles au choix** (Réglages du plugin → Carton d'invitation → « Modèle du carton ») : Classique ivoire & or (couleurs personnalisables), Nuit & or, Arche poudrée, Jardin d'eucalyptus, Émeraude Art déco, Moderne épuré, Wax (bordures en tissu wax aux couleurs vives) et Bleu nuit & argent (ciel étoilé, lune et feuillage argenté). L'image téléchargée par l'invité reprend exactement le modèle choisi (aperçu : `docs/cartons-modeles.jpg`).
 - Boutons : **Télécharger en image PNG** (dessinée en haute définition), **Imprimer / PDF** (format A5), **Ajouter au calendrier** (.ics), **Itinéraire**.
 
 ### Le jour J : scanner hors connexion (`/wrp-scanner/`)

@@ -48,6 +48,7 @@ function eternelle_defaults() {
 		'et_hero_anim'      => 'blur',
 		'et_fx_lights'      => 0,
 		'et_hero_frame'     => 0,
+		'et_header_style'   => 'auto',
 		'et_rsvp_pill'      => 1,
 		'et_music'          => '',
 		'et_fx_petals'      => 1,
