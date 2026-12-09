@@ -51,6 +51,7 @@ class WRP_Settings {
 			'card_quote'         => 'Deux âmes, un seul cœur.',
 			'card_design'        => 'classic',
 			'rsvp_intro'         => 'luxe',
+			'qr_live'            => 1,
 			'color_accent'       => '#b8925a',
 			'color_dark'         => '#3b2f2a',
 			'color_blush'        => '#f4e1dc',

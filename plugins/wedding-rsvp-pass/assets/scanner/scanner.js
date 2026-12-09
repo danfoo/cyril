@@ -112,6 +112,23 @@
 		return result;
 	}
 
+	function hexBin(h) {
+		var out = '';
+		for (var i = 0; i < h.length; i += 2) { out += String.fromCharCode(parseInt(h.substr(i, 2), 16)); }
+		return out;
+	}
+	// HMAC-SHA256 (key given in hex) – used by the « QR vivant ».
+	function hmac(keyHex, msg) {
+		var key = hexBin(keyHex), ip = '', op = '';
+		while (key.length < 64) { key += '\x00'; }
+		for (var i = 0; i < 64; i++) {
+			var c = key.charCodeAt(i);
+			ip += String.fromCharCode(c ^ 0x36);
+			op += String.fromCharCode(c ^ 0x5c);
+		}
+		return sha256(op + hexBin(sha256(ip + msg)));
+	}
+
 	function uuid() {
 		if (window.crypto && crypto.randomUUID) { return crypto.randomUUID(); }
 		var b = new Uint8Array(16);
@@ -460,7 +477,7 @@
 		showResult('ok', d);
 	}
 
-	function handleGuest(g, manual) {
+	function handleGuest(g, manual, why) {
 		var d = guestDetails(g);
 		if (g.status !== 'confirmed') {
 			d.title = g.status === 'declined' ? 'A décliné l’invitation' : 'Présence non confirmée';
@@ -479,6 +496,7 @@
 		}
 		if (manual) {
 			d.title = 'Vérifiez l’identité';
+			if (why) { d.note = why; feedback('warn'); }
 			d.onConfirm = function () { welcome(g); };
 			showResult('info', d);
 			return;
@@ -492,7 +510,50 @@
 			toast('QR d’activation : ce téléphone est déjà configuré.');
 			return;
 		}
+		var live = S.list && S.list.live;
+		var lm = /^WRP2:([A-Z0-9]{8})\.([0-9a-z]+)\.([0-9a-f]{10})$/i.exec(txt);
+		if (lm) {
+			if (!S.list) {
+				feedback('err');
+				showResult('err', { title: 'Liste absente', note: 'Synchronisez le téléphone avec du réseau avant de scanner.' });
+				return;
+			}
+			var lcode = lm[1].toUpperCase(), slot = parseInt(lm[2], 36);
+			var lg = S.byHash[sha256('wrp|' + lcode)];
+			if (!lg) {
+				feedback('err');
+				showResult('err', { title: 'Carton inconnu', name: '', note: 'Absent de la liste téléchargée. Synchronisez (⟳) puis réessayez.' });
+				return;
+			}
+			if (!lg.k) {
+				// Live mode was switched off: accept the code itself.
+				handleGuest(lg, false);
+				return;
+			}
+			if (hmac(lg.k, lcode + '.' + slot).slice(0, 10) !== lm[3].toLowerCase()) {
+				feedback('err');
+				showResult('err', { title: 'QR code falsifié', name: lg.name, note: 'Ce QR code n’a pas été produit par le carton de cet invité. Vérifiez son identité.' });
+				return;
+			}
+			var win = (live && live.window) || 6, now = Math.floor(Date.now() / 1000 / ((live && live.slot) || 20));
+			if (Math.abs(now - slot) > win) {
+				// Stale live QR (screenshot?): the guest can still enter after an ID check.
+				handleGuest(lg, true, '⚠ QR figé depuis ' + Math.max(1, Math.round(Math.abs(now - slot) * ((live && live.slot) || 20) / 60)) + ' min (capture d’écran ?). Vérifiez la pièce d’identité avant de valider.');
+				return;
+			}
+			handleGuest(lg, false);
+			return;
+		}
 		var code = normalizeCode(txt);
+		if (live && source === 'camera' && /^[A-Z0-9]{8}$/.test(code) && S.list) {
+			// Fixed QR (card downloaded before, printed or screenshot): never blocked,
+			// but the staff checks the ID before validating.
+			var sg = S.byHash[sha256('wrp|' + code)];
+			if (sg) {
+				handleGuest(sg, true, '⚠ QR fixe (carton téléchargé, imprimé ou capture). Vérifiez la pièce d’identité avant de valider.');
+				return;
+			}
+		}
 		if (!/^[A-Z0-9]{8}$/.test(code)) {
 			feedback('err');
 			showResult('err', { title: 'QR code non reconnu', name: '', note: 'Ce code n’est pas un carton d’invitation de ce mariage.' });

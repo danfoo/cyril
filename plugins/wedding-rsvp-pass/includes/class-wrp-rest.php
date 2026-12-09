@@ -136,6 +136,7 @@ class WRP_REST {
 				'checkedAt'  => self::to_iso( $g->checked_in_at ),
 				'checkedBy'  => $g->checked_in_device,
 				'code4'      => substr( $g->pass_code, -4 ),
+				'k'          => WRP_Live::enabled() ? WRP_Live::key( $g->pass_code ) : '',
 			);
 		}
 
@@ -143,6 +144,7 @@ class WRP_REST {
 			array(
 				'generatedAt' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'build'       => WRP_Public::pwa_build(),
+				'live'        => WRP_Live::enabled() ? array( 'slot' => WRP_Live::SLOT, 'window' => WRP_Live::WINDOW ) : null,
 				'wedding'     => self::wedding(),
 				'stats'       => WRP_Guests::stats(),
 				'guests'      => $guests,

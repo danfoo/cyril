@@ -109,6 +109,7 @@ class WRP_Public {
 		$s = self::slugs();
 		add_rewrite_rule( '^' . preg_quote( $s['rsvp'], '#' ) . '/([a-f0-9]{32})/?$', 'index.php?wrp_view=rsvp&wrp_token=$matches[1]', 'top' );
 		add_rewrite_rule( '^' . preg_quote( $s['invitation'], '#' ) . '/([a-f0-9]{32})/?$', 'index.php?wrp_view=invitation&wrp_token=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . preg_quote( $s['invitation'], '#' ) . '/sw\.js$', 'index.php?wrp_view=card_sw', 'top' );
 		$app = preg_quote( $s['app'], '#' );
 		add_rewrite_rule( '^' . $app . '/sw\.js$', 'index.php?wrp_view=sw', 'top' );
 		add_rewrite_rule( '^' . $app . '/manifest\.webmanifest$', 'index.php?wrp_view=manifest', 'top' );
@@ -198,6 +199,9 @@ class WRP_Public {
 				break;
 			case 'sw':
 				self::serve_service_worker();
+				break;
+			case 'card_sw':
+				self::serve_card_worker();
 				break;
 			case 'manifest':
 				self::serve_manifest();
@@ -507,6 +511,25 @@ class WRP_Public {
 				),
 			)
 		);
+	}
+
+	/**
+	 * Service worker for invitation cards: keeps the guest's card page (and its
+	 * scripts) available offline, so the live QR still works without network.
+	 */
+	private static function serve_card_worker() {
+		self::no_page_cache();
+		header( 'Content-Type: application/javascript; charset=utf-8' );
+		header( 'Cache-Control: no-cache' );
+		header( 'X-Robots-Tag: noindex' );
+		$assets = array( self::asset( 'css/public.css' ), self::asset( 'js/public.js' ), self::asset( 'vendor/qrcode.js' ) );
+		$cache  = 'wrp-card-' . substr( md5( WRP_VERSION . implode( '', $assets ) ), 0, 8 );
+		echo 'var C=' . wp_json_encode( $cache ) . ',A=' . wp_json_encode( $assets ) . ";\n";
+		echo "self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(A);}).catch(function(){}));self.skipWaiting();});\n";
+		echo "self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('wrp-card-')===0&&n!==C;}).map(function(n){return caches.delete(n);}));}));self.clients.claim();});\n";
+		echo "self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'){return;}var u=new URL(r.url);var nav=r.mode==='navigate';var asset=A.indexOf(r.url)>-1||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname);if(!nav&&!asset){return;}\n";
+		echo "if(nav){e.respondWith(fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp);});return res;}).catch(function(){return caches.match(r);}));return;}\n";
+		echo "e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp);});return res;});}));});\n";
 	}
 
 	private static function serve_service_worker() {

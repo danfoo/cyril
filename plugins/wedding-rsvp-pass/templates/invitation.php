@@ -32,6 +32,7 @@ $js_card = array(
 	'table'       => $card['table'],
 	'code'        => $card['code_pretty'],
 	'qr'          => $card['qr_payload'],
+	'live'        => WRP_Live::enabled() ? array( 'slot' => WRP_Live::SLOT, 'k' => WRP_Live::key( $card['code'] ), 'c' => WRP_Guests::normalize_code( $card['code'] ) ) : null,
 	'quote'       => $card['quote'],
 	'accent'      => $card['accent'],
 	'dark'        => $card['dark'],
@@ -115,9 +116,13 @@ $js_card = array(
 				</span>
 			</div>
 
-			<div class="wrp-invite__qr">
-				<div class="wrp-qrbox" data-wrp-qr="<?php echo esc_attr( $card['qr_payload'] ); ?>" role="img" aria-label="<?php esc_attr_e( 'QR code d’accès', 'wedding-rsvp-pass' ); ?>"></div>
-				<span class="wrp-invite__code"><?php echo esc_html( $card['code_pretty'] ); ?></span>
+			<div class="wrp-invite__qr<?php echo WRP_Live::enabled() ? ' is-live' : ''; ?>">
+				<div class="wrp-qrbox" data-wrp-qr="<?php echo WRP_Live::enabled() ? '' : esc_attr( $card['qr_payload'] ); ?>" role="img" aria-label="<?php esc_attr_e( 'QR code d’accès', 'wedding-rsvp-pass' ); ?>"></div>
+				<?php if ( WRP_Live::enabled() ) : ?>
+					<span class="wrp-live" data-wrp-live><i class="wrp-live__ring" data-wrp-live-ring></i><b data-wrp-live-clock>--:--:--</b> <?php esc_html_e( 'QR vivant', 'wedding-rsvp-pass' ); ?></span>
+				<?php else : ?>
+					<span class="wrp-invite__code"><?php echo esc_html( $card['code_pretty'] ); ?></span>
+				<?php endif; ?>
 			</div>
 
 			<?php if ( $card['quote'] ) : ?>
@@ -130,8 +135,10 @@ $js_card = array(
 	</div>
 
 	<div class="wrp-actions-bar">
+		<?php if ( ! WRP_Live::enabled() ) : ?>
 		<button type="button" class="wrp-button" data-wrp-download><span aria-hidden="true">⤓</span> <?php esc_html_e( 'Télécharger (image)', 'wedding-rsvp-pass' ); ?></button>
 		<button type="button" class="wrp-button wrp-button--ghost" onclick="window.print()"><span aria-hidden="true">⎙</span> <?php esc_html_e( 'Imprimer / PDF', 'wedding-rsvp-pass' ); ?></button>
+		<?php endif; ?>
 		<button type="button" class="wrp-button wrp-button--ghost" data-wrp-ics><span aria-hidden="true">📅</span> <?php esc_html_e( 'Ajouter au calendrier', 'wedding-rsvp-pass' ); ?></button>
 		<?php if ( ! empty( $card['places'] ) ) : ?>
 			<?php foreach ( $card['places'] as $wrp_place ) : ?>
@@ -143,11 +150,18 @@ $js_card = array(
 			<a class="wrp-button wrp-button--ghost" href="<?php echo esc_url( $card['map_url'] ); ?>" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <?php esc_html_e( 'Itinéraire', 'wedding-rsvp-pass' ); ?></a>
 		<?php endif; ?>
 	</div>
+	<?php if ( WRP_Live::enabled() ) : ?>
+		<p class="wrp-hint wrp-hint--live">🔒 <?php esc_html_e( 'Ce QR code change toutes les 20 secondes : une capture d’écran ne fonctionnera pas à l’entrée. Le jour J, ouvrez simplement cette page (gardez ce lien). Elle fonctionne aussi sans réseau une fois ouverte.', 'wedding-rsvp-pass' ); ?></p>
+	<?php else : ?>
 	<p class="wrp-hint"><?php esc_html_e( 'Astuce : téléchargez l’image ou faites une capture d’écran, votre QR code fonctionnera même sans réseau le jour J.', 'wedding-rsvp-pass' ); ?></p>
+	<?php endif; ?>
 	<p class="wrp-hint"><a href="<?php echo esc_url( $card['rsvp_url'] ); ?>"><?php esc_html_e( 'Modifier ma réponse', 'wedding-rsvp-pass' ); ?></a></p>
 </main>
 <script>window.WRP_CARD = <?php echo wp_json_encode( $js_card ); ?>;</script>
 <script src="<?php echo esc_url( WRP_Public::asset( 'vendor/qrcode.js' ) ); ?>" defer></script>
 <script src="<?php echo esc_url( WRP_Public::asset( 'js/public.js' ) ); ?>" defer></script>
+<?php if ( WRP_Live::enabled() ) : ?>
+<script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register(<?php echo wp_json_encode( home_url( '/' . WRP_Public::slugs()['invitation'] . '/sw.js' ) ); ?>, { scope: <?php echo wp_json_encode( wp_parse_url( home_url( '/' . WRP_Public::slugs()['invitation'] . '/' ), PHP_URL_PATH ) ); ?> }).catch(function () {}); }</script>
+<?php endif; ?>
 </body>
 </html>

@@ -1290,6 +1290,7 @@ class WRP_Admin {
 						),
 					),
 					'card_design'      => array( 'select', __( 'Modèle du carton', 'wedding-rsvp-pass' ), WRP_Cards::designs() ),
+					'qr_live'          => array( 'checkbox', __( 'QR code anti-capture d’écran : le QR du carton change toutes les 20 secondes ; une capture d’écran ou un ancien carton téléchargé est signalé au scanner, qui demande de vérifier l’identité avant de valider (le téléchargement et l’impression du carton sont désactivés)', 'wedding-rsvp-pass' ) ),
 					'card_invite_line' => array( 'text', __( 'Phrase d’invitation', 'wedding-rsvp-pass' ) ),
 					'card_quote'       => array( 'text', __( 'Citation', 'wedding-rsvp-pass' ) ),
 					'color_accent'     => array( 'color', __( 'Couleur dorée / accent (modèle classique)', 'wedding-rsvp-pass' ) ),

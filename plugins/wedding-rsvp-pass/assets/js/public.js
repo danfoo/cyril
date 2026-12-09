@@ -197,10 +197,101 @@
 		return qr;
 	}
 
+	function sha256(ascii) {
+		// Public-domain compact SHA-256 (ASCII input) – works without HTTPS.
+		function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+		var maxWord = Math.pow(2, 32), i, j, result = '';
+		var words = [], bitLen = ascii.length * 8;
+		var hash = [], k = [], pc = 0, isComp = {};
+		for (var cand = 2; pc < 64; cand++) {
+			if (!isComp[cand]) {
+				for (i = 0; i < 313; i += cand) { isComp[i] = cand; }
+				hash[pc] = (Math.pow(cand, 0.5) * maxWord) | 0;
+				k[pc++] = (Math.pow(cand, 1 / 3) * maxWord) | 0;
+			}
+		}
+		ascii += '\x80';
+		while (ascii.length % 64 - 56) { ascii += '\x00'; }
+		for (i = 0; i < ascii.length; i++) {
+			j = ascii.charCodeAt(i);
+			if (j >> 8) { return ''; }
+			words[i >> 2] |= j << ((3 - i) % 4) * 8;
+		}
+		words[words.length] = ((bitLen / maxWord) | 0);
+		words[words.length] = bitLen;
+		for (j = 0; j < words.length;) {
+			var w = words.slice(j, j += 16);
+			var old = hash;
+			hash = hash.slice(0, 8);
+			for (i = 0; i < 64; i++) {
+				var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+				var t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+					(w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+				var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+				hash = [(t1 + t2) | 0].concat(hash);
+				hash[4] = (hash[4] + t1) | 0;
+			}
+			for (i = 0; i < 8; i++) { hash[i] = (hash[i] + old[i]) | 0; }
+		}
+		for (i = 0; i < 8; i++) {
+			for (j = 3; j + 1; j--) {
+				var b = (hash[i] >> (j * 8)) & 255;
+				result += ((b < 16) ? 0 : '') + b.toString(16);
+			}
+		}
+		return result;
+	}
+
+	function hexBin(h) {
+		var out = '';
+		for (var i = 0; i < h.length; i += 2) { out += String.fromCharCode(parseInt(h.substr(i, 2), 16)); }
+		return out;
+	}
+	function hmac(keyHex, msg) {
+		var key = hexBin(keyHex), ip = '', op = '';
+		while (key.length < 64) { key += '\x00'; }
+		for (var i = 0; i < 64; i++) {
+			var c = key.charCodeAt(i);
+			ip += String.fromCharCode(c ^ 0x36);
+			op += String.fromCharCode(c ^ 0x5c);
+		}
+		return sha256(op + hexBin(sha256(ip + msg)));
+	}
+
 	var qrbox = document.querySelector('[data-wrp-qr]');
 	var qr = null;
+	// « QR vivant » : a new signed QR every 20 s, a live clock and a countdown ring.
+	function startLive() {
+		var L = card.live, lastSlot = -1;
+		var clock = document.querySelector('[data-wrp-live-clock]');
+		var ring = document.querySelector('[data-wrp-live-ring]');
+		var ink = (card.palette && card.palette.qrInk) || DARK;
+		function tick() {
+			var now = Date.now() / 1000, slot = Math.floor(now / L.slot);
+			if (slot !== lastSlot) {
+				lastSlot = slot;
+				var payload = 'WRP2:' + L.c + '.' + slot.toString(36) + '.' + hmac(L.k, L.c + '.' + slot).slice(0, 10);
+				var q = makeQR(payload);
+				qrbox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+				var path = qrbox.querySelector('path');
+				if (path) { path.setAttribute('fill', ink); }
+				qrbox.classList.remove('is-fresh'); void qrbox.offsetWidth; qrbox.classList.add('is-fresh');
+			}
+			var d = new Date();
+			if (clock) { clock.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); }
+			if (ring) { ring.style.setProperty('--p', ((now % L.slot) / L.slot * 100).toFixed(1)); }
+		}
+		tick();
+		setInterval(tick, 250);
+		// Hide the QR in the app switcher snapshot / when the page is in the background.
+		document.addEventListener('visibilitychange', function () { document.body.classList.toggle('is-away', document.hidden); });
+		window.addEventListener('blur', function () { document.body.classList.add('is-away'); });
+		window.addEventListener('focus', function () { document.body.classList.remove('is-away'); });
+		qrbox.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+	}
 	function initQR() {
 		if (typeof window.qrcode !== 'function') { return; }
+		if (card.live && qrbox) { startLive(); return; }
 		qr = makeQR(card.qr);
 		if (qrbox) {
 			qrbox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
