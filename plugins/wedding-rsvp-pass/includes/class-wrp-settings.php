@@ -27,6 +27,16 @@ class WRP_Settings {
 			'venue_name'         => 'Domaine des Roses',
 			'venue_address'      => '',
 			'map_url'            => '',
+			'ceremony_label'     => 'Cérémonie religieuse',
+			'ceremony_name'      => '',
+			'ceremony_time'      => '',
+			'ceremony_address'   => '',
+			'ceremony_map'       => '',
+			'reception_label'    => 'Réception',
+			'reception_name'     => '',
+			'reception_time'     => '',
+			'reception_address'  => '',
+			'reception_map'      => '',
 			'dress_code'         => '',
 			'rsvp_deadline'      => '',
 			'email_from_name'    => '',
@@ -142,6 +152,53 @@ class WRP_Settings {
 
 	public static function wedding_date_display( $format = 'l j F Y' ) {
 		return wp_date( $format, self::wedding_timestamp() );
+	}
+
+	/**
+	 * « 15:00 » → « 15h », « 15:30 » → « 15h30 ».
+	 */
+	public static function time_fmt( $hhmm ) {
+		if ( ! preg_match( '/^(\d{1,2}):(\d{2})$/', (string) $hhmm, $m ) ) {
+			return (string) $hhmm;
+		}
+		return (int) $m[1] . 'h' . ( '00' === $m[2] ? '' : $m[2] );
+	}
+
+	/**
+	 * The wedding's places (religious/civil ceremony, reception), in order.
+	 * Only places with a name are returned.
+	 *
+	 * @return array[] label, name, time, address, map, icon.
+	 */
+	public static function places() {
+		$out = array();
+		foreach ( array( 'ceremony' => '⛪', 'reception' => '🥂' ) as $k => $icon ) {
+			$name = trim( (string) self::get( $k . '_name' ) );
+			if ( '' === $name ) {
+				continue;
+			}
+			$out[] = array(
+				'key'     => $k,
+				'label'   => (string) self::get( $k . '_label' ),
+				'name'    => $name,
+				'time'    => self::time_fmt( self::get( $k . '_time' ) ),
+				'address' => (string) self::get( $k . '_address' ),
+				'map'     => (string) self::get( $k . '_map' ),
+				'icon'    => $icon,
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Places as plain text lines (messages): « ⛪ Cérémonie religieuse : 15h – Église … ».
+	 */
+	public static function places_text() {
+		$lines = array();
+		foreach ( self::places() as $p ) {
+			$lines[] = $p['icon'] . ' ' . $p['label'] . ' : ' . ( $p['time'] ? $p['time'] . ' – ' : '' ) . $p['name'] . ( $p['address'] ? ', ' . $p['address'] : '' );
+		}
+		return implode( "\n", $lines );
 	}
 
 	/**

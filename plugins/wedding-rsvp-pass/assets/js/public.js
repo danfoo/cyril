@@ -370,13 +370,26 @@
 		x.font = '600 44px ' + serif;
 		fitFont(x, card.date.toUpperCase(), Math.min(W - 180, WIDTH), 44, serif, '600');
 		x.fillText(card.date.toUpperCase(), cx, y);
+		if (card.places && card.places.length) {
+			card.places.forEach(function (pl) {
+				y += 44;
+				x.fillStyle = ACC;
+				spaced(x, (pl.label + (pl.time ? '  ·  ' + pl.time : '')).toUpperCase(), cx, y, '500 16px ' + sans, 5);
+				y += 36;
+				x.fillStyle = INK;
+				x.font = 'italic 400 31px ' + serif;
+				fitFont(x, pl.name, Math.min(W - 220, WIDTH), 31, serif, 'italic 400');
+				x.fillText(pl.name, cx, y);
+			});
+		} else {
 		y += 46;
 		x.font = '400 32px ' + serif;
 		x.fillText('à ' + card.time, cx, y);
 		y += 46;
 		x.font = 'italic 400 32px ' + serif;
 		x.fillText(card.venue, cx, y);
-		if (card.address) {
+		}
+		if (!(card.places && card.places.length) && card.address) {
 			y += 34;
 			x.fillStyle = SOFT;
 			x.font = '400 20px ' + sans;

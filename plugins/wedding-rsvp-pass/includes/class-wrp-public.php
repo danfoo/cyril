@@ -286,6 +286,7 @@ class WRP_Public {
 			'venue'       => WRP_Settings::get( 'venue_name' ),
 			'address'     => WRP_Settings::get( 'venue_address' ),
 			'map_url'     => WRP_Settings::get( 'map_url' ),
+			'places'      => WRP_Settings::places(),
 			'dress_code'  => WRP_Settings::get( 'dress_code' ),
 			'deadline'    => WRP_Settings::deadline_display(),
 			'invite_line' => WRP_Settings::get( 'card_invite_line' ),

@@ -888,3 +888,15 @@ a{color:inherit}
 .et-hero__photos--polaroid .et-photo--1{left:3%}
 .et-hero__photos--polaroid .et-photo--2{right:3%;top:15%}
 @media (max-width:900px){.et-hero__photos--polaroid .et-photo{width:clamp(120px,34vw,160px)}.et-hero__photos--polaroid .et-photo--1{left:9%}.et-hero__photos--polaroid .et-photo--2{right:9%;top:calc(var(--et-header-h) + 24px)}}
+
+/* Lieux détaillés (cérémonie + réception) */
+.et-venue__places{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:900px;margin:0 auto}
+.et-venue__place .et-kicker{margin:6px 0 4px}
+.et-venue__ico{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0 auto;border-radius:50%;border:1px solid var(--et-gold);color:var(--et-gold)}
+.et-venue__ico svg{width:28px;height:28px}
+.et-venue__time{margin:0;font-family:var(--et-script);font-size:44px;line-height:1.1;color:var(--et-gold)}
+.et-venue__place h3{margin:4px 0 6px}
+.et-venue__when{display:flex;align-items:center;justify-content:center;gap:10px;margin:30px 0 0;font-family:var(--et-sans);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.et-venue__when svg{width:18px;height:18px;color:var(--et-gold)}
+.et-venue__note{max-width:640px;margin:14px auto 0;text-align:center;font-style:italic;color:var(--et-muted)}
+.et-venue__note svg{width:18px;height:18px;vertical-align:-3px;color:var(--et-gold)}

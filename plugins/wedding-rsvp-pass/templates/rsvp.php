@@ -41,12 +41,16 @@ $show_form  = ! $closed && ( ! $answered || $error );
 		</h1>
 		<?php require WRP_DIR . 'templates/partials/ornament.php'; ?>
 		<p class="wrp-date"><?php echo esc_html( ucfirst( $wedding['date'] ) ); ?> · <?php echo esc_html( $wedding['time'] ); ?></p>
+		<?php if ( ! empty( $wedding['places'] ) ) : ?>
+			<?php require WRP_DIR . 'templates/partials/places.php'; ?>
+		<?php else : ?>
 		<p class="wrp-venue">
 			<?php echo esc_html( $wedding['venue'] ); ?>
 			<?php if ( $wedding['address'] ) : ?>
 				<br><small><?php echo esc_html( $wedding['address'] ); ?></small>
 			<?php endif; ?>
 		</p>
+		<?php endif; ?>
 
 		<div class="wrp-letter">
 			<p class="wrp-hello"><?php echo esc_html( sprintf( __( 'Cher·e %s,', 'wedding-rsvp-pass' ), $guest->first_name ) ); ?></p>
@@ -168,7 +172,7 @@ $show_form  = ! $closed && ( ! $answered || $error );
 		<?php if ( $wedding['dress_code'] ) : ?>
 			<p class="wrp-dress"><span><?php esc_html_e( 'Dress code', 'wedding-rsvp-pass' ); ?></span> <?php echo esc_html( $wedding['dress_code'] ); ?></p>
 		<?php endif; ?>
-		<?php if ( $wedding['map_url'] ) : ?>
+		<?php if ( $wedding['map_url'] && empty( $wedding['places'] ) ) : ?>
 			<p class="wrp-map"><a href="<?php echo esc_url( $wedding['map_url'] ); ?>" target="_blank" rel="noopener">📍 <?php esc_html_e( 'Voir l’itinéraire', 'wedding-rsvp-pass' ); ?></a></p>
 		<?php endif; ?>
 		<?php if ( $wedding['quote'] ) : ?>

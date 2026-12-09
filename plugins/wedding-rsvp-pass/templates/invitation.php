@@ -25,6 +25,7 @@ $js_card = array(
 	'time'        => $card['time'],
 	'venue'       => $card['venue'],
 	'address'     => $card['address'],
+	'places'      => isset( $card['places'] ) ? array_map( function ( $p ) { return array( 'label' => $p['label'], 'time' => $p['time'], 'name' => $p['name'] ); }, $card['places'] ) : array(),
 	'guest'       => $card['guest_name'],
 	'companions'  => $card['companions'],
 	'seats'       => $card['seats'],
@@ -89,8 +90,16 @@ $js_card = array(
 			<p class="wrp-invite__line"><?php echo esc_html( $card['invite_line'] ); ?></p>
 			<?php require WRP_DIR . 'templates/partials/ornament.php'; ?>
 			<p class="wrp-invite__date"><?php echo esc_html( ucfirst( $card['date'] ) ); ?></p>
+			<?php if ( ! empty( $card['places'] ) ) : ?>
+				<div class="wrp-invite__places">
+					<?php foreach ( $card['places'] as $wrp_place ) : ?>
+						<p class="wrp-invite__place"><span><?php echo esc_html( $wrp_place['label'] . ( $wrp_place['time'] ? ' · ' . $wrp_place['time'] : '' ) ); ?></span><?php echo esc_html( $wrp_place['name'] ); ?></p>
+					<?php endforeach; ?>
+				</div>
+			<?php else : ?>
 			<p class="wrp-invite__time"><?php echo esc_html( sprintf( __( 'à %s', 'wedding-rsvp-pass' ), $card['time'] ) ); ?></p>
 			<p class="wrp-invite__venue"><?php echo esc_html( $card['venue'] ); ?><?php if ( $card['address'] ) : ?><br><small><?php echo esc_html( $card['address'] ); ?></small><?php endif; ?></p>
+			<?php endif; ?>
 
 			<div class="wrp-invite__guest">
 				<span class="wrp-invite__label"><?php esc_html_e( 'Carton nominatif', 'wedding-rsvp-pass' ); ?></span>
@@ -124,7 +133,13 @@ $js_card = array(
 		<button type="button" class="wrp-button" data-wrp-download><span aria-hidden="true">⤓</span> <?php esc_html_e( 'Télécharger (image)', 'wedding-rsvp-pass' ); ?></button>
 		<button type="button" class="wrp-button wrp-button--ghost" onclick="window.print()"><span aria-hidden="true">⎙</span> <?php esc_html_e( 'Imprimer / PDF', 'wedding-rsvp-pass' ); ?></button>
 		<button type="button" class="wrp-button wrp-button--ghost" data-wrp-ics><span aria-hidden="true">📅</span> <?php esc_html_e( 'Ajouter au calendrier', 'wedding-rsvp-pass' ); ?></button>
-		<?php if ( $card['map_url'] ) : ?>
+		<?php if ( ! empty( $card['places'] ) ) : ?>
+			<?php foreach ( $card['places'] as $wrp_place ) : ?>
+				<?php if ( $wrp_place['map'] ) : ?>
+					<a class="wrp-button wrp-button--ghost" href="<?php echo esc_url( $wrp_place['map'] ); ?>" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <?php echo esc_html( $wrp_place['label'] ); ?></a>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		<?php elseif ( $card['map_url'] ) : ?>
 			<a class="wrp-button wrp-button--ghost" href="<?php echo esc_url( $card['map_url'] ); ?>" target="_blank" rel="noopener"><span aria-hidden="true">📍</span> <?php esc_html_e( 'Itinéraire', 'wedding-rsvp-pass' ); ?></a>
 		<?php endif; ?>
 	</div>
