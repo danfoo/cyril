@@ -366,7 +366,7 @@ class WRP_App {
 			'invitedAt'      => $g->invited_at,
 			'respondedAt'    => $g->responded_at,
 			'checkedInAt'    => $g->checked_in_at,
-			'code'           => $has_card ? WRP_Guests::format_code( $g->pass_code ) : '',
+			'code'           => $g->pass_code ? WRP_Guests::format_code( $g->pass_code ) : '',
 			'lastSent'       => $last ? array(
 				'channel' => WRP_Log::channel_name( $last['channel'] ),
 				'date'    => mysql2date( 'j M', $last['at'] ),
@@ -379,10 +379,10 @@ class WRP_App {
 				'sms'      => $g->phone ? WRP_Guests::sms_url( $g ) : '',
 				'remindWhatsapp' => $g->phone ? WRP_Guests::whatsapp_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
 				'remindSms'      => $g->phone ? WRP_Guests::sms_url( $g, WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ) ) : '',
-				'remindText'     => WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ),
+				'remindText'     => WRP_Guests::with_code( WRP_Guests::fill( WRP_Settings::get( 'remind_whatsapp' ), $g ), $g ),
 				'cardWhatsapp'   => $has_card && $g->phone ? WRP_Guests::whatsapp_url( $g, WRP_Guests::fill( WRP_Settings::get( 'card_whatsapp' ), $g ) ) : '',
 				'cardSms'        => $has_card && $g->phone ? WRP_Guests::sms_url( $g, WRP_Guests::fill( WRP_Settings::get( 'card_whatsapp' ), $g ) ) : '',
-				'text'     => WRP_Guests::fill( WRP_Settings::get( 'whatsapp_text' ), $g ),
+				'text'     => WRP_Guests::with_code( WRP_Guests::fill( WRP_Settings::get( 'whatsapp_text' ), $g ), $g ),
 			),
 		);
 	}

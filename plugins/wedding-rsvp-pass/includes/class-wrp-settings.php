@@ -52,6 +52,7 @@ class WRP_Settings {
 			'card_design'        => 'classic',
 			'rsvp_intro'         => 'luxe',
 			'qr_live'            => 0,
+			'code_in_messages'   => 1,
 			'color_accent'       => '#b8925a',
 			'color_dark'         => '#3b2f2a',
 			'color_blush'        => '#f4e1dc',

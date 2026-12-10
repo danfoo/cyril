@@ -1230,6 +1230,7 @@ class WRP_Admin {
 					'invite_body'     => array( 'textarea', __( 'E-mail d’invitation', 'wedding-rsvp-pass' ) ),
 					'whatsapp_text'   => array( 'textarea', __( 'Message WhatsApp / SMS', 'wedding-rsvp-pass' ) ),
 					'card_whatsapp'   => array( 'textarea', __( 'Carton – message WhatsApp / SMS (invités qui ont confirmé)', 'wedding-rsvp-pass' ) ),
+					'code_in_messages' => array( 'checkbox', __( 'Ajouter automatiquement le code d’entrée de l’invité à la fin des messages WhatsApp / SMS (pour les invités sans smartphone : ils le donnent à l’accueil, qui le saisit dans le scanner)', 'wedding-rsvp-pass' ) ),
 					'remind_subject'  => array( 'text', __( 'Relance – objet de l’e-mail', 'wedding-rsvp-pass' ) ),
 					'remind_body'     => array( 'textarea', __( 'Relance – e-mail aux invités qui n’ont pas encore répondu', 'wedding-rsvp-pass' ) ),
 					'remind_whatsapp' => array( 'textarea', __( 'Relance – message WhatsApp / SMS', 'wedding-rsvp-pass' ) ),

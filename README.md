@@ -73,6 +73,7 @@ dist/*.zip                   → archives prêtes à téléverser (régénérer 
 ### Le carton d'invitation (`/invitation/{lien-personnel}`)
 - Généré dès la confirmation, avec une animation de confettis et de cœurs. Il est aussi envoyé par e-mail.
 - Carton nominatif : prénoms des mariés, date, lieu, nom de l'invité et des accompagnants, nombre de places, table, **QR code** et code lisible (ex. `7SAS NCCE`).
+- **Invités sans smartphone** : chaque invité reçoit son code d'entrée (ex. `6LAE LXJY`) dès sa création, et ce code est ajouté automatiquement à la fin des messages WhatsApp et SMS (invitation, relance, carton), ainsi que dans les e-mails. Le jour J, l'invité donne son code à l'accueil, qui le saisit dans le scanner (« Saisir un code »). Si l'invité répond par téléphone, les mariés le confirment dans l'application, et son code est validé à l'entrée. Option : Réglages → Messages → « Ajouter automatiquement le code d'entrée ».
 - **QR vivant anti-capture d'écran** (option, désactivée par défaut : Réglages → Carton d'invitation). Une page web ne peut pas interdire les captures d'écran (c'est le téléphone qui décide), alors le QR du carton change toutes les 20 secondes. Il est signé avec une clé propre à chaque invité, et le carton affiche une horloge en direct. Le scanner vérifie la signature et l'heure, même hors connexion :
   - QR vivant : validé automatiquement ;
   - capture d'écran périmée, ancien carton téléchargé ou imprimé : jamais bloqué, mais signalé en orange (« vérifiez la pièce d'identité ») avec un bouton « Valider l'entrée » ;

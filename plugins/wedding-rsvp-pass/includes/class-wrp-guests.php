@@ -210,6 +210,8 @@ class WRP_Guests {
 		}
 		$now                  = current_time( 'mysql' );
 		$row['token']         = self::generate_token();
+		// The entry code exists from the start, so it can be sent to guests without a smartphone.
+		$row['pass_code']     = self::generate_pass_code();
 		$row['created_at']    = $now;
 		$row['updated_at']    = $now;
 		$row['owner_id']      = isset( $row['owner_id'] ) ? $row['owner_id'] : get_current_user_id();
@@ -354,7 +356,41 @@ class WRP_Guests {
 		return WRP_Public::url( 'invitation', $guest->token );
 	}
 
+	/**
+	 * Gives the guest an entry code if they don't have one yet (older guests).
+	 *
+	 * @param object $guest Guest (updated in place).
+	 */
+	public static function ensure_code( $guest ) {
+		if ( $guest && empty( $guest->pass_code ) && ! empty( $guest->id ) ) {
+			global $wpdb;
+			$code = self::generate_pass_code();
+			$wpdb->update( WRP_DB::guests_table(), array( 'pass_code' => $code ), array( 'id' => (int) $guest->id ) );
+			$guest->pass_code = $code;
+		}
+		return $guest;
+	}
+
+	/**
+	 * Adds the entry code to a WhatsApp / SMS text, for guests without a smartphone.
+	 *
+	 * @param string $text  Message.
+	 * @param object $guest Guest.
+	 */
+	public static function with_code( $text, $guest ) {
+		if ( ! WRP_Settings::get( 'code_in_messages' ) || 'declined' === $guest->status ) {
+			return $text;
+		}
+		self::ensure_code( $guest );
+		$code = self::format_code( (string) $guest->pass_code );
+		if ( '' === $code || false !== strpos( $text, $code ) ) {
+			return $text;
+		}
+		return rtrim( $text ) . "\n\n" . sprintf( __( '🔑 Votre code d’entrée : %s (à donner à l’accueil le jour J, même sans smartphone).', 'wedding-rsvp-pass' ), $code );
+	}
+
 	public static function placeholders( $guest ) {
+		self::ensure_code( $guest );
 		return array(
 			'{prenom}'      => $guest->first_name,
 			'{nom}'         => $guest->last_name,
@@ -407,13 +443,13 @@ class WRP_Guests {
 	}
 
 	public static function whatsapp_url( $guest, $text = null ) {
-		$text  = null === $text ? self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest ) : $text;
+		$text  = self::with_code( null === $text ? self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest ) : $text, $guest );
 		$phone = self::intl_phone( $guest->phone );
 		return 'https://wa.me/' . $phone . '?text=' . rawurlencode( $text );
 	}
 
 	public static function sms_url( $guest, $text = null ) {
-		$text = null === $text ? self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest ) : $text;
+		$text = self::with_code( null === $text ? self::fill( WRP_Settings::get( 'whatsapp_text' ), $guest ) : $text, $guest );
 		return 'sms:' . preg_replace( '/[^0-9+]/', '', (string) $guest->phone ) . '?&body=' . rawurlencode( $text );
 	}
 
